@@ -12,6 +12,10 @@ from zipfile import ZIP_DEFLATED, ZipFile
 def apply_manifest(project, manifest_path, output):
     path = Path(manifest_path)
     data = json.loads(path.read_text(encoding="utf-8-sig"))
+    return apply_changes(project, data, path.parent, output)
+
+
+def apply_changes(project, data, base_dir, output):
     allowed = {"st", "config", "globals", "lad", "imports", "locals", "native", "source_sha256"}
     if not isinstance(data, dict) or set(data) - allowed:
         raise ValueError("清单字段为 st、config、globals、lad、imports、locals、native 和可选的 source_sha256。")
@@ -37,14 +41,14 @@ def apply_manifest(project, manifest_path, output):
         if key in sources:
             raise ValueError(f"清单重复指定程序块 {key}。")
         if "source_file" in item:
-            sources[key] = (path.parent / item["source_file"]).read_text(encoding="utf-8-sig")
+            sources[key] = (base_dir / item["source_file"]).read_text(encoding="utf-8-sig")
         else:
             sources[key] = item["source"]
     imports=[]
     for item in data.get('imports',[]):
         if not isinstance(item,dict) or set(item)-{'source_file','plc'} or not isinstance(item.get('source_file'),str):
             raise ValueError('imports 项需 source_file 和可选 plc。')
-        imports.append(dict(source=(path.parent/item['source_file']).read_text(encoding='utf-8-sig'),
+        imports.append(dict(source=(base_dir/item['source_file']).read_text(encoding='utf-8-sig'),
                             **({'plc':item['plc']} if 'plc' in item else {})))
     native=[]
     for item in data.get('native',[]):
@@ -53,7 +57,7 @@ def apply_manifest(project, manifest_path, output):
         resolved={k:v for k,v in item.items() if k not in ('source_file','declaration_file')}
         for field,target in [('source_file','xml'),('declaration_file','declaration')]:
             if field in item:
-                resolved[target]=(path.parent/item[field]).read_text(encoding='utf-8-sig')
+                resolved[target]=(base_dir/item[field]).read_text(encoding='utf-8-sig')
         native.append(resolved)
     return project.write_copy(output, sources, data.get("config", []),
                               globals=data.get("globals", []), lad=data.get("lad", []), imports=imports,

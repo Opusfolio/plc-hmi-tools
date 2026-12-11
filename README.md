@@ -35,7 +35,29 @@ py -3 hechuan-hmi "工程.hmi" --summary
 
 ## 修改与验证
 
-先读取当前工程和目标字段，再按对应工具说明准备清单。将写入结果保存为新副本，重新读取并核对变更。需要确认厂家兼容性时，应使用对应版本的厂家软件打开并离线编译；设备运行需单独验证。
+在仓库根目录运行统一入口，按输入文件后缀自动选择工具。下面用信捷 HMI 举例，其他三种格式使用相同命令。在 Windows PowerShell 中也可用 `.\plc-hmi.cmd` 代替 `py -3 plc-hmi`。
+
+```powershell
+py -3 plc-hmi inspect "工程.xjp"
+py -3 plc-hmi preview "工程.xjp" --changes "修改.json"
+py -3 plc-hmi apply   "工程.xjp" --changes "修改.json" --out "副本/工程.xjp"
+```
+
+1. `inspect` 返回 UTF-8 JSON。PLC 返回程序目录，HMI 返回可写字段。用结果中的 `source_sha256` 锁定输入版本。
+2. PLC 沿用各工具的 JSON 清单，在顶层加入 `source_sha256`。ST、XML 等附属文件仍相对于清单目录读取。HMI 可用下方的清单结构；原有编辑项数组也可直接使用，此时在 `preview` 和 `apply` 命令上加 `--expected-sha256 <读取时的SHA256>`。两处同时指定时，摘要须一致。
+3. `preview` 调用正式写入器，在系统临时目录生成副本、回读并清理。看输出的 `changes` 可核对修改前后的值。XDP 另列清单目标及实际变更的工程成员、XML 路径；仅有字节级差异的成员用摘要表示。SCPrj 按程序块、变量、网络或引脚显示，HMI 按画面、控件、字段显示。
+4. 核对预览后，用同一源工程、清单及附属文件执行 `apply`。输出文件必须是全新的同格式文件；SCPrj 还需要独立空目录。源工程、清单或附属文件有修改时请重新预览。验证结果中，`file_readback` 表示文件回读；厂家打开、离线编译和设备运行分别记录为 `not_run`。
+
+HMI 清单示例。将摘要和编辑项替换成自己工程的 `inspect` 结果，`expected` 为读到的旧值，`value` 为要写入的新值。
+
+```json
+{
+  "source_sha256": "填入读取时的64位十六进制摘要",
+  "edits": [
+    {"page": 1, "object_id": "0", "field": "text:0", "expected": "启动", "value": "运行"}
+  ]
+}
+```
 
 ## 运行测试
 
@@ -48,4 +70,7 @@ py -3 -X utf8 -m unittest discover -s tests
 Pop-Location
 py -3 -X utf8 -m unittest discover -s xjp
 py -3 -X utf8 -m unittest discover -s hechuan-hmi
+py -3 -X utf8 -m unittest discover -s tests
 ```
+
+GitHub Actions 在推送和拉取请求时执行以上五组测试。统一入口测试使用四种合成工程，覆盖预览差异、源文件保持、源版本变化时拒写、已有目标保护及保存后回读。

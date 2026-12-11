@@ -1,0 +1,29 @@
+name: Offline regression
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: XDP
+        run: python -m unittest discover -s xdp/tests
+      - name: SCPrj
+        working-directory: scprj
+        run: python -m unittest discover -s tests
+      - name: XJP
+        run: python -m unittest discover -s xjp
+      - name: Hechuan HMI
+        run: python -m unittest discover -s hechuan-hmi
+      - name: Unified CLI
+        run: python -m unittest discover -s tests
