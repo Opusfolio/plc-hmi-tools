@@ -1,0 +1,5052 @@
+{
+  "software": "HC Touch VPro 1.3.68",
+  "sources": {
+    "HC Touch VPro.exe": "15b214eab2c4afda2a1a3e43b14446bbeee99fb20d4b9e5c445bb1c61a4388ac",
+    "Help.chm": "01cbae74e465339331a0bcff9a6a44442f9119f8bb1f45af7b7b3b2e4223c382",
+    "language_en_us.qm": "9651ed19a0e02d90181ade79e8ed2fa2166aea26bf98a3626869d7fb8594741d"
+  },
+  "count": 82,
+  "scope": "元件、资料/历史的画面入口、窗口与项目背景设置。IIOT 的 MQTT、OPC UA 服务器、数据服务器为通讯配置。Help.chm 元件 ID 对应表另列能源需量显示（EI），此安装的元件与资料/历史工具栏没有核实创建入口，未计入。",
+  "evidence": "原有窗口与安装资源核对后，补用 V107L 的独立工作工程实际创建八种几何图元、图片检视、二维码显示，并执行厂家离线编译。部分专用功能在此型号禁用。",
+  "sample_scope": {
+    "workspace_unique": 36,
+    "vendor_unique": 42,
+    "selection": "工作区正式项目排除点前缀目录，按原始 SHA256 去重。厂家样例独立计算。",
+    "native_model": "V107L",
+    "historical_extra_unique": 80,
+    "validation": "78份正式/厂家样本完整解析，另用厂家新建样本验证；历史工程与备份单列。82项逐名列出实测状态，另有1项手册补录。"
+  },
+  "entries": [
+    {
+      "name": "直线",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 绘图",
+      "purpose": "连接两个点以画分隔线。",
+      "properties": [
+        "外框",
+        "宽度",
+        "颜色"
+      ],
+      "minimum_example": "在空白处拖出一条水平线，外框宽度选 1，设置线色。",
+      "ety": 54,
+      "id_prefix": "DW",
+      "vendor_support": "已在 HC Touch VPro 1.3.68 的 V107L 工程实际创建，保存并与厂家对象树及原生文件逐个对应。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。",
+        "ETY 54、EDA.CTP.MOD=0 → 直线；软件对象名 DW_ 加 PCN.ESI，顶点保留于 EDA.CTP.POL。"
+      ],
+      "tool_write": [
+        "已有实线外框宽度 outline_width → EDA.CTP.WXI[1]，1 至 8。顶点和位置未开放写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 26,
+        "workspace_objects": 53,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 5,
+        "native_created": true,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "绘图属性",
+          "file": "h_drawattribute.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U54GeometricfigureCell",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U54GeometricFigure, U54GeometricfigureCell"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 / V107L 实际软件创建与回读",
+          "chapter": "元件 → 绘图，按工具栏顺序在窗口10创建 DW_0 至 DW_7"
+        }
+      ],
+      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
+      "geometry_mode": 0
+    },
+    {
+      "name": "自由线",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 绘图",
+      "purpose": "记录鼠标轨迹形成线条。",
+      "properties": [
+        "外框",
+        "宽度",
+        "颜色"
+      ],
+      "minimum_example": "在画面按住并移动鼠标画一条曲线，设置线宽 2。",
+      "ety": 54,
+      "id_prefix": "DW",
+      "vendor_support": "已在 HC Touch VPro 1.3.68 的 V107L 工程实际创建，保存并与厂家对象树及原生文件逐个对应。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。",
+        "ETY 54、EDA.CTP.MOD=1 → 自由线；软件对象名 DW_ 加 PCN.ESI，顶点保留于 EDA.CTP.POL。"
+      ],
+      "tool_write": [
+        "已有实线外框宽度 outline_width → EDA.CTP.WXI[1]，1 至 8。顶点和位置未开放写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": true,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "绘图属性",
+          "file": "h_drawattribute.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U54GeometricfigureCell",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U54GeometricFigure, U54GeometricfigureCell"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 / V107L 实际软件创建与回读",
+          "chapter": "元件 → 绘图，按工具栏顺序在窗口10创建 DW_0 至 DW_7"
+        }
+      ],
+      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
+      "geometry_mode": 1
+    },
+    {
+      "name": "连接线",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [
+        "连结线"
+      ],
+      "kind": "画面元件",
+      "entry": "元件 → 绘图",
+      "purpose": "使用多个顶点绘制连续线段。",
+      "properties": [
+        "外框",
+        "宽度",
+        "颜色"
+      ],
+      "minimum_example": "依次指定三个顶点，形成折线，选择线色。",
+      "ety": 54,
+      "id_prefix": "DW",
+      "vendor_support": "已在 HC Touch VPro 1.3.68 的 V107L 工程实际创建，保存并与厂家对象树及原生文件逐个对应。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。",
+        "ETY 54、EDA.CTP.MOD=2 → 连接线；软件对象名 DW_ 加 PCN.ESI，顶点保留于 EDA.CTP.POL。"
+      ],
+      "tool_write": [
+        "已有实线外框宽度 outline_width → EDA.CTP.WXI[1]，1 至 8。顶点和位置未开放写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": true,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "绘图属性",
+          "file": "h_drawattribute.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U54GeometricfigureCell",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U54GeometricFigure, U54GeometricfigureCell"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 / V107L 实际软件创建与回读",
+          "chapter": "元件 → 绘图，按工具栏顺序在窗口10创建 DW_0 至 DW_7"
+        }
+      ],
+      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
+      "geometry_mode": 2
+    },
+    {
+      "name": "弧",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 绘图",
+      "purpose": "绘制部分圆周作为弧线。",
+      "properties": [
+        "起始角度",
+        "结束角度",
+        "外框",
+        "宽度",
+        "颜色"
+      ],
+      "minimum_example": "划定弧线区域，在形状属性中设置起始与结束角度。",
+      "ety": 54,
+      "id_prefix": "DW",
+      "vendor_support": "已在 HC Touch VPro 1.3.68 的 V107L 工程实际创建，保存并与厂家对象树及原生文件逐个对应。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。",
+        "ETY 54、EDA.CTP.MOD=3 → 弧；软件对象名 DW_ 加 PCN.ESI，顶点保留于 EDA.CTP.POL。"
+      ],
+      "tool_write": [
+        "已有实线外框宽度 outline_width → EDA.CTP.WXI[1]，1 至 8。顶点和位置未开放写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": true,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "绘图属性",
+          "file": "h_drawattribute.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U54GeometricfigureCell",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U54GeometricFigure, U54GeometricfigureCell"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 / V107L 实际软件创建与回读",
+          "chapter": "元件 → 绘图，按工具栏顺序在窗口10创建 DW_0 至 DW_7"
+        }
+      ],
+      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
+      "geometry_mode": 3
+    },
+    {
+      "name": "椭圆/圆",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 绘图",
+      "purpose": "绘制圆或椭圆轮廓。",
+      "properties": [
+        "填充",
+        "图案类型",
+        "内部",
+        "外框",
+        "宽度",
+        "颜色"
+      ],
+      "minimum_example": "在窗口空白区域选椭圆/圆，按工具提示选定起点和范围，确认后双击 DW_ 对象设置线宽与填色。",
+      "ety": 54,
+      "id_prefix": "DW",
+      "vendor_support": "已在 HC Touch VPro 1.3.68 的 V107L 工程实际创建，保存并与厂家对象树及原生文件逐个对应。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。",
+        "ETY 54、EDA.CTP.MOD=4 → 椭圆/圆；软件对象名 DW_ 加 PCN.ESI，顶点保留于 EDA.CTP.POL。"
+      ],
+      "tool_write": [
+        "已有实线外框宽度 outline_width → EDA.CTP.WXI[1]，1 至 8。顶点和位置未开放写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 1,
+        "workspace_objects": 1,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": true,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "绘图属性",
+          "file": "h_drawattribute.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U54GeometricfigureCell",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U54GeometricFigure, U54GeometricfigureCell"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 / V107L 实际软件创建与回读",
+          "chapter": "元件 → 绘图，按工具栏顺序在窗口10创建 DW_0 至 DW_7"
+        }
+      ],
+      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
+      "geometry_mode": 4
+    },
+    {
+      "name": "扇形",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 绘图",
+      "purpose": "绘制有半径边线及圆弧的扇区。",
+      "properties": [
+        "起始角度",
+        "结束角度",
+        "外框",
+        "宽度",
+        "颜色"
+      ],
+      "minimum_example": "拖出扇区并设起始 0°、结束 90°及内部颜色。",
+      "ety": 54,
+      "id_prefix": "DW",
+      "vendor_support": "已在 HC Touch VPro 1.3.68 的 V107L 工程实际创建，保存并与厂家对象树及原生文件逐个对应。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。",
+        "ETY 54、EDA.CTP.MOD=5 → 扇形；软件对象名 DW_ 加 PCN.ESI，顶点保留于 EDA.CTP.POL。"
+      ],
+      "tool_write": [
+        "已有实线外框宽度 outline_width → EDA.CTP.WXI[1]，1 至 8。顶点和位置未开放写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": true,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "绘图属性",
+          "file": "h_drawattribute.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U54GeometricfigureCell",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U54GeometricFigure, U54GeometricfigureCell"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 / V107L 实际软件创建与回读",
+          "chapter": "元件 → 绘图，按工具栏顺序在窗口10创建 DW_0 至 DW_7"
+        }
+      ],
+      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
+      "geometry_mode": 5
+    },
+    {
+      "name": "矩形",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 绘图",
+      "purpose": "绘制背景或边框。",
+      "properties": [
+        "填充",
+        "图案类型",
+        "内部",
+        "外框",
+        "宽度",
+        "颜色",
+        "圆角宽度"
+      ],
+      "minimum_example": "拖出 80×40 的矩形，设外框宽度 1、填充颜色，圆角宽度设为 0。",
+      "ety": 54,
+      "id_prefix": "DW",
+      "vendor_support": "已在 HC Touch VPro 1.3.68 的 V107L 工程实际创建，保存并与厂家对象树及原生文件逐个对应。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。",
+        "ETY 54、EDA.CTP.MOD=6 → 矩形；软件对象名 DW_ 加 PCN.ESI，顶点保留于 EDA.CTP.POL。"
+      ],
+      "tool_write": [
+        "已有实线外框宽度 outline_width → EDA.CTP.WXI[1]，1 至 8。顶点和位置未开放写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 36,
+        "workspace_objects": 385,
+        "vendor_example_projects": 34,
+        "vendor_example_objects": 237,
+        "native_created": true,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "绘图属性",
+          "file": "h_drawattribute.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U54GeometricfigureCell",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U54GeometricFigure, U54GeometricfigureCell"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 / V107L 实际软件创建与回读",
+          "chapter": "元件 → 绘图，按工具栏顺序在窗口10创建 DW_0 至 DW_7"
+        }
+      ],
+      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
+      "geometry_mode": 6
+    },
+    {
+      "name": "多边形",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 绘图",
+      "purpose": "绘制多顶点的封闭形状。",
+      "properties": [
+        "填充",
+        "图案类型",
+        "内部",
+        "外框",
+        "宽度",
+        "颜色"
+      ],
+      "minimum_example": "点选三个不共线的顶点并结束绘制，设定填充颜色。",
+      "ety": 54,
+      "id_prefix": "DW",
+      "vendor_support": "已在 HC Touch VPro 1.3.68 的 V107L 工程实际创建，保存并与厂家对象树及原生文件逐个对应。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。",
+        "ETY 54、EDA.CTP.MOD=7 → 多边形；软件对象名 DW_ 加 PCN.ESI，顶点保留于 EDA.CTP.POL。"
+      ],
+      "tool_write": [
+        "已有实线外框宽度 outline_width → EDA.CTP.WXI[1]，1 至 8。顶点和位置未开放写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": true,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "绘图属性",
+          "file": "h_drawattribute.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U54GeometricfigureCell",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U54GeometricFigure, U54GeometricfigureCell"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 / V107L 实际软件创建与回读",
+          "chapter": "元件 → 绘图，按工具栏顺序在窗口10创建 DW_0 至 DW_7"
+        }
+      ],
+      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
+      "geometry_mode": 7
+    },
+    {
+      "name": "刻度",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 绘图",
+      "purpose": "标示等间隔的静态位置。",
+      "properties": [
+        "样式",
+        "角度/方向",
+        "全圆、起始",
+        "刻度",
+        "刻度符号"
+      ],
+      "minimum_example": "在元件 → 绘图选“刻度”。在标题为“新增 动态刻度 元件”的属性窗选择圆形、顺时针、全圆，确认后在画面点选位置。厂家对象树生成 DS_序号。",
+      "ety": 18,
+      "id_prefix": "DS",
+      "vendor_support": "已在 1.3.68 的 V107L 厂家工作副本实际打开属性、建立并保存。",
+      "tool_read": [
+        "绘图→刻度实建后保存为 ETY18、DS_序号，与动态刻度共用类型。--find-control 刻度 与 --find-control 动态刻度均返回该类型候选，按 EID 和画面区分对象。",
+        "OBS.NOR → 位置尺寸；属性 CTP.CYE、DYE、STY 保留原值。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。绘图与图例入口共用 ETY18、DS_序号；正式/厂家示例数量统计共用保存类型，不能据此推断原创建入口。",
+        "workspace_projects": 1,
+        "workspace_objects": 1,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 3,
+        "native_created": true,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件选单",
+          "file": "object_menu.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "RulerSetDialog",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 / V107L 第二批原生样本",
+          "chapter": "元件 → 绘图，窗口10或背景设置（见逐项验证报告）"
+        }
+      ],
+      "binding_state_event": "绘图入口打开动态刻度属性。在本样本未设置 PLC 绑定。仅凭 ETY18、DS_ 前缀或默认属性无法追溯对象由绘图还是图例入口创建。",
+      "shared_type_name": "动态刻度"
+    },
+    {
+      "name": "文字/批注",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [
+        "文字",
+        "批注"
+      ],
+      "kind": "画面元件",
+      "entry": "元件 → 绘图",
+      "purpose": "把固定文字或编辑批注放到画面。",
+      "properties": [
+        "内容",
+        "状态",
+        "语言",
+        "字体",
+        "尺寸",
+        "对齐",
+        "仅作为批注使用(不会显示于HMI)"
+      ],
+      "minimum_example": "选择当前语言，输入“速度”，关闭“仅作为批注使用”使其显示。",
+      "ety": 1,
+      "id_prefix": "TX",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "状态/语言文字 → EDA.TEX.TCB",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已有普通无旋转 OBS.NOR → x、y、width、height；须以本工程 --fields 为准。",
+        "独立 TEX.TCB → text:状态:语言；共享 TFL/UID 文字除外。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 36,
+        "workspace_objects": 5117,
+        "vendor_example_projects": 42,
+        "vendor_example_objects": 2741,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "文字/批注",
+          "file": "h_setobject_textobject.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "TextPropertyWidget",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U01TextValueCell, U01TextValueTool, U1_toggled"
+        }
+      ],
+      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。"
+    },
+    {
+      "name": "图片",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 绘图",
+      "purpose": "从图库放置位图。",
+      "properties": [
+        "使用图片",
+        "图库",
+        "使用图片原尺寸",
+        "状态"
+      ],
+      "minimum_example": "从工程图库选择一张已有图片，指定位置和尺寸。",
+      "ety": 2,
+      "id_prefix": "GP",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已有普通无旋转 OBS.NOR → x、y、width、height；须以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 36,
+        "workspace_objects": 306,
+        "vendor_example_projects": 34,
+        "vendor_example_objects": 252,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "图片",
+          "file": "h_setobject_bitmap.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDImageControl",
+            "ImgPropertyWidget",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U02PitureCell, U02PitureTool, U2_toggled"
+        }
+      ],
+      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。"
+    },
+    {
+      "name": "向量图",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 绘图",
+      "purpose": "放置可缩放的图库图形。",
+      "properties": [
+        "使用向量图",
+        "图库",
+        "状态"
+      ],
+      "minimum_example": "从向量图库选一个图形，拖出范围并指定其外观。",
+      "ety": 3,
+      "id_prefix": "SP",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 36,
+        "workspace_objects": 476,
+        "vendor_example_projects": 34,
+        "vendor_example_objects": 460,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "向量图",
+          "file": "h_setobjectshape.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDVecotrGrapgControl",
+            "ImgPropertyWidget",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U03VectorCell, U03VectorTool"
+        }
+      ],
+      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。"
+    },
+    {
+      "name": "表格",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 绘图",
+      "purpose": "在窗口绘制静态网格。",
+      "properties": [
+        "间距",
+        "水平",
+        "垂直",
+        "网格",
+        "填充颜色"
+      ],
+      "minimum_example": "放置表格，选均等间距，指定横向和纵向分隔以及网格颜色。",
+      "ety": 4,
+      "id_prefix": "TB",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 7,
+        "workspace_objects": 13,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "表格",
+          "file": "h_setobject_grid_general.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDTableCustomControl",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U04TableCell, U04TableTool"
+        }
+      ],
+      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。"
+    },
+    {
+      "name": "位状态指示灯",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 指示灯",
+      "purpose": "按位值显示两个状态。",
+      "properties": [
+        "读取地址",
+        "输出反向",
+        "状态为 0 时显示图片",
+        "状态为 1 时显示图片"
+      ],
+      "minimum_example": "读取 Local HMI 的 LB0，给状态 0 和状态 1 分别指定灰色和绿色图形。",
+      "ety": 5,
+      "id_prefix": "BL",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "读取地址 → EDA.CTP.RED → location_table.URI，返回寄存器、地址、驱动和站号",
+        "状态/语言文字 → EDA.TEX.TCB",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已有普通无旋转 OBS.NOR → x、y、width、height；须以本工程 --fields 为准。",
+        "独立 TEX.TCB → text:状态:语言；共享 TFL/UID 文字除外。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 36,
+        "workspace_objects": 2030,
+        "vendor_example_projects": 34,
+        "vendor_example_objects": 1106,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "位状态指示灯",
+          "file": "h_setobject_general_bitlamp.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDBitStatePoint",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U05BitStatusLightCell, U05BitStatusLightTool"
+        }
+      ],
+      "binding_state_event": "以读取地址当前值选择图文状态。按状态分别配置显示及闪烁。"
+    },
+    {
+      "name": "多状态指示灯",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 指示灯",
+      "purpose": "按字值或位组合选择多个图文状态。",
+      "properties": [
+        "读取地址",
+        "状态数",
+        "位组合",
+        "使用状态设置"
+      ],
+      "minimum_example": "读取 LW0，配置 3 个状态，给 0、1、2 分别设停止、准备、运行文字。",
+      "ety": 6,
+      "id_prefix": "WL",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "读取地址 → EDA.CTP.RED → location_table.URI，返回寄存器、地址、驱动和站号",
+        "状态/语言文字 → EDA.TEX.TCB",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已有普通无旋转 OBS.NOR → x、y、width、height；须以本工程 --fields 为准。",
+        "独立 TEX.TCB → text:状态:语言；共享 TFL/UID 文字除外。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 36,
+        "workspace_objects": 68,
+        "vendor_example_projects": 34,
+        "vendor_example_objects": 37,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "多状态指示灯",
+          "file": "h_setobject_general_wordlamp.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDMultStatePoint",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U06MoreStatusLightCell, U06MoreStatusLightTool"
+        }
+      ],
+      "binding_state_event": "以读取地址当前值选择图文状态。按状态分别配置显示及闪烁。"
+    },
+    {
+      "name": "位状态设置",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 开关",
+      "purpose": "触碰或指定事件生效时写一个位。",
+      "properties": [
+        "写入地址",
+        "开关类型",
+        "触发模式",
+        "当按钮松开后发送命令"
+      ],
+      "minimum_example": "写入地址选 LB1，方式选手动、设为 ON，选定命令发送时机。",
+      "ety": 7,
+      "id_prefix": "SB",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "写入地址 → EDA.CTP.WRI → location_table.URI，返回寄存器、地址、驱动和站号",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已有普通无旋转 OBS.NOR → x、y、width、height；须以本工程 --fields 为准。",
+        "独立 TEX.TCB → text:状态:语言；共享 TFL/UID 文字除外。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 36,
+        "workspace_objects": 1341,
+        "vendor_example_projects": 34,
+        "vendor_example_objects": 1076,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "位状态设置",
+          "file": "h_setobject_setbit.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDBitStateSetting",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U07BitStatusSettingCell, U07BitStatusSettingTool"
+        }
+      ],
+      "binding_state_event": "写入地址决定动作目标。设置类按手动或已配置条件触发，切换开关还用读取地址选择显示状态。"
+    },
+    {
+      "name": "多状态设置",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 开关",
+      "purpose": "按所选模式修改一个字。",
+      "properties": [
+        "写入地址",
+        "写入常数",
+        "模式",
+        "写入前",
+        "写入后"
+      ],
+      "minimum_example": "写入地址选 LW1，选“写入常数”，常数输入 2，手动触发。",
+      "ety": 8,
+      "id_prefix": "SW",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "写入地址 → EDA.CTP.WRI → location_table.URI，返回寄存器、地址、驱动和站号",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已有普通无旋转 OBS.NOR → x、y、width、height；须以本工程 --fields 为准。",
+        "独立 TEX.TCB → text:状态:语言；共享 TFL/UID 文字除外。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 36,
+        "workspace_objects": 885,
+        "vendor_example_projects": 34,
+        "vendor_example_objects": 859,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "多状态设置",
+          "file": "h_setobject_setword.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDMultStateSetting",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U08MoreStatus_AttributeCell, U08MoreStatus_AttributeTool"
+        }
+      ],
+      "binding_state_event": "写入地址决定动作目标。设置类按手动或已配置条件触发，切换开关还用读取地址选择显示状态。"
+    },
+    {
+      "name": "位状态切换开关",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 开关",
+      "purpose": "显示位状态，并提供触碰写位动作。",
+      "properties": [
+        "读取地址",
+        "写入地址",
+        "操作模式",
+        "触发模式",
+        "读取/写入使用不同的地址"
+      ],
+      "minimum_example": "读取及写入均选 LB2，模式选切换开关，给 ON、OFF 分别设图形。",
+      "ety": 9,
+      "id_prefix": "TS",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "读取地址 → EDA.CTP.RED → location_table.URI，返回寄存器、地址、驱动和站号",
+        "写入地址 → EDA.CTP.WRI → location_table.URI，返回寄存器、地址、驱动和站号",
+        "状态/语言文字 → EDA.TEX.TCB",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已有普通无旋转 OBS.NOR → x、y、width、height；须以本工程 --fields 为准。",
+        "独立 TEX.TCB → text:状态:语言；共享 TFL/UID 文字除外。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 34,
+        "workspace_objects": 1126,
+        "vendor_example_projects": 7,
+        "vendor_example_objects": 108,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "位状态切换开关",
+          "file": "h_setobject_general_toggle.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDBitStatePoint",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U09BitStatusSwitchCell, U09BitStatusSwitchTool"
+        }
+      ],
+      "binding_state_event": "写入地址决定动作目标。设置类按手动或已配置条件触发，切换开关还用读取地址选择显示状态。"
+    },
+    {
+      "name": "多状态切换开关",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 开关",
+      "purpose": "触碰修改字状态，同时显示当前状态。",
+      "properties": [
+        "读取地址",
+        "写入地址",
+        "状态数",
+        "操作模式",
+        "写入成功后传送通知"
+      ],
+      "minimum_example": "读取及写入均选 LW2，选循环操作，设三个状态，配置各状态文字。",
+      "ety": 10,
+      "id_prefix": "MS",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "读取地址 → EDA.CTP.RED → location_table.URI，返回寄存器、地址、驱动和站号",
+        "写入地址 → EDA.CTP.WRI → location_table.URI，返回寄存器、地址、驱动和站号",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已有普通无旋转 OBS.NOR → x、y、width、height；须以本工程 --fields 为准。",
+        "独立 TEX.TCB → text:状态:语言；共享 TFL/UID 文字除外。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 2,
+        "workspace_objects": 2,
+        "vendor_example_projects": 3,
+        "vendor_example_objects": 11,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "多状态切换开关",
+          "file": "h_setobject_general_multi.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDMultStatePoint",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U10MoreStatusBtnCell, U10MoreStatusBtnTool"
+        }
+      ],
+      "binding_state_event": "写入地址决定动作目标。设置类按手动或已配置条件触发，切换开关还用读取地址选择显示状态。"
+    },
+    {
+      "name": "功能键",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [
+        "功能按键"
+      ],
+      "kind": "画面元件",
+      "entry": "元件 → 开关",
+      "purpose": "执行选定的窗口、键盘、宏或截屏操作。",
+      "properties": [
+        "类型",
+        "窗口编号",
+        "当按钮松开后发送命令",
+        "触发宏指令",
+        "返回上一个窗口"
+      ],
+      "minimum_example": "选择“切换基本窗口”，把窗口编号设为工程内已存在的 11，选择是否在松开后发命令。",
+      "ety": 11,
+      "id_prefix": "FK",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "状态/语言文字 → EDA.TEX.TCB",
+        "保存外观状态 → PCN.PBS.STV",
+        "动作 → EDA.CTP.FFF；当前只将 FFF=0 且 FBN 为整数解释为直接切换基本窗口 FBN。其余模式保留原码。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已有普通无旋转 OBS.NOR → x、y、width、height；须以本工程 --fields 为准。",
+        "独立 TEX.TCB → text:状态:语言；共享 TFL/UID 文字除外。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 36,
+        "workspace_objects": 22399,
+        "vendor_example_projects": 42,
+        "vendor_example_objects": 19517,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "功能键",
+          "file": "h_setobjectfunkey.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDFunctionalKey",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U11Function_AttributeCell, U11Function_AttributeTool"
+        }
+      ],
+      "binding_state_event": "窗口操作直接引用窗口编号。按下或松开由界面选项指定；文件查询目前只解释直接切换基本窗口模式的目标号。"
+    },
+    {
+      "name": "复合式按钮",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [
+        "复合式多功能按钮"
+      ],
+      "kind": "画面元件",
+      "entry": "元件 → 开关",
+      "purpose": "为按下和释放分别组合动作，还可显示指示灯状态。",
+      "properties": [
+        "按下时动作",
+        "释放时动作",
+        "指示灯",
+        "状态数量",
+        "模式"
+      ],
+      "minimum_example": "在“按下时动作”添加设置 LB3 为 ON，在“释放时动作”添加设置 LB3 为 OFF。",
+      "ety": 12,
+      "id_prefix": "CB",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "状态/语言文字 → EDA.TEX.TCB",
+        "保存外观状态 → PCN.PBS.STV",
+        "EDA.CTP.ADO、BDO 保留动作数组，按下/释放逐项编码未验证。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已有普通无旋转 OBS.NOR → x、y、width、height；须以本工程 --fields 为准。",
+        "独立 TEX.TCB → text:状态:语言；共享 TFL/UID 文字除外。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 21,
+        "workspace_objects": 168,
+        "vendor_example_projects": 7,
+        "vendor_example_objects": 46,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "复合式多功能按钮",
+          "file": "h_setobject_combo_button_lamp.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U12MulFunButtonDialog",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U12MulFunButtonCell, U12MulFunButtonDialog, U12MulFunButtonTool"
+        }
+      ],
+      "binding_state_event": "按下时动作与释放时动作分别维护；指示灯状态可独立取位或字。"
+    },
+    {
+      "name": "滑动开关",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 开关",
+      "purpose": "拖动滑块调节一个字地址的值。",
+      "properties": [
+        "写入地址",
+        "监看地址",
+        "方向",
+        "上限",
+        "下限",
+        "实时写入值"
+      ],
+      "minimum_example": "以 LW3 为监看与写入地址，设范围 0～100，选择向右增加。",
+      "ety": 13,
+      "id_prefix": "SL",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "写入地址 → EDA.CTP.WRI → location_table.URI，返回寄存器、地址、驱动和站号",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 4,
+        "vendor_example_objects": 6,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "滑动开关 \\ 一般属性 / 外观",
+          "file": "h_setobject_slider.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDSliderBlock",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U13SliderTool, U13sliderAttribute"
+        }
+      ],
+      "binding_state_event": "拖动滑块调节一个字地址的值。 以 LW3 为监看与写入地址，设范围 0～100，选择向右增加。"
+    },
+    {
+      "name": "项目选单",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 开关",
+      "purpose": "从列表选择一项并写入对应数值。",
+      "properties": [
+        "项目地址",
+        "模式",
+        "标签",
+        "下拉式选单",
+        "写入成功后传送通知"
+      ],
+      "minimum_example": "建立“低速”“高速”两项，把对应值 0、1 写入选定的 LW4。",
+      "ety": 14,
+      "id_prefix": "OL",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "读取地址 → EDA.CTP.RED → location_table.URI，返回寄存器、地址、驱动和站号",
+        "状态/语言文字 → EDA.TEX.TCB",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 31,
+        "workspace_objects": 124,
+        "vendor_example_projects": 34,
+        "vendor_example_objects": 143,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "项目选单 \\ 项目选单 / 状态设置",
+          "file": "h_setobject_optionlist.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDProjectMenu",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U14ItemSelectCell, U14ItemSelectTool"
+        }
+      ],
+      "binding_state_event": "从列表选择一项并写入对应数值。 建立“低速”“高速”两项，把对应值 0、1 写入选定的 LW4。"
+    },
+    {
+      "name": "数值",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [
+        "数值输入",
+        "数值显示"
+      ],
+      "kind": "画面元件",
+      "entry": "元件 → 输入",
+      "purpose": "显示数字，可启用键盘输入并设置范围或比例。",
+      "properties": [
+        "读取/写入地址",
+        "启用输入功能",
+        "资料格式",
+        "输入上限",
+        "输入下限",
+        "小数点以下位数"
+      ],
+      "minimum_example": "选 LW5，资料格式选 16 位无符号数；启用输入后把下限设为 0、上限设为 100。",
+      "ety": 15,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "读取地址 → EDA.CTP.RED → location_table.URI，返回寄存器、地址、驱动和站号",
+        "写入地址 → EDA.CTP.WRI → location_table.URI，返回寄存器、地址、驱动和站号",
+        "保存外观状态 → PCN.PBS.STV",
+        "启用输入功能 → EDA.CTP.IEF；0 为显示，1 为输入。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已有普通无旋转 OBS.NOR → x、y、width、height；须以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 36,
+        "workspace_objects": 3639,
+        "vendor_example_projects": 34,
+        "vendor_example_objects": 999,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "数值 / 字符 \\ 一般属性 / 数值输入 / 格式",
+          "file": "h_setobject_numericinput.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDNumberControl",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U15NumberValueCell, U15NumberValueTool"
+        }
+      ],
+      "binding_state_event": "显示读取地址；开启输入后按键盘确认写入。启用分别读写时须分别核对两个地址。"
+    },
+    {
+      "name": "字符",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [
+        "字符输入",
+        "字符显示"
+      ],
+      "kind": "画面元件",
+      "entry": "元件 → 输入",
+      "purpose": "按指定编码显示或输入连续寄存器内的字符串。",
+      "properties": [
+        "读取/写入地址",
+        "启用输入功能",
+        "资料格式",
+        "字符串终止",
+        "多行显示"
+      ],
+      "minimum_example": "从 LW10 读取字符串，选 ASCII 及所需长度。需要编辑时开启输入功能并选择写入地址。",
+      "ety": 16,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "读取地址 → EDA.CTP.RED → location_table.URI，返回寄存器、地址、驱动和站号",
+        "保存外观状态 → PCN.PBS.STV",
+        "启用输入功能 → EDA.CTP.IEF；0 为显示，1 为输入。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已有普通无旋转 OBS.NOR → x、y、width、height；须以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 36,
+        "workspace_objects": 418,
+        "vendor_example_projects": 34,
+        "vendor_example_objects": 364,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "数值 / 字符 \\ 一般属性 / 数值输入 / 格式",
+          "file": "h_setobject_numericinput.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDCharacterControl",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U16InputCharCell, U16InputCharTool"
+        }
+      ],
+      "binding_state_event": "显示读取地址；开启输入后按键盘确认写入。启用分别读写时须分别核对两个地址。"
+    },
+    {
+      "name": "圆饼图",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 图例",
+      "purpose": "按通道数值绘制各部分所占比例。",
+      "properties": [
+        "通道数目",
+        "读取",
+        "数据",
+        "图案颜色",
+        "百分比"
+      ],
+      "minimum_example": "配置两个通道，将数据源指向两个独立字值，选不同的图案颜色并开启百分比显示。",
+      "ety": 17,
+      "id_prefix": "PC",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "读取地址 → EDA.CTP.RED → location_table.URI，返回寄存器、地址、驱动和站号",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 3,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "圆饼图",
+          "file": "h_setobject_piechart.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U17CakePictureControl",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U17CakePicture, U17CakePictureControl, U17CakePictureTool"
+        }
+      ],
+      "binding_state_event": "按通道数值绘制各部分所占比例。 配置两个通道，将数据源指向两个独立字值，选不同的图案颜色并开启百分比显示。"
+    },
+    {
+      "name": "动态刻度",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 图例",
+      "purpose": "为图例显示可配置刻度范围和文字。",
+      "properties": [
+        "水平",
+        "垂直",
+        "主刻度",
+        "副刻度",
+        "上下限值取自寄存器"
+      ],
+      "minimum_example": "选择水平刻度，把最小与最大值设为 0、100，设置主刻度与副刻度。",
+      "ety": 18,
+      "id_prefix": "DS",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。",
+        "绘图 → 刻度也创建 DS_ 的 ETY18；软件保存的元件不标明最初的创建入口。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 1,
+        "workspace_objects": 1,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 3,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "动态刻度",
+          "file": "h_setobject_dynamicscale_general_scale.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDDynamicScaleControl",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U18DynamicScaleCell, U18DynamicScaleTool"
+        }
+      ],
+      "binding_state_event": "为图例显示可配置刻度范围和文字。 选择水平刻度，把最小与最大值设为 0、100，设置主刻度与副刻度。"
+    },
+    {
+      "name": "数据群组显示",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 图例",
+      "purpose": "用折线显示一组地址里的数值。",
+      "properties": [
+        "通道数目",
+        "数据保存起始地址",
+        "数据个数地址",
+        "显示点数"
+      ],
+      "minimum_example": "选择一个通道，设置数据保存起始地址、数据个数地址及显示点数，给通道指定颜色。",
+      "ety": 19,
+      "id_prefix": "BD",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 1,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "数据群组显示 \\ 一般属性 / 显示区域",
+          "file": "h_setobject_datablockdisplay.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U19DataGroupShowDialog",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U19DataGroupCell, U19DataGroupShowDialog, U19DataGroupShowTool"
+        }
+      ],
+      "binding_state_event": "用折线显示一组地址里的数值。 选择一个通道，设置数据保存起始地址、数据个数地址及显示点数，给通道指定颜色。"
+    },
+    {
+      "name": "XY曲线图",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [
+        "XY 曲线图"
+      ],
+      "kind": "画面元件",
+      "entry": "元件 → 图例",
+      "purpose": "把两组数值作为 X 与 Y 坐标绘线。",
+      "properties": [
+        "X 资料",
+        "Y 资料",
+        "X轴上限",
+        "Y轴上限",
+        "显示网格线"
+      ],
+      "minimum_example": "创建一个通道，分别配置 X 资料和 Y 资料及两轴范围，选择描点样式。",
+      "ety": 20,
+      "id_prefix": "XY",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 7,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "XY 曲线图 \\ 一般属性 / 显示区域",
+          "file": "h_setobjectxyplot.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U20XyCurveDialog",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U20XyCurveDialog, U20xyCurveCell, U20xyCurveTool"
+        }
+      ],
+      "binding_state_event": "把两组数值作为 X 与 Y 坐标绘线。 创建一个通道，分别配置 X 资料和 Y 资料及两轴范围，选择描点样式。"
+    },
+    {
+      "name": "棒图",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 图例",
+      "purpose": "以条形长度表示所读数值。",
+      "properties": [
+        "读取地址",
+        "最小值",
+        "最大值",
+        "显示方向",
+        "类型"
+      ],
+      "minimum_example": "取 LW20，设一般型直条及范围 0～100，选择向上增加。",
+      "ety": 21,
+      "id_prefix": "BG",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "读取地址 → EDA.CTP.RED → location_table.URI，返回寄存器、地址、驱动和站号",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 9,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "棒图 \\ 一般属性 / 外观 / 范围",
+          "file": "h_setobject_bargraph.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDHistogramControl",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U21StickMapCell, U21StickMapTool"
+        }
+      ],
+      "binding_state_event": "以条形长度表示所读数值。 取 LW20，设一般型直条及范围 0～100，选择向上增加。"
+    },
+    {
+      "name": "表针",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 图例",
+      "purpose": "用指针角度表示寄存器数值。",
+      "properties": [
+        "读取地址",
+        "起始角度",
+        "结束角度",
+        "指针形状...",
+        "刻度标记"
+      ],
+      "minimum_example": "读 LW21，设量程 0～100、起始角度和结束角度，选指针形状。",
+      "ety": 22,
+      "id_prefix": "MD",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "读取地址 → EDA.CTP.RED → location_table.URI，返回寄存器、地址、驱动和站号",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 6,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "表针 \\ 一般属性 / 外观 / 限制/标记",
+          "file": "h_setobjectmeterdisplay.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDWatchNeedle",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U22WatchHandLimit, U22WatchHandTool"
+        }
+      ],
+      "binding_state_event": "用指针角度表示寄存器数值。 读 LW21，设量程 0～100、起始角度和结束角度，选指针形状。"
+    },
+    {
+      "name": "动态绘图",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 图例",
+      "purpose": "运行时读取属性地址并绘制图形。",
+      "properties": [
+        "属性地址",
+        "形状",
+        "清除地址"
+      ],
+      "minimum_example": "添加一条线，把属性地址设为专用字区，按帮助定义填入端点和颜色数据。",
+      "ety": 23,
+      "id_prefix": "DO",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "读取地址 → EDA.CTP.RED → location_table.URI，返回寄存器、地址、驱动和站号",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位。本轮未开放相应专用参数写入。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 1,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "定位回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "动态绘图 \\ 一般属性 / 颜色",
+          "file": "h_setobject_drawing_general.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U23DynamicPainter",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U23DynamicPainter, U23DynamicPainterCell, U23DynamicPainterTool"
+        }
+      ],
+      "binding_state_event": "运行时读取属性地址并绘制图形。 添加一条线，把属性地址设为专用字区，按帮助定义填入端点和颜色数据。"
+    },
+    {
+      "name": "移动图形",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 图例",
+      "purpose": "用地址控制图形状态和位置。",
+      "properties": [
+        "读取地址",
+        "X坐标上限",
+        "Y坐标上限",
+        "显示比例",
+        "状态数量"
+      ],
+      "minimum_example": "取一段连续三个字的区域，依帮助顺序存状态、X、Y，设置坐标范围及图形。",
+      "ety": 24,
+      "id_prefix": "MV",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "读取地址 → EDA.CTP.RED → location_table.URI，返回寄存器、地址、驱动和站号",
+        "状态/语言文字 → EDA.TEX.TCB",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位。本轮未开放相应专用参数写入。",
+        "workspace_projects": 36,
+        "workspace_objects": 36,
+        "vendor_example_projects": 34,
+        "vendor_example_objects": 35,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "定位回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "移动图形",
+          "file": "h_setobjectmovingshape.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDMoveGraphics",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U24MoveImageCell, U24MoveImageTool"
+        }
+      ],
+      "binding_state_event": "用地址控制图形状态和位置。 取一段连续三个字的区域，依帮助顺序存状态、X、Y，设置坐标范围及图形。"
+    },
+    {
+      "name": "动画",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 图例",
+      "purpose": "按预先设置的轨迹改变图形位置与状态。",
+      "properties": [
+        "读取地址",
+        "位置",
+        "基于时间",
+        "状态转换",
+        "速度"
+      ],
+      "minimum_example": "画一条有两个位置点的路径，选择基于位置模式并配置读取地址及图形状态。",
+      "ety": 25,
+      "id_prefix": "AN",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "读取地址 → EDA.CTP.RED → location_table.URI，返回寄存器、地址、驱动和站号",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位。本轮未开放相应专用参数写入。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 1,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "定位回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "动画",
+          "file": "h_setobject_animation.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDMovieControl",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U25AnimatiomAtrCell, U25AnimatiomAtrTool"
+        }
+      ],
+      "binding_state_event": "按预先设置的轨迹改变图形位置与状态。 画一条有两个位置点的路径，选择基于位置模式并配置读取地址及图形状态。"
+    },
+    {
+      "name": "流动块",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 图例",
+      "purpose": "在管道内显示流动方向和速度。",
+      "properties": [
+        "流动速度",
+        "导管",
+        "宽度",
+        "反向",
+        "间隔"
+      ],
+      "minimum_example": "绘一条水平导管，设滑块长度和间隔，选固定速度并指定颜色。",
+      "ety": 26,
+      "id_prefix": "FB",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位。本轮未开放相应专用参数写入。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 1,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "定位回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "流动块 \\ 一般属性 / 外观",
+          "file": "h_setobject_flowblock_ctrl.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDFlowBlock",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U26FlowBlockAtrCell, U26FlowBlockAtrTool"
+        }
+      ],
+      "binding_state_event": "在管道内显示流动方向和速度。 绘一条水平导管，设滑块长度和间隔，选固定速度并指定颜色。"
+    },
+    {
+      "name": "PLC控制",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "工程/背景设置",
+      "entry": "元件 → PLC控制",
+      "purpose": "为工程登记由寄存器触发的控制动作。",
+      "properties": [
+        "控制类型",
+        "控制地址",
+        "窗口编号"
+      ],
+      "minimum_example": "在控制列表新增一项，选择切换窗口类型，指定控制地址和所需窗口编号来源。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "--find-setting PLC控制：按 Cell.db/plccontrol_table.EID 列出此设置的工程记录、已保存属性及本次源 SHA256。"
+      ],
+      "tool_write": [
+        "当前仅支持读取工程设置记录。"
+      ],
+      "sample_verification": {
+        "conclusion": "工程配置已按厂家名和独立表编号定位。",
+        "workspace_projects": 2,
+        "workspace_objects": 2,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "设置记录回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "PLC 控制",
+          "file": "h_plccontrollist.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "plcControlDialog",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        }
+      ],
+      "binding_state_event": "为工程登记由寄存器触发的控制动作。 在控制列表新增一项，选择切换窗口类型，指定控制地址和所需窗口编号来源。"
+    },
+    {
+      "name": "间接窗口",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 其他/嵌入窗口",
+      "purpose": "把读取的字值当作要打开的子窗口编号。",
+      "properties": [
+        "读取地址",
+        "使用窗口编号偏移量",
+        "自动调整窗口尺寸"
+      ],
+      "minimum_example": "绑定 LW30，把目标子窗口建在工程中，在画面设好子窗口显示区域。",
+      "ety": 27,
+      "id_prefix": "WP",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "读取地址 → EDA.CTP.RED → location_table.URI，返回寄存器、地址、驱动和站号",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 36,
+        "workspace_objects": 144,
+        "vendor_example_projects": 34,
+        "vendor_example_objects": 128,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "间接窗口",
+          "file": "h_general_indirect.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDIndirectWindow",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U27ImplantWidgetCell, U27ImplantWidgetTool"
+        }
+      ],
+      "binding_state_event": "把读取的字值当作要打开的子窗口编号。 绑定 LW30，把目标子窗口建在工程中，在画面设好子窗口显示区域。"
+    },
+    {
+      "name": "直接窗口",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 其他/嵌入窗口",
+      "purpose": "根据一个位的状态显示指定子窗口。",
+      "properties": [
+        "读取地址",
+        "窗口编号",
+        "触发",
+        "自动调整窗口坐标"
+      ],
+      "minimum_example": "选择一个已有子窗口编号，读取 LB30，选 ON 时显示并设置弹出范围。",
+      "ety": 28,
+      "id_prefix": "WC",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "读取地址 → EDA.CTP.RED → location_table.URI，返回寄存器、地址、驱动和站号",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 36,
+        "workspace_objects": 74,
+        "vendor_example_projects": 34,
+        "vendor_example_objects": 34,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "直接窗口",
+          "file": "h_general_direct.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDDirectionWindows",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U27ImplantWidgetCell（间接与直接窗口共用属性族，另据样本直接窗口的 WZH、触发地址及两种窗口手册区分。）"
+        }
+      ],
+      "binding_state_event": "根据一个位的状态显示指定子窗口。 选择一个已有子窗口编号，读取 LB30，选 ON 时显示并设置弹出范围。"
+    },
+    {
+      "name": "资料传输(窗口)",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [
+        "触发式资料传输(窗口)",
+        "数据传输(窗口)"
+      ],
+      "kind": "画面元件",
+      "entry": "元件 → 其他/资料传输",
+      "purpose": "由触碰或触发地址执行一次数据复制。",
+      "properties": [
+        "来源地址",
+        "目标地址",
+        "字数量",
+        "触发地址",
+        "当松开手后发出指令"
+      ],
+      "minimum_example": "选手动及 Word，来源 LW31、目标 LW32、字数 1，指定松开时发出指令。",
+      "ety": 29,
+      "id_prefix": "RP",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "状态/语言文字 → EDA.TEX.TCB",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 14,
+        "workspace_objects": 178,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "触发式数据传输",
+          "file": "h_setobjectrecipe.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDDataTransformWin",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U29WidgetDataTranstCell, U29WidgetDataTranstTool"
+        }
+      ],
+      "binding_state_event": "由触碰或触发地址执行一次数据复制。 选手动及 Word，来源 LW31、目标 LW32、字数 1，指定松开时发出指令。"
+    },
+    {
+      "name": "资料传输(背景)",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [
+        "定时式资料传输",
+        "数据传输(背景)"
+      ],
+      "kind": "工程/背景设置",
+      "entry": "元件 → 其他/资料传输",
+      "purpose": "工程按设定的时间间隔和条件复制寄存器。",
+      "properties": [
+        "来源地址",
+        "目标地址",
+        "间隔",
+        "是否启用生效使能"
+      ],
+      "minimum_example": "定时式选 Word、1 字、3 秒，选择本机来源字与目标字。V315E 本轮用 LW0 到 LW0 的单条规则标定存储。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "已在 HC Touch VPro 1.3.68 / V315E 的独立工作副本中实际建立、保存和回读。",
+      "tool_read": [
+        "--find-setting \"资料传输(背景)\" 定位：wholepara_table.RBA 各子项按厂家背景定时式列表顺序列出，record_id 为本列表从 1 起的行序。"
+      ],
+      "tool_write": [
+        "本版本仅从经过厂家差分校准的专用列读取。"
+      ],
+      "sample_verification": {
+        "conclusion": "工程配置已按厂家名和独立表编号定位。",
+        "workspace_projects": 22,
+        "workspace_objects": 77,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": true,
+        "changed_and_read_back": false,
+        "status": "设置记录回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "定时式数据传输",
+          "file": "h_datatransferlist.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDDataTransProperty",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 / V315E",
+          "chapter": "元件 → 其他/资料传输，厂家单项配置差分"
+        }
+      ],
+      "binding_state_event": "工程按设定的时间间隔和条件复制寄存器。 在背景列表新增一个定时式传输，设来源 LW33、目标 LW34、字数 1 和传输间隔。"
+    },
+    {
+      "name": "图片检视",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 其他/媒体",
+      "purpose": "浏览存储介质中的图片。",
+      "properties": [
+        "文件位置",
+        "目录名称",
+        "自动显示最新产生的图片",
+        "文件选择"
+      ],
+      "minimum_example": "选择 U盘1 上的示例图片目录，选固定根目录及标题栏位置。",
+      "ety": 30,
+      "id_prefix": "PV",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": true,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "图片检视 \\ 一般属性 / 外观",
+          "file": "h_setobject_pictureview.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U30PictureViewDialog",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U30PictureView, U30PictureViewDialog, U30PictureViewTool"
+        }
+      ],
+      "binding_state_event": "浏览存储介质中的图片。 选择 U盘1 上的示例图片目录，选固定根目录及标题栏位置。"
+    },
+    {
+      "name": "PDF检视器",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 其他/媒体",
+      "purpose": "在支持的面板上显示 PDF 文档。",
+      "properties": [
+        "文件位置",
+        "路径",
+        "页面控制",
+        "缩放比例"
+      ],
+      "minimum_example": "选择 U盘1 和已有测试 PDF 的路径，启用页面控制后配置控制地址。",
+      "ety": 31,
+      "id_prefix": "PR",
+      "vendor_support": "已在 1.3.68 的 V107L 实际菜单看到“PDF检视器”，此工程中为灰色。其他型号须查实际项目或厂家的型号说明。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "V107L 媒体子菜单禁用此项。样本未见 ETY31；其他型号启用条件待核实。 V315E（1920×1080）的媒体菜单也为灰色。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "本型号菜单灰色",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件选单",
+          "file": "object_menu.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U31PDFCheckView",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U31PDFCheckView, U31PDFCheckViewCell, U31PDFCheckViewTool"
+        }
+      ],
+      "binding_state_event": "在支持的面板上显示 PDF 文档。 选择 U盘1 和已有测试 PDF 的路径，启用页面控制后配置控制地址。"
+    },
+    {
+      "name": "媒体播放器",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 其他/媒体",
+      "purpose": "播放外部设备中的媒体文件。",
+      "properties": [
+        "文件夹名称",
+        "播放",
+        "模式",
+        "开始时间",
+        "结束时间"
+      ],
+      "minimum_example": "选择 U盘1 的测试视频目录，设为使用用户界面控制，关闭循环回放。",
+      "ety": 32,
+      "id_prefix": "MP",
+      "vendor_support": "已在 1.3.68 的 V107L 实际菜单看到“媒体播放器”，此工程中为灰色。其他型号须查实际项目或厂家的型号说明。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "V107L 媒体子菜单禁用此项。样本未见 ETY32；其他型号启用条件待核实。 V315E（1920×1080）的媒体菜单也为灰色。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "本型号菜单灰色",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件选单",
+          "file": "object_menu.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U32MediumPlayDialog",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U32MediumPlayCell, U32MediumPlayDialog, U32MediumPlayTool"
+        }
+      ],
+      "binding_state_event": "播放外部设备中的媒体文件。 选择 U盘1 的测试视频目录，设为使用用户界面控制，关闭循环回放。"
+    },
+    {
+      "name": "影像输入",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 其他/媒体",
+      "purpose": "显示兼容摄像头的实时影像。",
+      "properties": [
+        "USB摄像头",
+        "网络摄像头",
+        "编码格式",
+        "保存位置"
+      ],
+      "minimum_example": "在支持该功能的型号选择 USB 摄像头，配置影像显示区域和编码格式。",
+      "ety": 33,
+      "id_prefix": "VI",
+      "vendor_support": "已在 1.3.68 的 V107L 实际菜单看到“影像输入”，此工程中为灰色。其他型号须查实际项目或厂家的型号说明。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "V107L 媒体子菜单禁用此项。样本未见 ETY33；输入硬件、型号及原生工程待核实。 V315E（1920×1080）的媒体菜单也为灰色。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "本型号菜单灰色",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件选单",
+          "file": "object_menu.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U33ImageInputDialog",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U33ImageInputCell, U33ImageInputDialog, U33imageInputTool"
+        }
+      ],
+      "binding_state_event": "显示兼容摄像头的实时影像。 在支持该功能的型号选择 USB 摄像头，配置影像显示区域和编码格式。"
+    },
+    {
+      "name": "二维码显示",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 其他/条形码",
+      "purpose": "把固定字符串或寄存器内容编码成二维码。",
+      "properties": [
+        "字符串值",
+        "地址数量",
+        "是否取自寄存器",
+        "校正标准"
+      ],
+      "minimum_example": "使用固定字符串 TEST01，选择校正标准和前景色，在窗口拖出方形区域。",
+      "ety": 34,
+      "id_prefix": "QR",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。",
+        "已有固定二维码模式 (MOD=0,NRE=0,STL=[]) 支持 qr_string → CTP.STR；非空 ASCII 字母、数字、连字符或下划线，新字符数须不超过当前长度，原值需满足同一字符集且不超过128。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": true,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "二维码显示",
+          "file": "h_setobject_qrcode.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U34ORCodeShowDialog",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U34ORCodeShowDialog, U34QrCodeCell, U34QrCodeCellTool"
+        }
+      ],
+      "binding_state_event": "把固定字符串或寄存器内容编码成二维码。 使用固定字符串 TEST01，选择校正标准和前景色，在窗口拖出方形区域。"
+    },
+    {
+      "name": "微信二维码显示",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 其他 → 条形码",
+      "purpose": "软件将微信二维码与普通二维码显示列为独立入口，功能以目标型号中启用后的属性为准。",
+      "properties": [
+        "目标型号可用性",
+        "当前 V107L 菜单灰色，专属属性页未打开"
+      ],
+      "minimum_example": "选择元件 → 条形码，在支持该项的机型检查微信二维码显示能否打开；V107L 上无法建立可验证的最小配置。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "已在 HC Touch VPro 1.3.68 / V107L 的条形码菜单看到此项，当前禁用。",
+      "tool_read": [
+        "未确认画面类型及本项专用字段。"
+      ],
+      "tool_write": [
+        "未开放。"
+      ],
+      "sample_verification": {
+        "conclusion": "V107L 条形码子菜单中为灰色。普通二维码已实际创建，微信项自身的 ETY 与适用机型待核实。 V315E 条形码子菜单也为灰色。",
+        "workspace_projects": null,
+        "workspace_objects": null,
+        "vendor_example_projects": null,
+        "vendor_example_objects": null,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "本型号菜单灰色",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 实际软件",
+          "chapter": "元件 → 条形码 → 微信二维码显示"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "未找到对应的独立章节"
+        }
+      ],
+      "binding_state_event": "适用机型、寄存器、状态及动作尚无样本证据。"
+    },
+    {
+      "name": "条形码扫描仪",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [
+        "条形码扫描仪 (Android 摄影机)"
+      ],
+      "kind": "画面元件",
+      "entry": "元件 → 其他/条形码",
+      "purpose": "调用带摄像头型号的扫码输入。",
+      "properties": [
+        "元件 ID（BS）",
+        "限支持 Android 摄影机的机型",
+        "专用属性字段未核实"
+      ],
+      "minimum_example": "在具备 Android 摄影机的支持机型选择条形码扫描仪，放置后用元件 ID 前缀 BS 核对。安装版未找到此项专用参数页，未核实地址配置。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "已在 1.3.68 的 V107L 实际菜单看到“条形码扫描仪”，此工程中为灰色。其他型号须查实际项目或厂家的型号说明。",
+      "tool_read": [
+        "未建立工具字段与此项的对应。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "V107L 条形码子菜单中为灰色。未确认原生对象或专用配置记录及型号。 V315E 条形码子菜单也为灰色。",
+        "workspace_projects": null,
+        "workspace_objects": null,
+        "vendor_example_projects": null,
+        "vendor_example_objects": null,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "本型号菜单灰色",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件ID对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "QObject",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        }
+      ],
+      "binding_state_event": "调用带摄像头型号的扫码输入。 在具备 Android 摄影机的支持机型选择条形码扫描仪，放置后用元件 ID 前缀 BS 核对。安装版未找到此项专用参数页，未核实地址配置。"
+    },
+    {
+      "name": "日期/时间",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 其他/时间相关",
+      "purpose": "显示面板 RTC 的日期和时间。",
+      "properties": [
+        "日期",
+        "时间",
+        "星期",
+        "格式",
+        "12小时制"
+      ],
+      "minimum_example": "开启时间，格式选 HH:MM:SS，选择字体与对齐方式。",
+      "ety": 36,
+      "id_prefix": "DC",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已有普通无旋转 OBS.NOR → x、y、width、height；须以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 33,
+        "workspace_objects": 79,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 1,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "日期/时间",
+          "file": "h_digital_clock.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDDateTimeControl",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U36TimeDataCell, U36TimeDataTool"
+        }
+      ],
+      "binding_state_event": "显示面板 RTC 的日期和时间。 开启时间，格式选 HH:MM:SS，选择字体与对齐方式。"
+    },
+    {
+      "name": "计时器",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "窗口背景元件",
+      "entry": "元件 → 其他/时间相关",
+      "purpose": "在窗口背景根据输入位、时间条件和模式更新输出。",
+      "properties": [
+        "模式",
+        "输入位(IN)",
+        "导出位(Q)",
+        "预设时间(PT)",
+        "时间表单位"
+      ],
+      "minimum_example": "选延时开关(ON)、时间单位 1.0 秒，指定输入位、预设时间及导出位。",
+      "ety": 52,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位。本轮未开放相应专用参数写入。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 5,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "定位回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "计时器",
+          "file": "h_setobject_timer.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDTimerControl",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U52TimerAtrCell, U52TimerAtrTool"
+        }
+      ],
+      "binding_state_event": "在窗口背景根据输入位、时间条件和模式更新输出。 选延时开关(ON)、时间单位 1.0 秒，指定输入位、预设时间及导出位。"
+    },
+    {
+      "name": "排程",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "工程/背景设置",
+      "entry": "元件 → 其他/时间相关",
+      "purpose": "在设定的日历时间修改位或字。",
+      "properties": [
+        "地址",
+        "结束时间(时)",
+        "开始时间(时)",
+        "开始时间(日)"
+      ],
+      "minimum_example": "新增一个排程，选每天的目标时刻，设定时将本机测试位 LB31 设为 ON。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "--find-setting 排程：按 Cell.db/schedule_table.EID 列出此设置的工程记录、已保存属性及本次源 SHA256。"
+      ],
+      "tool_write": [
+        "当前仅支持读取工程设置记录。"
+      ],
+      "sample_verification": {
+        "conclusion": "工程配置已按厂家名和独立表编号定位。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 1,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "设置记录回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "排程 \\ 一般属性 / 时间设置",
+          "file": "h_setobject_schedule.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "EditorSheduleDialog",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        }
+      ],
+      "binding_state_event": "在设定的日历时间修改位或字。 新增一个排程，选每天的目标时刻，设定时将本机测试位 LB31 设为 ON。"
+    },
+    {
+      "name": "动作触发(窗口)",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "窗口触发元件",
+      "entry": "元件 → 其他/动作触发",
+      "purpose": "按窗口或地址条件执行分组动作。",
+      "properties": [
+        "触发条件",
+        "欲触发动作",
+        "窗口开启",
+        "读取状态数值"
+      ],
+      "minimum_example": "选择触发“窗口开启”，动作群组1添加延时50 ms，确认并在窗口放置。对象树为 AP_序号。",
+      "ety": 55,
+      "id_prefix": "AP",
+      "vendor_support": "已在 1.3.68 的 V107L 厂家工作副本实际打开属性、建立并保存。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。",
+        "本次 AP_0 为 ETY55，窗口开启时仅延时50 ms的原生示例保存为 CTP.MMM=[0]，CTP.DO=[[[0,50]]]；其他动作使用本次原始结构核对。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位。本轮未开放相应专用参数写入。厂家实建 AP_0，窗口开启、动作组1延时50ms。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": true,
+        "changed_and_read_back": false,
+        "status": "定位回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "动作触发 (窗口)",
+          "file": "h_setobject_action-trigger-page.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U55triggerWinDialog",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U55TriggerActionTool, U55TriggerWincell, U55triggerWinDialog"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 / V107L 第二批原生样本",
+          "chapter": "元件 → 其他/动作触发，窗口10或背景设置（见逐项验证报告）"
+        }
+      ],
+      "binding_state_event": "按窗口或地址条件执行分组动作。 选择“窗口开启”作为条件，添加一组仅设置本机测试位的动作。"
+    },
+    {
+      "name": "动作触发(背景)",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "工程/背景设置",
+      "entry": "元件 → 其他/动作触发",
+      "purpose": "在工程背景监听触发条件并执行动作组。",
+      "properties": [
+        "触发条件",
+        "动作群组",
+        "欲触发动作"
+      ],
+      "minimum_example": "在背景列表新增“数值变化”，选择 Local HMI 的 LB0 为 ON，动作群组1加入延时50 ms 并确认。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "已在 1.3.68 的 V107L 厂家工作副本实际打开属性、建立并保存。",
+      "tool_read": [
+        "--find-setting \"动作触发(背景)\" 在 Cell.db/actionWin_table 按 EID 定位全局规则。厂家单项前后对照确认空表增加一行，窗口元件行不变。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "工程配置已按厂家名和独立表编号定位。GUI 单一新增规则使 actionWin_table 从0变1，全部9行画面元件保持原值。",
+        "workspace_projects": 1,
+        "workspace_objects": 1,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": true,
+        "changed_and_read_back": false,
+        "status": "设置记录回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "动作触发 (背景)",
+          "file": "h_setobject_action-trigger-dialog0.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "TriggerActionDialog",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "动作触发 (背景)",
+          "file": "h_setobject_action-trigger-dialog1.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 / V107L 第二批原生样本",
+          "chapter": "元件 → 其他/动作触发，窗口10或背景设置（见逐项验证报告）"
+        }
+      ],
+      "binding_state_event": "在工程背景监听触发条件并执行动作组。 新增背景规则，以本机 LB32 从 OFF 到 ON 为条件，添加一项测试动作。"
+    },
+    {
+      "name": "VNC Viewer",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 其他",
+      "purpose": "嵌入远端设备画面的检视窗口。",
+      "properties": [
+        "IP",
+        "端口号",
+        "颜色级别",
+        "窗口控制条"
+      ],
+      "minimum_example": "在支持型号放置窗口，填写授权测试主机的 IP 和服务端口，并选择颜色级别。",
+      "ety": 37,
+      "id_prefix": "RA",
+      "vendor_support": "已在 1.3.68 的 V107L 实际菜单看到“VNC Viewer”，此工程中为灰色。其他型号须查实际项目或厂家的型号说明。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "V107L 的媒体菜单中为灰色。工程中的 VNC 通讯配置与画面上的 ETY37 对象需分开核实。 V315E（1920×1080）的媒体菜单也为灰色。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "本型号菜单灰色",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件选单",
+          "file": "object_menu.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U37VNCViewerDialog",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U37VNCViewerCell, U37VNCViewerDialog, U37VNCViewerTool"
+        }
+      ],
+      "binding_state_event": "嵌入远端设备画面的检视窗口。 在支持型号放置窗口，填写授权测试主机的 IP 和服务端口，并选择颜色级别。"
+    },
+    {
+      "name": "PLC网页浏览器",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 其他",
+      "purpose": "在支持的型号内展示指定网页。",
+      "properties": [
+        "预设 URL",
+        "目标页面 URL",
+        "控制",
+        "显示网址控制列"
+      ],
+      "minimum_example": "在“预设 URL”填写已有的测试页面并设置浏览区域，按需启用网址控制列。",
+      "ety": 57,
+      "id_prefix": null,
+      "vendor_support": "已在 1.3.68 的 V107L 实际菜单看到“PLC网页浏览器”，此工程中为灰色。其他型号须查实际项目或厂家的型号说明。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "V107L 的媒体菜单中为灰色。样本缺少 ETY57 对象；支持机型与以太网配置未核实。 V315E（1920×1080）的媒体菜单也为灰色。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "本型号菜单灰色",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件选单",
+          "file": "object_menu.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U57PlcWebBrowser",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U57PlcWebBrowser, U57PlcWebBrowserCell, U57PlcWebBrowserTool"
+        }
+      ],
+      "binding_state_event": "在支持的型号内展示指定网页。 在“预设 URL”填写已有的测试页面并设置浏览区域，按需启用网址控制列。"
+    },
+    {
+      "name": "联系人编辑",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [
+        "联系人编辑器"
+      ],
+      "kind": "画面元件",
+      "entry": "元件 → 其他",
+      "purpose": "在允许的面板工程上显示联系人名称、邮件及分组供编辑。",
+      "properties": [
+        "联系人名称",
+        "邮件地址",
+        "群组"
+      ],
+      "minimum_example": "先定义一个测试分组和联系人，再在支持型号放置编辑器，选取该条联系人核对显示。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。子项以随版帮助或工具栏证明，逐项创建未验证。",
+      "tool_read": [
+        "未建立工具字段与此项的对应。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "V307E 示例的元件工具栏为灰色。未取得有联系人工程配置、可编辑控件的型号样本。",
+        "workspace_projects": null,
+        "workspace_objects": null,
+        "vendor_example_projects": null,
+        "vendor_example_objects": null,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "本型号菜单灰色",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件选单",
+          "file": "object_menu.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "QObject",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        }
+      ],
+      "binding_state_event": "在允许的面板工程上显示联系人名称、邮件及分组供编辑。 先定义一个测试分组和联系人，再在支持型号放置编辑器，选取该条联系人核对显示。"
+    },
+    {
+      "name": "文件浏览器",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 文件操作",
+      "purpose": "浏览目录并输出用户选择的文件名称。",
+      "properties": [
+        "文件位置",
+        "文件类型",
+        "文件夹路径",
+        "文件名"
+      ],
+      "minimum_example": "选择 U盘1，过滤 PDF，选择返回完整路径并准备字符串目标区域。",
+      "ety": 40,
+      "id_prefix": "FR",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 1,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "文件浏览器 \\ 一般属性 / 外观",
+          "file": "h_setobject_file_browser_general.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U40FileBrowserDialog",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U40FileBrowser, U40FileBrowserDialog, U40FileBrowserTool"
+        }
+      ],
+      "binding_state_event": "浏览目录并输出用户选择的文件名称。 选择 U盘1，过滤 PDF，选择返回完整路径并准备字符串目标区域。"
+    },
+    {
+      "name": "触发条件",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [
+        "if条件"
+      ],
+      "kind": "工程/背景设置",
+      "entry": "元件 → 其他",
+      "purpose": "比较地址或条件，并将布尔结果输出到位。",
+      "properties": [
+        "条件",
+        "数值地址",
+        "类型",
+        "读取状态数值"
+      ],
+      "minimum_example": "新增一个条件，比较一个本机字值与常数，将判定结果写到专用本机测试位。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "--find-setting 触发条件：按 Cell.db/trigger_table.EID 列出此设置的工程记录、已保存属性及本次源 SHA256。"
+      ],
+      "tool_write": [
+        "当前仅支持读取工程设置记录。"
+      ],
+      "sample_verification": {
+        "conclusion": "工程配置已按厂家名和独立表编号定位。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 2,
+        "vendor_example_objects": 2,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "设置记录回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "触发条件",
+          "file": "h_setobject_condition.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "ConditionDialog",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        }
+      ],
+      "binding_state_event": "比较地址或条件，并将布尔结果输出到位。 新增一个条件，比较一个本机字值与常数，将判定结果写到专用本机测试位。"
+    },
+    {
+      "name": "文件管理",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "元件 → 文件操作",
+      "purpose": "用左右文件列表浏览两个存储位置。",
+      "properties": [
+        "左边",
+        "右边",
+        "文件位置"
+      ],
+      "minimum_example": "将左边设为本地，右边设为 U盘1，打开后浏览测试文件夹。",
+      "ety": 56,
+      "id_prefix": "FM",
+      "vendor_support": "已在 1.3.68 的 V107L 厂家工作副本实际打开属性、建立并保存。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。",
+        "对象树 FM_序号。V107L 的两侧文件位置均为 U盘1，保存为 CTP.LPO=0、RPO=0。其他枚举待核实。"
+      ],
+      "tool_write": [
+        "已核实 OBS.NOR 原有无旋转矩形的位置 x、y；以本次 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": true,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "文件管理 \\ 一般属性",
+          "file": "h_setobject_file_management.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U56fileManagerDialog",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U56FileManager, U56FileManagerTool, U56fileManagerDialog"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 / V107L 第二批原生样本",
+          "chapter": "元件 → 文件操作，窗口10或背景设置（见逐项验证报告）"
+        }
+      ],
+      "binding_state_event": "用左右文件列表浏览两个存储位置。 将左边设为本地，右边设为 U盘1，打开后浏览测试文件夹。"
+    },
+    {
+      "name": "自定义(窗口)",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [
+        "自定义元件"
+      ],
+      "kind": "画面元件",
+      "entry": "元件 → 其他/自定义",
+      "purpose": "放置依赖插件库的自定义画面元件。",
+      "properties": [
+        "插件库",
+        "初始化参数",
+        "读写地址列表",
+        "依赖库"
+      ],
+      "minimum_example": "在支持型号选择工程已有的插件库，按插件接口填写初始化参数和读写地址列表后放置。",
+      "ety": 100,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "V307E 示例的自定义入口灰色。样本缺少 ETY100 和能对照插件参数的窗口实例。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "本型号菜单灰色",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "未找到独立章节"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U100CustomControlDialog",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U100CustomControlDialog, U100customControl, U100customControlTool"
+        }
+      ],
+      "binding_state_event": "放置依赖插件库的自定义画面元件。 在支持型号选择工程已有的插件库，按插件接口填写初始化参数和读写地址列表后放置。"
+    },
+    {
+      "name": "自定义(背景)",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [
+        "自定义控件(背景)"
+      ],
+      "kind": "工程/背景设置",
+      "entry": "元件 → 其他/自定义",
+      "purpose": "为具有背景接口的已安装插件配置初始化参数。",
+      "properties": [
+        "插件库及接口（按插件定义）",
+        "独立背景属性未核实"
+      ],
+      "minimum_example": "在支持型号打开背景配置，选择工程已有的插件库并按插件接口指定初始化数据和地址。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "tool_read": [
+        "未建立工具字段与此项的对应。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "V307E 示例的自定义入口灰色。样本 customWin_table 无记录，未取得带背景插件的工程。",
+        "workspace_projects": null,
+        "workspace_objects": null,
+        "vendor_example_projects": null,
+        "vendor_example_objects": null,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "本型号菜单灰色",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "未找到独立章节"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "QObject",
+            "Element_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        }
+      ],
+      "binding_state_event": "为具有背景接口的已安装插件配置初始化参数。 在支持型号打开背景配置，选择工程已有的插件库并按插件接口指定初始化数据和地址。"
+    },
+    {
+      "name": "资料取样",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "工程/背景设置",
+      "entry": "资料/历史 → 资料取样",
+      "purpose": "定义取样地址、周期或触发条件，为趋势和历史显示提供数据。",
+      "properties": [
+        "读取地址",
+        "取样方式",
+        "触发地址",
+        "暂停控制地址"
+      ],
+      "minimum_example": "新增一组采样，选择本机测试字及资料格式，选择周期取样并设间隔。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "--find-setting 资料取样：按 Cell.db/history_table.EID 列出此设置的工程记录、已保存属性及本次源 SHA256。"
+      ],
+      "tool_write": [
+        "当前仅支持读取工程设置记录。"
+      ],
+      "sample_verification": {
+        "conclusion": "工程配置已按厂家名和独立表编号定位。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 2,
+        "vendor_example_objects": 7,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "设置记录回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "资料取样",
+          "file": "dataloglist.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDDataSampling",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        }
+      ],
+      "binding_state_event": "定义取样地址、周期或触发条件，为趋势和历史显示提供数据。 新增一组采样，选择本机测试字及资料格式，选择周期取样并设间隔。"
+    },
+    {
+      "name": "趋势图",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "资料/历史 → 资料取样",
+      "purpose": "以折线显示取样数据随时间的变化。",
+      "properties": [
+        "Y轴",
+        "显示",
+        "时间刻度",
+        "按时间段",
+        "通道"
+      ],
+      "minimum_example": "先建一组资料取样，再选该索引、一个通道及 Y 轴范围。",
+      "ety": 41,
+      "id_prefix": "TD",
+      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 3,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "趋势图 \\ 一般属性 / 趋势图 / 通道 / Y 轴",
+          "file": "h_setobjecttrenddisplay.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDTrandChart",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U41TrendPictureCell, U41TrendPictureTool"
+        }
+      ],
+      "binding_state_event": "以折线显示取样数据随时间的变化。 先建一组资料取样，再选该索引、一个通道及 Y 轴范围。"
+    },
+    {
+      "name": "圆盘曲线图",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "资料/历史 → 资料取样",
+      "purpose": "把取样值按时间和半径显示在圆盘上。",
+      "properties": [
+        "资料取样元件索引",
+        "时间标签导出",
+        "通道显示控制",
+        "动态时间范围"
+      ],
+      "minimum_example": "先建资料取样，选择其索引，开启一个通道并设时间范围及量程。",
+      "ety": 42,
+      "id_prefix": "IT",
+      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "V107L data.hmi 已有四组取样且趋势图按钮启用，圆盘曲线图仍为灰色。V315E 默认模板也为灰色。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "本型号菜单灰色",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "资料/历史选单",
+          "file": "history_menu.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U42DiskCurveDialog",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U42DiskCurveCell, U42DiskCurveCellTool, U42DiskCurveDialog"
+        }
+      ],
+      "binding_state_event": "把取样值按时间和半径显示在圆盘上。 先建资料取样，选择其索引，开启一个通道并设时间范围及量程。"
+    },
+    {
+      "name": "历史数据显示",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "资料/历史 → 资料取样",
+      "purpose": "以表格列出已保存的取样数据。",
+      "properties": [
+        "资料取样元件索引",
+        "数据显示格式",
+        "列宽",
+        "自动更新数据"
+      ],
+      "minimum_example": "选已建取样组的索引、一个通道和日期列，设时间顺序及列宽。",
+      "ety": 43,
+      "id_prefix": "DD",
+      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 1,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "历史数据显示 \\ 一般属性 / 数据显示格式 / 标题",
+          "file": "h_setobject_datadisplay.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDHistoryDataShow",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U43HistoryDataCell, U43HistoryDataTool"
+        }
+      ],
+      "binding_state_event": "以表格列出已保存的取样数据。 选已建取样组的索引、一个通道和日期列，设时间顺序及列宽。"
+    },
+    {
+      "name": "事件登录",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "工程/背景设置",
+      "entry": "资料/历史 → 报警",
+      "purpose": "定义报警条件、类别和消息以及是否保存历史。",
+      "properties": [
+        "触发条件",
+        "读取地址",
+        "事件内容",
+        "类别"
+      ],
+      "minimum_example": "新增一条事件，触发条件选本机 LB40 为 ON，类别选 0，文字填“测试报警”。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "--find-setting 事件登录：按 Cell.db/event_table.EID 列出此设置的工程记录、已保存属性及本次源 SHA256。"
+      ],
+      "tool_write": [
+        "当前仅支持读取工程设置记录。"
+      ],
+      "sample_verification": {
+        "conclusion": "工程配置已按厂家名和独立表编号定位。",
+        "workspace_projects": 27,
+        "workspace_objects": 624,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 11,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "设置记录回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "事件登录",
+          "file": "select_event.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDEventRecord",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        }
+      ],
+      "binding_state_event": "定义报警条件、类别和消息以及是否保存历史。 新增一条事件，触发条件选本机 LB40 为 ON，类别选 0，文字填“测试报警”。"
+    },
+    {
+      "name": "报警条",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "资料/历史 → 报警",
+      "purpose": "用单行轮播或跑马灯显示当前报警。",
+      "properties": [
+        "显示的类别范围",
+        "跑马灯",
+        "轮播",
+        "移动速度"
+      ],
+      "minimum_example": "先建立类别 0 的事件，在报警条选显示类别 0，设置跑马灯速度及字体。",
+      "ety": 44,
+      "id_prefix": "AB",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 22,
+        "workspace_objects": 24,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 2,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "报警条 / 报警显示",
+          "file": "h_setobjecteventbar.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDAlarmBar",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U44AlarmSliderCell, U44AlarmSliderTool"
+        }
+      ],
+      "binding_state_event": "用单行轮播或跑马灯显示当前报警。 先建立类别 0 的事件，在报警条选显示类别 0，设置跑马灯速度及字体。"
+    },
+    {
+      "name": "报警显示",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "资料/历史 → 报警",
+      "purpose": "用列表显示当前符合触发条件的事件。",
+      "properties": [
+        "显示的类别范围",
+        "确认方式",
+        "确认地址",
+        "网格"
+      ],
+      "minimum_example": "选择事件类别 0，启用标题并设置网格，选择所需的确认方式。",
+      "ety": 45,
+      "id_prefix": "AL",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 19,
+        "workspace_objects": 19,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 2,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "报警显示 \\ 一般属性 / 报警",
+          "file": "h_setobjectalarmdisplay.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDAlarmShow",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U45AlarmShowCell, U45AlarmShowTool"
+        }
+      ],
+      "binding_state_event": "用列表显示当前符合触发条件的事件。 选择事件类别 0，启用标题并设置网格，选择所需的确认方式。"
+    },
+    {
+      "name": "事件显示",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "资料/历史 → 报警",
+      "purpose": "显示曾触发和恢复的事件及其历史。",
+      "properties": [
+        "显示的类别范围",
+        "确认方式",
+        "已恢复但已确认",
+        "查询触发位"
+      ],
+      "minimum_example": "先启用事件的历史保存，选择显示类别和时间栏，设置时间排序。",
+      "ety": 46,
+      "id_prefix": "ED",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 16,
+        "workspace_objects": 20,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 1,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "事件显示 \\ 一般属性 / 事件显示 / 排序 / 无数据警示",
+          "file": "h_setobjecteventdisplay.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDEventShowControl",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U46EventShowCell, U46EventShowTool"
+        }
+      ],
+      "binding_state_event": "显示曾触发和恢复的事件及其历史。 先启用事件的历史保存，选择显示类别和时间栏，设置时间排序。"
+    },
+    {
+      "name": "事件甘特图",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "资料/历史 → 报警",
+      "purpose": "按时间轴并排显示事件持续时间。",
+      "properties": [
+        "事件类别",
+        "时间范围",
+        "记录"
+      ],
+      "minimum_example": "在支持型号建一组有记录的报警事件，选择该事件类别与显示时间范围。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。子项以随版帮助或工具栏证明，逐项创建未验证。",
+      "tool_read": [
+        "未建立工具字段与此项的对应。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "V307E 资料/历史工具栏的事件甘特图按钮禁用。现有事件与报警例程中未确认专用对象。 V315E 出厂模板资料/历史工具栏也为灰色。",
+        "workspace_projects": null,
+        "workspace_objects": null,
+        "vendor_example_projects": null,
+        "vendor_example_objects": null,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "本型号菜单灰色",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "资料/历史选单",
+          "file": "history_menu.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "QObject",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        }
+      ],
+      "binding_state_event": "按时间轴并排显示事件持续时间。 在支持型号建一组有记录的报警事件，选择该事件类别与显示时间范围。"
+    },
+    {
+      "name": "配方数据库",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "工程/背景设置",
+      "entry": "资料/历史 → 配方数据",
+      "purpose": "定义配方字段、资料格式和记录，供检视与传输引用。",
+      "properties": [
+        "配方列表",
+        "数据类型",
+        "配方控制地址",
+        "地址长度"
+      ],
+      "minimum_example": "新建一张含一个 16 位整数字段的配方，增加一条测试记录。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "--find-setting 配方数据库：按 recipe.db/recipeInfo_table.ItemIndex 列出此设置的工程记录、已保存属性及本次源 SHA256。"
+      ],
+      "tool_write": [
+        "当前仅支持读取工程设置记录。"
+      ],
+      "sample_verification": {
+        "conclusion": "工程配置已按厂家名和独立表编号定位。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 2,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "设置记录回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "配方数据库",
+          "file": "sys_sprecipe.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "RecipeSql",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        }
+      ],
+      "binding_state_event": "定义配方字段、资料格式和记录，供检视与传输引用。 新建一张含一个 16 位整数字段的配方，增加一条测试记录。"
+    },
+    {
+      "name": "配方检视",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "资料/历史 → 配方数据",
+      "purpose": "在表格中浏览或编辑工程定义的配方。",
+      "properties": [
+        "配方名称",
+        "显示模式",
+        "过滤",
+        "禁止输入"
+      ],
+      "minimum_example": "选择上一步建好的配方，选要显示的字段，关闭编辑后作为查询表。",
+      "ety": 38,
+      "id_prefix": "RV",
+      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 5,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "配方检视",
+          "file": "h_recipe_view_page.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDRecipeView",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U38RecipeDataShowTool, U38recipeDataShow"
+        }
+      ],
+      "binding_state_event": "在表格中浏览或编辑工程定义的配方。 选择上一步建好的配方，选要显示的字段，关闭编辑后作为查询表。"
+    },
+    {
+      "name": "配方传输",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [
+        "配方数据传输"
+      ],
+      "kind": "画面元件",
+      "entry": "资料/历史 → 配方数据",
+      "purpose": "在配方记录与地址之间传送数据。",
+      "properties": [
+        "配方名称",
+        "传送模式",
+        "触发地址",
+        "字数量"
+      ],
+      "minimum_example": "选已建配方、配方数据写入设备、手动传输，将设备地址选为独立的本机测试字。",
+      "ety": 53,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "状态/语言文字 → EDA.TEX.TCB",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 2,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "配方传输",
+          "file": "h_recipe_view_page_1.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDRecipeTrans",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U53RecipeTransfer, U53RecipeTransferTool"
+        }
+      ],
+      "binding_state_event": "在配方记录与地址之间传送数据。 选已建配方、配方数据写入设备、手动传输，将设备地址选为独立的本机测试字。"
+    },
+    {
+      "name": "行列式清单",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "资料/历史 → 配方数据",
+      "purpose": "建立有行、列、选中项及滚动控制的可编排清单。",
+      "properties": [
+        "初始项目行数",
+        "单页显示项目行数",
+        "列宽",
+        "数据读取地址",
+        "可见项目总数"
+      ],
+      "minimum_example": "设一个数值栏、数据读取地址、初始项目行数 1 和列宽；选择只读展示或开启编辑。",
+      "ety": 58,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 1,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "未找到独立章节"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "U58RowColumnDialog",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U58RowColumnCell, U58RowColumnDialog, U58rowColumnItemTool"
+        }
+      ],
+      "binding_state_event": "建立有行、列、选中项及滚动控制的可编排清单。 设一个数值栏、数据读取地址、初始项目行数 1 和列宽；选择只读展示或开启编辑。"
+    },
+    {
+      "name": "备份(窗口)",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "资料/历史 → 备份",
+      "purpose": "触碰或事件触发时将记录复制到指定位置。",
+      "properties": [
+        "保存格式",
+        "事件类别范围",
+        "历史资料取样",
+        "启用"
+      ],
+      "minimum_example": "选择一个已有资料取样记录与 U盘1 的测试目录，设为手动触发。",
+      "ety": 48,
+      "id_prefix": "BU",
+      "vendor_support": "本机版本存在入口或元件类。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "状态/语言文字 → EDA.TEX.TCB",
+        "保存外观状态 → PCN.PBS.STV",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "已核对未旋转普通矩形的已有 x、y → OBS.NOR[2:4]。宽、高及该控件的专用参数保持原值，以本工程 --fields 为准。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 2,
+        "vendor_example_objects": 3,
+        "native_created": false,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "备份 (触发式) \\ 一般属性 / 高级",
+          "file": "h_setobject_backup.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDBackUpWindow",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U48BackupsWidgetCell, U48BackupsWidgetTool"
+        }
+      ],
+      "binding_state_event": "触碰或事件触发时将记录复制到指定位置。 选择一个已有资料取样记录与 U盘1 的测试目录，设为手动触发。"
+    },
+    {
+      "name": "备份(背景)",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "工程/背景设置",
+      "entry": "资料/历史 → 备份",
+      "purpose": "依据背景触发条件导出选定记录。",
+      "properties": [
+        "数据来源",
+        "外部储存装置",
+        "触发条件"
+      ],
+      "minimum_example": "选择需备份的取样记录、目标测试目录及一个本机触发位。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "tool_read": [
+        "未建立工具字段与此项的对应。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "V307E 示例备份入口禁用。已有 ETY48 是窗口备份，未校准背景备份记录、来源和触发字段。 V315E 出厂模板资料/历史工具栏也为灰色。",
+        "workspace_projects": null,
+        "workspace_objects": null,
+        "vendor_example_projects": null,
+        "vendor_example_objects": null,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "需要项目配置",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "资料/历史选单",
+          "file": "history_menu.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "BackupsDialog",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        }
+      ],
+      "binding_state_event": "依据背景触发条件导出选定记录。 选择需备份的取样记录、目标测试目录及一个本机触发位。"
+    },
+    {
+      "name": "导入/导出",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [
+        "导出/导入"
+      ],
+      "kind": "工程/背景设置",
+      "entry": "资料/历史 → 备份",
+      "purpose": "在外部存储与字符串表、文字标签或配方间交换资料。",
+      "properties": [
+        "类型",
+        "文件位置",
+        "触发方式"
+      ],
+      "minimum_example": "先建立测试配方，选导出、配方名和 U盘1 测试目录，指定触发方式。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "tool_read": [
+        "--find-setting 导入/导出：按 Cell.db/inputImport_table.EID 列出此设置的工程记录、已保存属性及本次源 SHA256。"
+      ],
+      "tool_write": [
+        "当前仅支持读取工程设置记录。"
+      ],
+      "sample_verification": {
+        "conclusion": "工程配置已按厂家名和独立表编号定位。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 1,
+        "vendor_example_objects": 1,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "设置记录回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "导入/导出",
+          "file": "h_recipe_import.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "InoutputDialog",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        }
+      ],
+      "binding_state_event": "在外部存储与字符串表、文字标签或配方间交换资料。 先建立测试配方，选导出、配方名和 U盘1 测试目录，指定触发方式。"
+    },
+    {
+      "name": "操作记录设置",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "工程/背景设置",
+      "entry": "资料/历史 → 操作记录",
+      "purpose": "为应记录的用户操作配置项目级记录。",
+      "properties": [
+        "保存设置",
+        "控制地址",
+        "HMI内存之最大记录数",
+        "停止保存操作记录"
+      ],
+      "minimum_example": "启用操作记录，在公共窗口的列表中仅选 SB_0，保留本机最大 1000 条，确认后可从资料/历史放置操作记录检视。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "已在 HC Touch VPro 1.3.68 / V107L 的独立工作副本中实际建立、保存和回读。",
+      "tool_read": [
+        "--find-setting \"操作记录设置\" 定位：wholepara_table.OPA[0] 为当前启用，OPA[1] 为记录条数；全局参数只投影该列。"
+      ],
+      "tool_write": [
+        "本版本仅从经过厂家差分校准的专用列读取。"
+      ],
+      "sample_verification": {
+        "conclusion": "工程配置已按厂家名和独立表编号定位。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": true,
+        "changed_and_read_back": false,
+        "status": "设置记录回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "操作记录 设置",
+          "file": "h_set_operation_log.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDOperatorRercord",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 / V107L",
+          "chapter": "资料/历史 → 操作记录，厂家单项配置差分"
+        }
+      ],
+      "binding_state_event": "为应记录的用户操作配置项目级记录。 启用操作记录，把一个测试按钮加入记录范围并填写记录描述。"
+    },
+    {
+      "name": "操作记录检视",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "资料/历史 → 操作记录",
+      "purpose": "按时间和内容查看已记录的操作。",
+      "properties": [
+        "显示顺序",
+        "日期",
+        "时间",
+        "标题名称"
+      ],
+      "minimum_example": "先启用操作记录，选时间顺序、日期和描述列，设定每页显示方式。",
+      "ety": 49,
+      "id_prefix": "OV",
+      "vendor_support": "V107L 启用操作记录并选择单个记录对象后，软件启用检视工具，已实际保存 OV_0。",
+      "tool_read": [
+        "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
+        "已有 OBS.NOR[2:6] → x、y、width、height。",
+        "其余属性可在 --json 的 element_table.EDA、PCN 中查看原值，未核实的键没有中文解释。"
+      ],
+      "tool_write": [
+        "未旋转的原有 x、y 可按本次 --fields 改动。"
+      ],
+      "sample_verification": {
+        "conclusion": "按画面与 EID 唯一定位，核对指定叶值、完整对象剩余内容及全工程其他元件行。",
+        "workspace_projects": 0,
+        "workspace_objects": 0,
+        "vendor_example_projects": 0,
+        "vendor_example_objects": 0,
+        "native_created": true,
+        "changed_and_read_back": true,
+        "status": "定点写入回读",
+        "record": "见独立验证目录“控件逐项实测/逐项覆盖表”。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "操作记录检视 \\ 一般属性 / 排序",
+          "file": "h_operationview.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "HTDOperatorRecordReview",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 程序元件类型名",
+          "type_symbols": "U49OperationShowUnit, U49OperationShowUnitTool"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 / V107L",
+          "chapter": "资料/历史 → 操作记录设置、操作记录检视，一般属性与厂家对象树"
+        }
+      ],
+      "binding_state_event": "按时间和内容查看已记录的操作。 先启用操作记录，选时间顺序、日期和描述列，设定每页显示方式。"
+    },
+    {
+      "name": "操作记录打印",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "工程/背景设置",
+      "entry": "资料/历史 → 操作记录",
+      "purpose": "把操作记录列表输出为图或打印报表。",
+      "properties": [
+        "输出方式",
+        "目标存储位置",
+        "输出记录"
+      ],
+      "minimum_example": "先启用操作记录，再在支持项目选择输出到外部存储的测试目录。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "tool_read": [
+        "未建立工具字段与此项的对应。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "V107L 启用记录并选中 SB_0 后，操作记录检视启用、打印仍为灰色。",
+        "workspace_projects": null,
+        "workspace_objects": null,
+        "vendor_example_projects": null,
+        "vendor_example_objects": null,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "需要项目配置",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "资料/历史选单",
+          "file": "history_menu.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "QObject",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        }
+      ],
+      "binding_state_event": "把操作记录列表输出为图或打印报表。 先启用操作记录，再在支持项目选择输出到外部存储的测试目录。"
+    },
+    {
+      "name": "数据库服务",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [
+        "数据库服务器"
+      ],
+      "kind": "工程/背景设置",
+      "entry": "资料/历史 → 数据库",
+      "purpose": "设置供取样记录或事件数据使用的数据服务连接。",
+      "properties": [
+        "服务连接",
+        "数据源",
+        "记录类别"
+      ],
+      "minimum_example": "在支持项目选择已配置的测试服务，选择要关联的测试记录。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "tool_read": [
+        "未建立工具字段与此项的对应。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "V307E 资料/历史数据库服务按钮为灰色。样本 dataserver 表为空，适用型号和服务配置待核实。 V315E 出厂模板资料/历史工具栏也为灰色。",
+        "workspace_projects": null,
+        "workspace_objects": null,
+        "vendor_example_projects": null,
+        "vendor_example_objects": null,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "本型号菜单灰色",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "资料/历史选单",
+          "file": "history_menu.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        }
+      ],
+      "binding_state_event": "设置供取样记录或事件数据使用的数据服务连接。 在支持项目选择已配置的测试服务，选择要关联的测试记录。"
+    },
+    {
+      "name": "SQL 查询",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "工程/背景设置",
+      "entry": "资料/历史 → 数据库",
+      "purpose": "配置与数据库交换数据的查询定义。",
+      "properties": [
+        "连接",
+        "读取设置",
+        "返回数据"
+      ],
+      "minimum_example": "使用已配置的测试库定义一个只读查询，选取一列并设置返回数据区。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "tool_read": [
+        "未建立工具字段与此项的对应。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "数据库服务需先可用。本次已核工程无启用的服务、查询定义和配置前后对照。 V315E 出厂模板资料/历史工具栏也为灰色。",
+        "workspace_projects": null,
+        "workspace_objects": null,
+        "vendor_example_projects": null,
+        "vendor_example_objects": null,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "需要项目配置",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "资料/历史选单",
+          "file": "history_menu.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "QObject",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        }
+      ],
+      "binding_state_event": "配置与数据库交换数据的查询定义。 使用已配置的测试库定义一个只读查询，选取一列并设置返回数据区。"
+    },
+    {
+      "name": "SQL 查询检视",
+      "software": "HC Touch VPro 1.3.68",
+      "aliases": [],
+      "kind": "画面元件",
+      "entry": "资料/历史 → 数据库",
+      "purpose": "在画面内浏览已定义的 SQL 查询结果。",
+      "properties": [
+        "查询定义",
+        "结果字段",
+        "显示布局"
+      ],
+      "minimum_example": "先建一个返回一列的测试查询，再选择该查询并配置显示列。",
+      "ety": null,
+      "id_prefix": null,
+      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。子项以随版帮助或工具栏证明，逐项创建未验证。",
+      "tool_read": [
+        "未建立工具字段与此项的对应。"
+      ],
+      "tool_write": [
+        "未开放此类型的写入。"
+      ],
+      "sample_verification": {
+        "conclusion": "依赖数据库服务及查询定义。本次样本没有可对应的结果显示对象，元件标识待核实。 V315E 出厂模板资料/历史工具栏也为灰色。",
+        "workspace_projects": null,
+        "workspace_objects": null,
+        "vendor_example_projects": null,
+        "vendor_example_objects": null,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "需要项目配置",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "资料/历史选单",
+          "file": "history_menu.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 安装语言资源 language_en_us.qm",
+          "contexts": [
+            "QObject",
+            "DataHistory_Attribute"
+          ],
+          "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        }
+      ],
+      "binding_state_event": "在画面内浏览已定义的 SQL 查询结果。 先建一个返回一列的测试查询，再选择该查询并配置显示列。"
+    }
+  ],
+  "manual_supplement": [
+    {
+      "name": "能源需量显示",
+      "aliases": [
+        "EI"
+      ],
+      "software": "HC Touch VPro 1.3.68",
+      "kind": "厂家资料补录（未计入工具箱）",
+      "entry": "当前安装版本的元件工具栏和资料/历史工具栏未核实创建入口。",
+      "purpose": "厂家元件名表示能源需量显示；本版随附中文帮助仅在元件 ID 表列名。",
+      "properties": [
+        "元件 ID 前缀 EI",
+        "属性窗口字段未核实"
+      ],
+      "binding_state_event": "未核实需量数据源、状态和事件。",
+      "minimum_example": "当前证据无法给出已确认的最小配置。若已有此元件，可先在厂家目录树按 EI_ 序号核对所属画面。",
+      "ety": null,
+      "id_prefix": "EI",
+      "vendor_support": "随版帮助与程序术语记录此元件；可创建的型号和菜单入口未核实。",
+      "tool_read": [
+        "未建立 ETY 对应或自动识别此控件。"
+      ],
+      "tool_write": [
+        "未开放。"
+      ],
+      "sample_verification": {
+        "conclusion": "Help.chm 元件 ID 与 Qt 术语有 EI，未核实工具栏入口、可创建型号及原生实例。",
+        "workspace_projects": null,
+        "workspace_objects": null,
+        "vendor_example_projects": null,
+        "vendor_example_objects": null,
+        "native_created": false,
+        "changed_and_read_back": false,
+        "status": "手册补录",
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+      },
+      "sources": [
+        {
+          "source": "HC Touch VPro 1.3.68 随附 Help.chm",
+          "chapter": "元件 ID 对应表",
+          "file": "object_id.html"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 language_en_us.qm",
+          "contexts": [
+            "QObject"
+          ]
+        }
+      ]
+    }
+  ]
+}

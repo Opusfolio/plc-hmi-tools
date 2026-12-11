@@ -1,0 +1,14 @@
+{
+  "software": "Sysctrl Studio 2.5.0.2150",
+  "results": {
+    "MC_ReadActualPosition": {
+      "file_readback": "已在 2.4.0.1450 与 2.5.0.1859 归档实样回读，Axis 输入改写为同值 USINT 常量，Busy 输出绑定新增内部 BOOL。2.5.0 副本另验证已有 Busy 绑定改到第二个 BOOL。",
+      "vendor_open": "见当前归档引脚定位与回读记录",
+      "offline_compile": "见当前归档引脚定位与回读记录",
+      "device_run": "未执行"
+    },
+    "TON": {"file_readback":"已在实样的 PT 输入将 T#0.5S 改写为 T#500ms。","vendor_open":"未执行","offline_compile":"未执行","device_run":"未执行"},
+    "MC_Home": {"file_readback":"已在实样的 Position 输入将 0 改写为 LREAL#0.0。","vendor_open":"未执行","offline_compile":"未执行","device_run":"未执行"},
+    "MC_CamIn": {"file_readback":"已在实样的 Periodic 输入将 true 改写为 BOOL#TRUE。","vendor_open":"未执行","offline_compile":"未执行","device_run":"未执行"}
+  }
+}

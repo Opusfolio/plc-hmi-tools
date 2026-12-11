@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "purpose": "厂商普通XJP保存封装的固定版本格式参数；不是工程用户密码",
+  "source": "本机TouchWin Pro Tool/XJDbTool/Hmi.BaseTool.dll的FileEncryptor静态版本表",
+  "versions": {
+    "0": "TouchWinPro123",
+    "1": "OvO123$!@#4T_T"
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "software": "Sysctrl Studio 2.5.0.2150",
+  "files": 32,
+  "distinct_sha256": 32,
+  "method": "每条指令在每个 SHA256 去重统计工程数；LAD 按调用节点，ST 分列直接调用、已声明标量实例与可判定的运算符。",
+  "observations": {
+    "ABS": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 310,
+      "different_sha256": 21
+    },
+    "ADD": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_operators": 615,
+      "different_sha256": 26
+    },
+    "AND": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_operators": 4105,
+      "different_sha256": 29
+    },
+    "ATAN": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 6,
+      "different_sha256": 2
+    },
+    "COS": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 6,
+      "different_sha256": 2
+    },
+    "DIV": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_operators": 1013,
+      "different_sha256": 27
+    },
+    "ECAT_GetSlaveStatus": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 17,
+      "different_sha256": 21,
+      "lad_nodes": 4
+    },
+    "EQ": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_operators": 1154,
+      "different_sha256": 29,
+      "lad_nodes": 4
+    },
+    "EXPT": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 16,
+      "different_sha256": 5
+    },
+    "F_TRIG": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 8,
+      "different_sha256": 4
+    },
+    "GE": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_operators": 464,
+      "different_sha256": 23
+    },
+    "GT": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_operators": 777,
+      "different_sha256": 28
+    },
+    "INT_TO_UINT": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 45,
+      "different_sha256": 20
+    },
+    "INT_TO_USINT": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 203,
+      "different_sha256": 22
+    },
+    "LE": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_operators": 251,
+      "different_sha256": 19
+    },
+    "LIMIT": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 524,
+      "different_sha256": 18
+    },
+    "LINT_TO_LREAL": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 22,
+      "different_sha256": 8
+    },
+    "LREAL_TO_DINT": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 24,
+      "different_sha256": 12
+    },
+    "LREAL_TO_INT": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 29,
+      "different_sha256": 11
+    },
+    "LREAL_TO_REAL": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 188,
+      "different_sha256": 17,
+      "lad_nodes": 6
+    },
+    "LT": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_operators": 904,
+      "different_sha256": 26
+    },
+    "MC_AxesGroupAddAxis": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 4,
+      "different_sha256": 4
+    },
+    "MC_AxesGroupDeleteAllAxis": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 4,
+      "different_sha256": 4
+    },
+    "MC_AxesGroupDeleteAxis": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 4,
+      "different_sha256": 4
+    },
+    "MC_AxesGroupEnable": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 4,
+      "different_sha256": 4
+    },
+    "MC_AxesGroupExit": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 4,
+      "different_sha256": 4
+    },
+    "MC_AxesGroupPause": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 4,
+      "different_sha256": 4
+    },
+    "MC_AxesGroupResume": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 4,
+      "different_sha256": 4
+    },
+    "MC_AxesGroupSetOverride": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 4,
+      "different_sha256": 4
+    },
+    "MC_CamIn": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 27,
+      "different_sha256": 16,
+      "lad_nodes": 48
+    },
+    "MC_ChangeCamCurve": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 16,
+      "different_sha256": 16,
+      "lad_nodes": 34
+    },
+    "MC_GearIn": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "lad_nodes": 2,
+      "different_sha256": 1
+    },
+    "MC_GearOut": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "lad_nodes": 2,
+      "different_sha256": 1
+    },
+    "MC_GetCamPoint": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 3,
+      "different_sha256": 3
+    },
+    "MC_Halt": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 34,
+      "different_sha256": 21,
+      "lad_nodes": 3
+    },
+    "MC_Home": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 22,
+      "different_sha256": 24,
+      "lad_nodes": 72
+    },
+    "MC_Jog": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 23,
+      "different_sha256": 25,
+      "lad_nodes": 68
+    },
+    "MC_MoveAbsolute": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 27,
+      "different_sha256": 25,
+      "lad_nodes": 36
+    },
+    "MC_MoveAdditive": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 17,
+      "different_sha256": 17
+    },
+    "MC_MoveContinuousVelocity": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "lad_nodes": 36,
+      "different_sha256": 4
+    },
+    "MC_MoveRelative": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 23,
+      "different_sha256": 22
+    },
+    "MC_MoveSuperimposed": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 18,
+      "different_sha256": 12,
+      "lad_nodes": 6
+    },
+    "MC_MoveVelocity": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 33,
+      "different_sha256": 17
+    },
+    "MC_Power": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 23,
+      "different_sha256": 26,
+      "lad_nodes": 68
+    },
+    "MC_ReadActualPosition": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 37,
+      "different_sha256": 21,
+      "lad_nodes": 66
+    },
+    "MC_ReadAxisError": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 17,
+      "different_sha256": 17
+    },
+    "MC_ReadParameter": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 14,
+      "different_sha256": 8
+    },
+    "MC_ReadStatus": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "lad_nodes": 72,
+      "different_sha256": 4
+    },
+    "MC_Reset": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 18,
+      "different_sha256": 22,
+      "lad_nodes": 40
+    },
+    "MC_SetAxisParm": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 14,
+      "different_sha256": 16,
+      "lad_nodes": 38
+    },
+    "MC_SetCamPoint": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 16,
+      "different_sha256": 16,
+      "lad_nodes": 90
+    },
+    "MC_SetPosition": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 45,
+      "different_sha256": 24,
+      "lad_nodes": 7
+    },
+    "MC_Stop": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 21,
+      "different_sha256": 25,
+      "lad_nodes": 76
+    },
+    "MC_SyncMoveAbsolute": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 12,
+      "different_sha256": 2
+    },
+    "MC_TorqueControl": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 17,
+      "different_sha256": 17
+    },
+    "MC_TouchProbe": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 9,
+      "different_sha256": 12,
+      "lad_nodes": 3
+    },
+    "MC_WriteParameter": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 53,
+      "different_sha256": 17
+    },
+    "MOD": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_operators": 48,
+      "different_sha256": 13
+    },
+    "MODREAL": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 20,
+      "different_sha256": 12
+    },
+    "MUL": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_operators": 1160,
+      "different_sha256": 29
+    },
+    "NE": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_operators": 507,
+      "different_sha256": 23
+    },
+    "NOT": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_operators": 2110,
+      "different_sha256": 29
+    },
+    "OR": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_operators": 2534,
+      "different_sha256": 29
+    },
+    "REAL_TO_INT": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 23,
+      "different_sha256": 19
+    },
+    "REAL_TO_LINT": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 22,
+      "different_sha256": 8
+    },
+    "REAL_TO_LREAL": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 8,
+      "different_sha256": 2
+    },
+    "REAL_TO_TIME": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 508,
+      "different_sha256": 22
+    },
+    "REAL_TO_UINT": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 4,
+      "different_sha256": 1
+    },
+    "R_TRIG": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 172,
+      "different_sha256": 23
+    },
+    "SHL": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 2,
+      "different_sha256": 1
+    },
+    "SIN": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 6,
+      "different_sha256": 2
+    },
+    "SQRT": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 4,
+      "different_sha256": 2
+    },
+    "SUB": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_operators": 584,
+      "different_sha256": 25
+    },
+    "TIME_TO_REAL": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 48,
+      "different_sha256": 17
+    },
+    "TON": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 614,
+      "different_sha256": 23,
+      "lad_nodes": 4
+    },
+    "UDINT_TO_REAL": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 2,
+      "different_sha256": 2
+    },
+    "UINT_TO_INT": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 5,
+      "different_sha256": 5
+    },
+    "UINT_TO_REAL": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 5,
+      "different_sha256": 5
+    },
+    "WORD_TO_UDINT": {
+      "status": "在真实工程中定位至调用语法、ST 运算符或 LAD 节点。",
+      "st_calls": 17,
+      "different_sha256": 17
+    }
+  }
+}

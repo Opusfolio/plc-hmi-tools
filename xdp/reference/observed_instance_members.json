@@ -1,0 +1,540 @@
+{
+  "vendor_software": "XDPPro 3.8.2_20261106，标签导出物的保存版本未在 XML 中声明",
+  "sampling": {
+    "实际XML文件": 558,
+    "不同标签导出": 29,
+    "有命中的标签导出": 8
+  },
+  "note": "成员名称、类型和文件内排列顺序来自实际 HMI_Label 层级。导出可能省略轴引用、指针、局部量等。不可用 HMI 地址顺序替代功能块调用顺序，不从标签推测输入输出。",
+  "types": {
+    "BMC_A_GEARIN": [
+      {
+        "members": [
+          {
+            "name": "Execute",
+            "type": "BOOL"
+          },
+          {
+            "name": "SourceType",
+            "type": "UINT"
+          },
+          {
+            "name": "ContinuousMode",
+            "type": "UINT"
+          },
+          {
+            "name": "BufferMode",
+            "type": "UINT"
+          },
+          {
+            "name": "Num",
+            "type": "LREAL"
+          },
+          {
+            "name": "Den",
+            "type": "LREAL"
+          },
+          {
+            "name": "Acc",
+            "type": "LREAL"
+          },
+          {
+            "name": "Deceleration",
+            "type": "LREAL"
+          },
+          {
+            "name": "Jerk",
+            "type": "LREAL"
+          },
+          {
+            "name": "ErrCode",
+            "type": "UINT"
+          },
+          {
+            "name": "InGear",
+            "type": "BOOL"
+          },
+          {
+            "name": "Busy",
+            "type": "BOOL"
+          },
+          {
+            "name": "Active",
+            "type": "BOOL"
+          },
+          {
+            "name": "Abort",
+            "type": "BOOL"
+          },
+          {
+            "name": "Err",
+            "type": "BOOL"
+          }
+        ],
+        "source_hashes": [
+          "9df85e752086da72f179f4a359ddd49c6ffe18d29a50054f4e3f83c6642a50f2"
+        ]
+      }
+    ],
+    "BMC_A_GEAROUT": [
+      {
+        "members": [
+          {
+            "name": "Execute",
+            "type": "BOOL"
+          },
+          {
+            "name": "Deceleration",
+            "type": "LREAL"
+          },
+          {
+            "name": "Jerk",
+            "type": "LREAL"
+          },
+          {
+            "name": "ErrCode",
+            "type": "UINT"
+          },
+          {
+            "name": "Done",
+            "type": "BOOL"
+          },
+          {
+            "name": "Busy",
+            "type": "BOOL"
+          },
+          {
+            "name": "Abort",
+            "type": "BOOL"
+          },
+          {
+            "name": "Err",
+            "type": "BOOL"
+          }
+        ],
+        "source_hashes": [
+          "9df85e752086da72f179f4a359ddd49c6ffe18d29a50054f4e3f83c6642a50f2"
+        ]
+      }
+    ],
+    "BMC_A_HALT": [
+      {
+        "members": [
+          {
+            "name": "Execute",
+            "type": "BOOL"
+          },
+          {
+            "name": "Deceleration",
+            "type": "LREAL"
+          },
+          {
+            "name": "Jerk",
+            "type": "LREAL"
+          },
+          {
+            "name": "BufferMode",
+            "type": "UINT"
+          },
+          {
+            "name": "ErrCode",
+            "type": "UINT"
+          },
+          {
+            "name": "Done",
+            "type": "BOOL"
+          },
+          {
+            "name": "Busy",
+            "type": "BOOL"
+          },
+          {
+            "name": "Active",
+            "type": "BOOL"
+          },
+          {
+            "name": "Abort",
+            "type": "BOOL"
+          },
+          {
+            "name": "Err",
+            "type": "BOOL"
+          }
+        ],
+        "source_hashes": [
+          "bb0559b2db81b0c2ba1dadd9bc5554b35037e8c5f918c52aafac09f7290ca0bd",
+          "9df85e752086da72f179f4a359ddd49c6ffe18d29a50054f4e3f83c6642a50f2",
+          "4d04ee19eaee100219d173729c5010e50cf1c56f66a97d8730de867c111ed217",
+          "3ee78681ab2500bea409431904eacfaa4ba2c55822a81501b15db07a336eee8a",
+          "3e2c772b2c4172a9d479ba338e253d438de3a50369586046371b381ceadf5eb8",
+          "ba1855cf63d7419e07f55dc1b717d1a34a56fc784da85e32aeaa563bf7af544d"
+        ]
+      }
+    ],
+    "BMC_A_MOVEA": [
+      {
+        "members": [
+          {
+            "name": "Execute",
+            "type": "BOOL"
+          },
+          {
+            "name": "Pos",
+            "type": "LREAL"
+          },
+          {
+            "name": "Vel",
+            "type": "LREAL"
+          },
+          {
+            "name": "Acc",
+            "type": "LREAL"
+          },
+          {
+            "name": "Deceleration",
+            "type": "LREAL"
+          },
+          {
+            "name": "Jerk",
+            "type": "LREAL"
+          },
+          {
+            "name": "ContinuousMode",
+            "type": "UINT"
+          },
+          {
+            "name": "Dir",
+            "type": "UINT"
+          },
+          {
+            "name": "BufferMode",
+            "type": "UINT"
+          },
+          {
+            "name": "ErrCode",
+            "type": "UINT"
+          },
+          {
+            "name": "Done",
+            "type": "BOOL"
+          },
+          {
+            "name": "Busy",
+            "type": "BOOL"
+          },
+          {
+            "name": "Active",
+            "type": "BOOL"
+          },
+          {
+            "name": "Abort",
+            "type": "BOOL"
+          },
+          {
+            "name": "Err",
+            "type": "BOOL"
+          }
+        ],
+        "source_hashes": [
+          "bb0559b2db81b0c2ba1dadd9bc5554b35037e8c5f918c52aafac09f7290ca0bd",
+          "9df85e752086da72f179f4a359ddd49c6ffe18d29a50054f4e3f83c6642a50f2",
+          "da1e8b4d03f9ddc5493b607c563bcee4460d86c087fd52c03f700dbfc03ef2d4",
+          "4d04ee19eaee100219d173729c5010e50cf1c56f66a97d8730de867c111ed217",
+          "3ee78681ab2500bea409431904eacfaa4ba2c55822a81501b15db07a336eee8a",
+          "3e2c772b2c4172a9d479ba338e253d438de3a50369586046371b381ceadf5eb8",
+          "ba1855cf63d7419e07f55dc1b717d1a34a56fc784da85e32aeaa563bf7af544d"
+        ]
+      }
+    ],
+    "BMC_A_MOVER": [
+      {
+        "members": [
+          {
+            "name": "Execute",
+            "type": "BOOL"
+          },
+          {
+            "name": "Pos",
+            "type": "LREAL"
+          },
+          {
+            "name": "Vel",
+            "type": "LREAL"
+          },
+          {
+            "name": "Acc",
+            "type": "LREAL"
+          },
+          {
+            "name": "Deceleration",
+            "type": "LREAL"
+          },
+          {
+            "name": "Jerk",
+            "type": "LREAL"
+          },
+          {
+            "name": "ContinuousMode",
+            "type": "UINT"
+          },
+          {
+            "name": "Dir",
+            "type": "UINT"
+          },
+          {
+            "name": "BufferMode",
+            "type": "UINT"
+          },
+          {
+            "name": "ErrCode",
+            "type": "UINT"
+          },
+          {
+            "name": "Done",
+            "type": "BOOL"
+          },
+          {
+            "name": "Busy",
+            "type": "BOOL"
+          },
+          {
+            "name": "Active",
+            "type": "BOOL"
+          },
+          {
+            "name": "Abort",
+            "type": "BOOL"
+          },
+          {
+            "name": "Err",
+            "type": "BOOL"
+          }
+        ],
+        "source_hashes": [
+          "9df85e752086da72f179f4a359ddd49c6ffe18d29a50054f4e3f83c6642a50f2"
+        ]
+      }
+    ],
+    "BMC_A_POWER": [
+      {
+        "members": [
+          {
+            "name": "Enable",
+            "type": "BOOL"
+          },
+          {
+            "name": "ErrCode",
+            "type": "UINT"
+          },
+          {
+            "name": "PwrStat",
+            "type": "BOOL"
+          }
+        ],
+        "source_hashes": [
+          "bb0559b2db81b0c2ba1dadd9bc5554b35037e8c5f918c52aafac09f7290ca0bd",
+          "9df85e752086da72f179f4a359ddd49c6ffe18d29a50054f4e3f83c6642a50f2",
+          "da1e8b4d03f9ddc5493b607c563bcee4460d86c087fd52c03f700dbfc03ef2d4",
+          "4d04ee19eaee100219d173729c5010e50cf1c56f66a97d8730de867c111ed217",
+          "3ee78681ab2500bea409431904eacfaa4ba2c55822a81501b15db07a336eee8a",
+          "3e2c772b2c4172a9d479ba338e253d438de3a50369586046371b381ceadf5eb8",
+          "ba1855cf63d7419e07f55dc1b717d1a34a56fc784da85e32aeaa563bf7af544d"
+        ]
+      }
+    ],
+    "BMC_A_RESET": [
+      {
+        "members": [
+          {
+            "name": "Execute",
+            "type": "BOOL"
+          },
+          {
+            "name": "ErrCode",
+            "type": "UINT"
+          },
+          {
+            "name": "Done",
+            "type": "BOOL"
+          },
+          {
+            "name": "Busy",
+            "type": "BOOL"
+          },
+          {
+            "name": "Err",
+            "type": "BOOL"
+          }
+        ],
+        "source_hashes": [
+          "bb0559b2db81b0c2ba1dadd9bc5554b35037e8c5f918c52aafac09f7290ca0bd",
+          "9df85e752086da72f179f4a359ddd49c6ffe18d29a50054f4e3f83c6642a50f2",
+          "da1e8b4d03f9ddc5493b607c563bcee4460d86c087fd52c03f700dbfc03ef2d4",
+          "4d04ee19eaee100219d173729c5010e50cf1c56f66a97d8730de867c111ed217",
+          "3ee78681ab2500bea409431904eacfaa4ba2c55822a81501b15db07a336eee8a",
+          "3e2c772b2c4172a9d479ba338e253d438de3a50369586046371b381ceadf5eb8",
+          "ba1855cf63d7419e07f55dc1b717d1a34a56fc784da85e32aeaa563bf7af544d"
+        ]
+      }
+    ],
+    "BMC_A_STOP": [
+      {
+        "members": [
+          {
+            "name": "Execute",
+            "type": "BOOL"
+          },
+          {
+            "name": "Deceleration",
+            "type": "LREAL"
+          },
+          {
+            "name": "Jerk",
+            "type": "LREAL"
+          },
+          {
+            "name": "StopMode",
+            "type": "UINT"
+          },
+          {
+            "name": "ErrCode",
+            "type": "UINT"
+          },
+          {
+            "name": "Done",
+            "type": "BOOL"
+          },
+          {
+            "name": "Busy",
+            "type": "BOOL"
+          },
+          {
+            "name": "Abort",
+            "type": "BOOL"
+          },
+          {
+            "name": "Err",
+            "type": "BOOL"
+          }
+        ],
+        "source_hashes": [
+          "9df85e752086da72f179f4a359ddd49c6ffe18d29a50054f4e3f83c6642a50f2",
+          "da1e8b4d03f9ddc5493b607c563bcee4460d86c087fd52c03f700dbfc03ef2d4"
+        ]
+      }
+    ],
+    "BMC_A_VELMOVE": [
+      {
+        "members": [
+          {
+            "name": "Execute",
+            "type": "BOOL"
+          },
+          {
+            "name": "Vel",
+            "type": "LREAL"
+          },
+          {
+            "name": "Acc",
+            "type": "LREAL"
+          },
+          {
+            "name": "Deceleration",
+            "type": "LREAL"
+          },
+          {
+            "name": "Jerk",
+            "type": "LREAL"
+          },
+          {
+            "name": "ContinuousMode",
+            "type": "UINT"
+          },
+          {
+            "name": "Dir",
+            "type": "UINT"
+          },
+          {
+            "name": "BufferMode",
+            "type": "UINT"
+          },
+          {
+            "name": "ErrCode",
+            "type": "UINT"
+          },
+          {
+            "name": "Done",
+            "type": "BOOL"
+          },
+          {
+            "name": "Busy",
+            "type": "BOOL"
+          },
+          {
+            "name": "Active",
+            "type": "BOOL"
+          },
+          {
+            "name": "Abort",
+            "type": "BOOL"
+          },
+          {
+            "name": "Err",
+            "type": "BOOL"
+          }
+        ],
+        "source_hashes": [
+          "bb0559b2db81b0c2ba1dadd9bc5554b35037e8c5f918c52aafac09f7290ca0bd",
+          "9df85e752086da72f179f4a359ddd49c6ffe18d29a50054f4e3f83c6642a50f2",
+          "4d04ee19eaee100219d173729c5010e50cf1c56f66a97d8730de867c111ed217",
+          "3ee78681ab2500bea409431904eacfaa4ba2c55822a81501b15db07a336eee8a",
+          "3e2c772b2c4172a9d479ba338e253d438de3a50369586046371b381ceadf5eb8",
+          "ba1855cf63d7419e07f55dc1b717d1a34a56fc784da85e32aeaa563bf7af544d"
+        ]
+      }
+    ],
+    "BMC_A_WRITE": [
+      {
+        "members": [
+          {
+            "name": "Execute",
+            "type": "BOOL"
+          },
+          {
+            "name": "Pos",
+            "type": "LREAL"
+          },
+          {
+            "name": "RelativeMode",
+            "type": "UINT"
+          },
+          {
+            "name": "BufferMode",
+            "type": "UINT"
+          },
+          {
+            "name": "ErrCode",
+            "type": "UINT"
+          },
+          {
+            "name": "Done",
+            "type": "BOOL"
+          },
+          {
+            "name": "Busy",
+            "type": "BOOL"
+          },
+          {
+            "name": "Err",
+            "type": "BOOL"
+          }
+        ],
+        "source_hashes": [
+          "9df85e752086da72f179f4a359ddd49c6ffe18d29a50054f4e3f83c6642a50f2",
+          "da1e8b4d03f9ddc5493b607c563bcee4460d86c087fd52c03f700dbfc03ef2d4",
+          "3e2c772b2c4172a9d479ba338e253d438de3a50369586046371b381ceadf5eb8"
+        ]
+      }
+    ]
+  }
+}
