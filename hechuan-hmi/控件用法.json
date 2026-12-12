@@ -16,6 +16,53 @@
     "historical_extra_unique": 80,
     "validation": "78份正式/厂家样本完整解析，另用厂家新建样本验证；历史工程与备份单列。82项逐名列出实测状态，另有1项手册补录。"
   },
+  "project_properties": [
+    {
+      "name": "HMI型号",
+      "aliases": [
+        "面板型号"
+      ],
+      "software": "HC Touch VPro 1.3.68",
+      "entry": "常用 → 系统参数 → HMI属性 → HMI型号",
+      "kind": "工程属性",
+      "purpose": "核对当前工程保存的面板型号和分辨率，按机型复验工具箱入口。",
+      "vendor_support": "V107L 和 V307EH 两个 800×480 型号在本版系统参数中可选。",
+      "tool_read": [
+        "Cell.db / hmi_table / rowid / HTY"
+      ],
+      "tool_write": [
+        "只读"
+      ],
+      "sample_verification": "厂家单改型号，HTY 从 V107L(800x480) 变为 V307EH(800x480)，995 行元件相同。",
+      "sources": [
+        "HC Touch VPro 1.3.68 系统参数设置",
+        "配置复核/厂家逐次保存对照.json"
+      ]
+    },
+    {
+      "name": "打印机型号",
+      "aliases": [
+        "打印机"
+      ],
+      "software": "HC Touch VPro 1.3.68",
+      "entry": "常用 → 系统参数 → HMI属性 → 打印机 → 型号",
+      "kind": "工程属性",
+      "purpose": "核对面板工程中的打印机类型、串口和波特率。操作记录打印的可用性需另查资料/历史工具栏。",
+      "vendor_support": "V107L 可将打印机型号从无切换为 START。",
+      "tool_read": [
+        "Cell.db / hmi_table / rowid / HMI.HPT",
+        "HMI.HPR.HCN 串口、HMI.HPR.HBR 波特率"
+      ],
+      "tool_write": [
+        "只读"
+      ],
+      "sample_verification": "V107L 已有 OV_0，设置 START 后回读 COM1 和 19200，操作记录打印仍灰色。",
+      "sources": [
+        "HC Touch VPro 1.3.68 系统参数设置",
+        "配置复核/厂家逐次保存对照.json"
+      ]
+    }
+  ],
   "entries": [
     {
       "name": "直线",
@@ -77,7 +124,18 @@
         }
       ],
       "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
-      "geometry_mode": 0
+      "geometry_mode": 0,
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "MOD 按原型保留，等尺寸；4/5/6 同步 POL 原点。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "自由线",
@@ -139,7 +197,18 @@
         }
       ],
       "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
-      "geometry_mode": 1
+      "geometry_mode": 1,
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "MOD 按原型保留，等尺寸；4/5/6 同步 POL 原点。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "连接线",
@@ -203,7 +272,18 @@
         }
       ],
       "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
-      "geometry_mode": 2
+      "geometry_mode": 2,
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "MOD 按原型保留，等尺寸；4/5/6 同步 POL 原点。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "弧",
@@ -267,7 +347,18 @@
         }
       ],
       "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
-      "geometry_mode": 3
+      "geometry_mode": 3,
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "MOD 按原型保留，等尺寸；4/5/6 同步 POL 原点。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "椭圆/圆",
@@ -332,7 +423,18 @@
         }
       ],
       "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
-      "geometry_mode": 4
+      "geometry_mode": 4,
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "MOD 按原型保留，等尺寸；4/5/6 同步 POL 原点。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "扇形",
@@ -396,7 +498,18 @@
         }
       ],
       "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
-      "geometry_mode": 5
+      "geometry_mode": 5,
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "MOD 按原型保留，等尺寸；4/5/6 同步 POL 原点。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "矩形",
@@ -462,7 +575,18 @@
         }
       ],
       "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
-      "geometry_mode": 6
+      "geometry_mode": 6,
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "MOD 按原型保留，等尺寸；4/5/6 同步 POL 原点。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "多边形",
@@ -527,7 +651,18 @@
         }
       ],
       "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
-      "geometry_mode": 7
+      "geometry_mode": 7,
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "MOD 按原型保留，等尺寸；4/5/6 同步 POL 原点。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "刻度",
@@ -585,7 +720,18 @@
         }
       ],
       "binding_state_event": "绘图入口打开动态刻度属性。在本样本未设置 PLC 绑定。仅凭 ETY18、DS_ 前缀或默认属性无法追溯对象由绘图还是图例入口创建。",
-      "shared_type_name": "动态刻度"
+      "shared_type_name": "动态刻度",
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "只验证绘图栏的默认静态 DS 模式，等尺寸。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "文字/批注",
@@ -656,7 +802,18 @@
           "type_symbols": "U01TextValueCell, U01TextValueTool, U1_toggled"
         }
       ],
-      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。"
+      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
+      "creation": {
+        "add": "独立及模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "独立文字；另有 add_text 无对象模板生成。共享词库拒绝。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "图片",
@@ -720,7 +877,18 @@
           "type_symbols": "U02PitureCell, U02PitureTool, U2_toggled"
         }
       ],
-      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。"
+      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅厂家系统 BC 图片，无项目缓存。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "向量图",
@@ -783,7 +951,18 @@
           "type_symbols": "U03VectorCell, U03VectorTool"
         }
       ],
-      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。"
+      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅空图源和系统边框布局，等尺寸。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "表格",
@@ -846,7 +1025,18 @@
           "type_symbols": "U04TableCell, U04TableTool"
         }
       ],
-      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。"
+      "binding_state_event": "静态绘图属性，无默认 PLC 动作。按状态/语言或显示条件绑定时，以该工程实际弹窗及字段为准。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "位状态指示灯",
@@ -912,7 +1102,18 @@
           "type_symbols": "U05BitStatusLightCell, U05BitStatusLightTool"
         }
       ],
-      "binding_state_event": "以读取地址当前值选择图文状态。按状态分别配置显示及闪烁。"
+      "binding_state_event": "以读取地址当前值选择图文状态。按状态分别配置显示及闪烁。",
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "已有 LB 读",
+        "action": "未开放",
+        "restriction": "只读指示灯；绑定限同模式 LB。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "多状态指示灯",
@@ -978,7 +1179,18 @@
           "type_symbols": "U06MoreStatusLightCell, U06MoreStatusLightTool"
         }
       ],
-      "binding_state_event": "以读取地址当前值选择图文状态。按状态分别配置显示及闪烁。"
+      "binding_state_event": "以读取地址当前值选择图文状态。按状态分别配置显示及闪烁。",
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "仅沿用",
+        "action": "未开放",
+        "restriction": "保留原有 RED、状态和模式，未开放改绑。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "位状态设置",
@@ -1043,7 +1255,18 @@
           "type_symbols": "U07BitStatusSettingCell, U07BitStatusSettingTool"
         }
       ],
-      "binding_state_event": "写入地址决定动作目标。设置类按手动或已配置条件触发，切换开关还用读取地址选择显示状态。"
+      "binding_state_event": "写入地址决定动作目标。设置类按手动或已配置条件触发，切换开关还用读取地址选择显示状态。",
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "仅沿用",
+        "action": "仅沿用",
+        "restriction": "继承原有 WRI 与设置动作，禁止改绑。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "多状态设置",
@@ -1109,7 +1332,18 @@
           "type_symbols": "U08MoreStatus_AttributeCell, U08MoreStatus_AttributeTool"
         }
       ],
-      "binding_state_event": "写入地址决定动作目标。设置类按手动或已配置条件触发，切换开关还用读取地址选择显示状态。"
+      "binding_state_event": "写入地址决定动作目标。设置类按手动或已配置条件触发，切换开关还用读取地址选择显示状态。",
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "已有 LW 写",
+        "action": "仅沿用",
+        "restriction": "仅已核验 MML=1 与 MTF=0，动作原样保留。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "位状态切换开关",
@@ -1177,7 +1411,18 @@
           "type_symbols": "U09BitStatusSwitchCell, U09BitStatusSwitchTool"
         }
       ],
-      "binding_state_event": "写入地址决定动作目标。设置类按手动或已配置条件触发，切换开关还用读取地址选择显示状态。"
+      "binding_state_event": "写入地址决定动作目标。设置类按手动或已配置条件触发，切换开关还用读取地址选择显示状态。",
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "已有 LB 同址读写",
+        "action": "仅沿用",
+        "restriction": "成对同址，动作及原生见证一致。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "多状态切换开关",
@@ -1244,7 +1489,18 @@
           "type_symbols": "U10MoreStatusBtnCell, U10MoreStatusBtnTool"
         }
       ],
-      "binding_state_event": "写入地址决定动作目标。设置类按手动或已配置条件触发，切换开关还用读取地址选择显示状态。"
+      "binding_state_event": "写入地址决定动作目标。设置类按手动或已配置条件触发，切换开关还用读取地址选择显示状态。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "功能键",
@@ -1313,7 +1569,18 @@
           "type_symbols": "U11Function_AttributeCell, U11Function_AttributeTool"
         }
       ],
-      "binding_state_event": "窗口操作直接引用窗口编号。按下或松开由界面选项指定；文件查询目前只解释直接切换基本窗口模式的目标号。"
+      "binding_state_event": "窗口操作直接引用窗口编号。按下或松开由界面选项指定；文件查询目前只解释直接切换基本窗口模式的目标号。",
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "直接切页",
+        "restriction": "仅直接切换 FFF=0，目标基本页存在。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "复合式按钮",
@@ -1382,7 +1649,18 @@
           "type_symbols": "U12MulFunButtonCell, U12MulFunButtonDialog, U12MulFunButtonTool"
         }
       ],
-      "binding_state_event": "按下时动作与释放时动作分别维护；指示灯状态可独立取位或字。"
+      "binding_state_event": "按下时动作与释放时动作分别维护；指示灯状态可独立取位或字。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "滑动开关",
@@ -1448,7 +1726,18 @@
           "type_symbols": "U13SliderTool, U13sliderAttribute"
         }
       ],
-      "binding_state_event": "拖动滑块调节一个字地址的值。 以 LW3 为监看与写入地址，设范围 0～100，选择向右增加。"
+      "binding_state_event": "拖动滑块调节一个字地址的值。 以 LW3 为监看与写入地址，设范围 0～100，选择向右增加。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "项目选单",
@@ -1514,7 +1803,18 @@
           "type_symbols": "U14ItemSelectCell, U14ItemSelectTool"
         }
       ],
-      "binding_state_event": "从列表选择一项并写入对应数值。 建立“低速”“高速”两项，把对应值 0、1 写入选定的 LW4。"
+      "binding_state_event": "从列表选择一项并写入对应数值。 建立“低速”“高速”两项，把对应值 0、1 写入选定的 LW4。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "数值",
@@ -1580,7 +1880,18 @@
           "type_symbols": "U15NumberValueCell, U15NumberValueTool"
         }
       ],
-      "binding_state_event": "显示读取地址；开启输入后按键盘确认写入。启用分别读写时须分别核对两个地址。"
+      "binding_state_event": "显示读取地址；开启输入后按键盘确认写入。启用分别读写时须分别核对两个地址。",
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "已有 4x 显示、LW 输入",
+        "action": "未开放",
+        "restriction": "数值显示或输入，成对同址，CTP、FOM、IPP 需有等价实例。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "字符",
@@ -1644,7 +1955,18 @@
           "type_symbols": "U16InputCharCell, U16InputCharTool"
         }
       ],
-      "binding_state_event": "显示读取地址；开启输入后按键盘确认写入。启用分别读写时须分别核对两个地址。"
+      "binding_state_event": "显示读取地址；开启输入后按键盘确认写入。启用分别读写时须分别核对两个地址。",
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "仅沿用",
+        "action": "未开放",
+        "restriction": "仅字符显示；不改地址或编码。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "圆饼图",
@@ -1708,7 +2030,18 @@
           "type_symbols": "U17CakePicture, U17CakePictureControl, U17CakePictureTool"
         }
       ],
-      "binding_state_event": "按通道数值绘制各部分所占比例。 配置两个通道，将数据源指向两个独立字值，选不同的图案颜色并开启百分比显示。"
+      "binding_state_event": "按通道数值绘制各部分所占比例。 配置两个通道，将数据源指向两个独立字值，选不同的图案颜色并开启百分比显示。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "动态刻度",
@@ -1772,7 +2105,18 @@
           "type_symbols": "U18DynamicScaleCell, U18DynamicScaleTool"
         }
       ],
-      "binding_state_event": "为图例显示可配置刻度范围和文字。 选择水平刻度，把最小与最大值设为 0、100，设置主刻度与副刻度。"
+      "binding_state_event": "为图例显示可配置刻度范围和文字。 选择水平刻度，把最小与最大值设为 0、100，设置主刻度与副刻度。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "与刻度共用 ETY18；动态模式未验证新增。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "数据群组显示",
@@ -1835,7 +2179,18 @@
           "type_symbols": "U19DataGroupCell, U19DataGroupShowDialog, U19DataGroupShowTool"
         }
       ],
-      "binding_state_event": "用折线显示一组地址里的数值。 选择一个通道，设置数据保存起始地址、数据个数地址及显示点数，给通道指定颜色。"
+      "binding_state_event": "用折线显示一组地址里的数值。 选择一个通道，设置数据保存起始地址、数据个数地址及显示点数，给通道指定颜色。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "XY曲线图",
@@ -1901,7 +2256,18 @@
           "type_symbols": "U20XyCurveDialog, U20xyCurveCell, U20xyCurveTool"
         }
       ],
-      "binding_state_event": "把两组数值作为 X 与 Y 坐标绘线。 创建一个通道，分别配置 X 资料和 Y 资料及两轴范围，选择描点样式。"
+      "binding_state_event": "把两组数值作为 X 与 Y 坐标绘线。 创建一个通道，分别配置 X 资料和 Y 资料及两轴范围，选择描点样式。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "棒图",
@@ -1966,7 +2332,18 @@
           "type_symbols": "U21StickMapCell, U21StickMapTool"
         }
       ],
-      "binding_state_event": "以条形长度表示所读数值。 取 LW20，设一般型直条及范围 0～100，选择向上增加。"
+      "binding_state_event": "以条形长度表示所读数值。 取 LW20，设一般型直条及范围 0～100，选择向上增加。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "表针",
@@ -2031,7 +2408,18 @@
           "type_symbols": "U22WatchHandLimit, U22WatchHandTool"
         }
       ],
-      "binding_state_event": "用指针角度表示寄存器数值。 读 LW21，设量程 0～100、起始角度和结束角度，选指针形状。"
+      "binding_state_event": "用指针角度表示寄存器数值。 读 LW21，设量程 0～100、起始角度和结束角度，选指针形状。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "动态绘图",
@@ -2093,7 +2481,18 @@
           "type_symbols": "U23DynamicPainter, U23DynamicPainterCell, U23DynamicPainterTool"
         }
       ],
-      "binding_state_event": "运行时读取属性地址并绘制图形。 添加一条线，把属性地址设为专用字区，按帮助定义填入端点和颜色数据。"
+      "binding_state_event": "运行时读取属性地址并绘制图形。 添加一条线，把属性地址设为专用字区，按帮助定义填入端点和颜色数据。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "按画面与 EID 唯一定位。本轮未开放相应专用参数写入。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "移动图形",
@@ -2159,7 +2558,18 @@
           "type_symbols": "U24MoveImageCell, U24MoveImageTool"
         }
       ],
-      "binding_state_event": "用地址控制图形状态和位置。 取一段连续三个字的区域，依帮助顺序存状态、X、Y，设置坐标范围及图形。"
+      "binding_state_event": "用地址控制图形状态和位置。 取一段连续三个字的区域，依帮助顺序存状态、X、Y，设置坐标范围及图形。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "按画面与 EID 唯一定位。本轮未开放相应专用参数写入。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "动画",
@@ -2224,7 +2634,18 @@
           "type_symbols": "U25AnimatiomAtrCell, U25AnimatiomAtrTool"
         }
       ],
-      "binding_state_event": "按预先设置的轨迹改变图形位置与状态。 画一条有两个位置点的路径，选择基于位置模式并配置读取地址及图形状态。"
+      "binding_state_event": "按预先设置的轨迹改变图形位置与状态。 画一条有两个位置点的路径，选择基于位置模式并配置读取地址及图形状态。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "按画面与 EID 唯一定位。本轮未开放相应专用参数写入。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "流动块",
@@ -2287,7 +2708,18 @@
           "type_symbols": "U26FlowBlockAtrCell, U26FlowBlockAtrTool"
         }
       ],
-      "binding_state_event": "在管道内显示流动方向和速度。 绘一条水平导管，设滑块长度和间隔，选固定速度并指定颜色。"
+      "binding_state_event": "在管道内显示流动方向和速度。 绘一条水平导管，设滑块长度和间隔，选固定速度并指定颜色。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "按画面与 EID 唯一定位。本轮未开放相应专用参数写入。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "PLC控制",
@@ -2337,7 +2769,18 @@
           "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
         }
       ],
-      "binding_state_event": "为工程登记由寄存器触发的控制动作。 在控制列表新增一项，选择切换窗口类型，指定控制地址和所需窗口编号来源。"
+      "binding_state_event": "为工程登记由寄存器触发的控制动作。 在控制列表新增一项，选择切换窗口类型，指定控制地址和所需窗口编号来源。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "工程配置已按厂家名和独立表编号定位。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "间接窗口",
@@ -2399,7 +2842,18 @@
           "type_symbols": "U27ImplantWidgetCell, U27ImplantWidgetTool"
         }
       ],
-      "binding_state_event": "把读取的字值当作要打开的子窗口编号。 绑定 LW30，把目标子窗口建在工程中，在画面设好子窗口显示区域。"
+      "binding_state_event": "把读取的字值当作要打开的子窗口编号。 绑定 LW30，把目标子窗口建在工程中，在画面设好子窗口显示区域。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "直接窗口",
@@ -2462,7 +2916,18 @@
           "type_symbols": "U27ImplantWidgetCell（间接与直接窗口共用属性族，另据样本直接窗口的 WZH、触发地址及两种窗口手册区分。）"
         }
       ],
-      "binding_state_event": "根据一个位的状态显示指定子窗口。 选择一个已有子窗口编号，读取 LB30，选 ON 时显示并设置弹出范围。"
+      "binding_state_event": "根据一个位的状态显示指定子窗口。 选择一个已有子窗口编号，读取 LB30，选 ON 时显示并设置弹出范围。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "资料传输(窗口)",
@@ -2530,7 +2995,18 @@
           "type_symbols": "U29WidgetDataTranstCell, U29WidgetDataTranstTool"
         }
       ],
-      "binding_state_event": "由触碰或触发地址执行一次数据复制。 选手动及 Word，来源 LW31、目标 LW32、字数 1，指定松开时发出指令。"
+      "binding_state_event": "由触碰或触发地址执行一次数据复制。 选手动及 Word，来源 LW31、目标 LW32、字数 1，指定松开时发出指令。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "资料传输(背景)",
@@ -2588,7 +3064,18 @@
           "chapter": "元件 → 其他/资料传输，厂家单项配置差分"
         }
       ],
-      "binding_state_event": "工程按设定的时间间隔和条件复制寄存器。 在背景列表新增一个定时式传输，设来源 LW33、目标 LW34、字数 1 和传输间隔。"
+      "binding_state_event": "工程按设定的时间间隔和条件复制寄存器。 在背景列表新增一个定时式传输，设来源 LW33、目标 LW34、字数 1 和传输间隔。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "工程配置已按厂家名和独立表编号定位。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "图片检视",
@@ -2650,7 +3137,18 @@
           "type_symbols": "U30PictureView, U30PictureViewDialog, U30PictureViewTool"
         }
       ],
-      "binding_state_event": "浏览存储介质中的图片。 选择 U盘1 上的示例图片目录，选固定根目录及标题栏位置。"
+      "binding_state_event": "浏览存储介质中的图片。 选择 U盘1 上的示例图片目录，选固定根目录及标题栏位置。",
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅原生 hardcopy 固定模式，等尺寸；设备文件未验。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "PDF检视器",
@@ -2668,7 +3166,7 @@
       "minimum_example": "选择 U盘1 和已有测试 PDF 的路径，启用页面控制后配置控制地址。",
       "ety": 31,
       "id_prefix": "PR",
-      "vendor_support": "已在 1.3.68 的 V107L 实际菜单看到“PDF检视器”，此工程中为灰色。其他型号须查实际项目或厂家的型号说明。",
+      "vendor_support": "HC Touch VPro 1.3.68 有对应功能入口。V107L、V315E、V511P 的已测工程入口灰色，启用条件待实证。",
       "tool_read": [
         "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
         "已有 OBS.NOR[2:6] → x、y、width、height。",
@@ -2686,7 +3184,19 @@
         "native_created": false,
         "changed_and_read_back": false,
         "status": "本型号菜单灰色",
-        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。",
+        "availability": {
+          "tested_disabled_models": [
+            "V107L",
+            "V315E",
+            "V511P"
+          ],
+          "enablement_confirmed": false,
+          "configuration_evidence": "需可用机型和外部存储 PDF 文件，待核 ETY31。",
+          "native_evidence": [
+            "配置复核/V511P_媒体.jpeg"
+          ]
+        }
       },
       "sources": [
         {
@@ -2712,7 +3222,18 @@
           "type_symbols": "U31PDFCheckView, U31PDFCheckViewCell, U31PDFCheckViewTool"
         }
       ],
-      "binding_state_event": "在支持的面板上显示 PDF 文档。 选择 U盘1 和已有测试 PDF 的路径，启用页面控制后配置控制地址。"
+      "binding_state_event": "在支持的面板上显示 PDF 文档。 选择 U盘1 和已有测试 PDF 的路径，启用页面控制后配置控制地址。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "V107L 媒体子菜单禁用此项。样本未见 ETY31；其他型号启用条件待核实。 V315E（1920×1080）的媒体菜单也为灰色。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "媒体播放器",
@@ -2731,7 +3252,7 @@
       "minimum_example": "选择 U盘1 的测试视频目录，设为使用用户界面控制，关闭循环回放。",
       "ety": 32,
       "id_prefix": "MP",
-      "vendor_support": "已在 1.3.68 的 V107L 实际菜单看到“媒体播放器”，此工程中为灰色。其他型号须查实际项目或厂家的型号说明。",
+      "vendor_support": "HC Touch VPro 1.3.68 有对应功能入口。V107L、V315E、V511P 的已测工程入口灰色，启用条件待实证。",
       "tool_read": [
         "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
         "已有 OBS.NOR[2:6] → x、y、width、height。",
@@ -2749,7 +3270,19 @@
         "native_created": false,
         "changed_and_read_back": false,
         "status": "本型号菜单灰色",
-        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。",
+        "availability": {
+          "tested_disabled_models": [
+            "V107L",
+            "V315E",
+            "V511P"
+          ],
+          "enablement_confirmed": false,
+          "configuration_evidence": "需可用机型及可播放的媒体文件，待核 ETY32。",
+          "native_evidence": [
+            "配置复核/V511P_媒体.jpeg"
+          ]
+        }
       },
       "sources": [
         {
@@ -2775,7 +3308,18 @@
           "type_symbols": "U32MediumPlayCell, U32MediumPlayDialog, U32MediumPlayTool"
         }
       ],
-      "binding_state_event": "播放外部设备中的媒体文件。 选择 U盘1 的测试视频目录，设为使用用户界面控制，关闭循环回放。"
+      "binding_state_event": "播放外部设备中的媒体文件。 选择 U盘1 的测试视频目录，设为使用用户界面控制，关闭循环回放。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "V107L 媒体子菜单禁用此项。样本未见 ETY32；其他型号启用条件待核实。 V315E（1920×1080）的媒体菜单也为灰色。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "影像输入",
@@ -2793,7 +3337,7 @@
       "minimum_example": "在支持该功能的型号选择 USB 摄像头，配置影像显示区域和编码格式。",
       "ety": 33,
       "id_prefix": "VI",
-      "vendor_support": "已在 1.3.68 的 V107L 实际菜单看到“影像输入”，此工程中为灰色。其他型号须查实际项目或厂家的型号说明。",
+      "vendor_support": "HC Touch VPro 1.3.68 有对应功能入口。V107L、V315E、V511P 的已测工程入口灰色，启用条件待实证。",
       "tool_read": [
         "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
         "已有 OBS.NOR[2:6] → x、y、width、height。",
@@ -2811,7 +3355,19 @@
         "native_created": false,
         "changed_and_read_back": false,
         "status": "本型号菜单灰色",
-        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。",
+        "availability": {
+          "tested_disabled_models": [
+            "V107L",
+            "V315E",
+            "V511P"
+          ],
+          "enablement_confirmed": false,
+          "configuration_evidence": "需核对支持摄像头输入的硬件和来源，待核 ETY33。",
+          "native_evidence": [
+            "配置复核/V511P_媒体.jpeg"
+          ]
+        }
       },
       "sources": [
         {
@@ -2837,7 +3393,18 @@
           "type_symbols": "U33ImageInputCell, U33ImageInputDialog, U33imageInputTool"
         }
       ],
-      "binding_state_event": "显示兼容摄像头的实时影像。 在支持该功能的型号选择 USB 摄像头，配置影像显示区域和编码格式。"
+      "binding_state_event": "显示兼容摄像头的实时影像。 在支持该功能的型号选择 USB 摄像头，配置影像显示区域和编码格式。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "V107L 媒体子菜单禁用此项。样本未见 ETY33；输入硬件、型号及原生工程待核实。 V315E（1920×1080）的媒体菜单也为灰色。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "二维码显示",
@@ -2900,7 +3467,18 @@
           "type_symbols": "U34ORCodeShowDialog, U34QrCodeCell, U34QrCodeCellTool"
         }
       ],
-      "binding_state_event": "把固定字符串或寄存器内容编码成二维码。 使用固定字符串 TEST01，选择校正标准和前景色，在窗口拖出方形区域。"
+      "binding_state_event": "把固定字符串或寄存器内容编码成二维码。 使用固定字符串 TEST01，选择校正标准和前景色，在窗口拖出方形区域。",
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅固定文本，等尺寸，ASCII 限原长。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "微信二维码显示",
@@ -2916,7 +3494,7 @@
       "minimum_example": "选择元件 → 条形码，在支持该项的机型检查微信二维码显示能否打开；V107L 上无法建立可验证的最小配置。",
       "ety": null,
       "id_prefix": null,
-      "vendor_support": "已在 HC Touch VPro 1.3.68 / V107L 的条形码菜单看到此项，当前禁用。",
+      "vendor_support": "HC Touch VPro 1.3.68 有对应功能入口。V107L、V315E、V511P 的已测工程入口灰色，启用条件待实证。",
       "tool_read": [
         "未确认画面类型及本项专用字段。"
       ],
@@ -2932,7 +3510,19 @@
         "native_created": false,
         "changed_and_read_back": false,
         "status": "本型号菜单灰色",
-        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。",
+        "availability": {
+          "tested_disabled_models": [
+            "V107L",
+            "V315E",
+            "V511P"
+          ],
+          "enablement_confirmed": false,
+          "configuration_evidence": "需微信专用入口和实样，现有普通二维码不能替代。",
+          "native_evidence": [
+            "配置复核/V511P_条形码.jpeg"
+          ]
+        }
       },
       "sources": [
         {
@@ -2944,7 +3534,18 @@
           "chapter": "未找到对应的独立章节"
         }
       ],
-      "binding_state_event": "适用机型、寄存器、状态及动作尚无样本证据。"
+      "binding_state_event": "适用机型、寄存器、状态及动作尚无样本证据。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "V107L 条形码子菜单中为灰色。普通二维码已实际创建，微信项自身的 ETY 与适用机型待核实。 V315E 条形码子菜单也为灰色。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "条形码扫描仪",
@@ -2962,8 +3563,8 @@
       ],
       "minimum_example": "在具备 Android 摄影机的支持机型选择条形码扫描仪，放置后用元件 ID 前缀 BS 核对。安装版未找到此项专用参数页，未核实地址配置。",
       "ety": null,
-      "id_prefix": null,
-      "vendor_support": "已在 1.3.68 的 V107L 实际菜单看到“条形码扫描仪”，此工程中为灰色。其他型号须查实际项目或厂家的型号说明。",
+      "id_prefix": "BS",
+      "vendor_support": "HC Touch VPro 1.3.68 有对应功能入口。V107L、V315E、V511P 的已测工程入口灰色，启用条件待实证。",
       "tool_read": [
         "未建立工具字段与此项的对应。"
       ],
@@ -2979,7 +3580,19 @@
         "native_created": false,
         "changed_and_read_back": false,
         "status": "本型号菜单灰色",
-        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。",
+        "availability": {
+          "tested_disabled_models": [
+            "V107L",
+            "V315E",
+            "V511P"
+          ],
+          "enablement_confirmed": false,
+          "configuration_evidence": "厂家 ID 表中的 BS 使用 Android 摄影机，USB/串口条码设置另计。",
+          "native_evidence": [
+            "配置复核/V511P_条形码.jpeg"
+          ]
+        }
       },
       "sources": [
         {
@@ -2996,7 +3609,18 @@
           "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
         }
       ],
-      "binding_state_event": "调用带摄像头型号的扫码输入。 在具备 Android 摄影机的支持机型选择条形码扫描仪，放置后用元件 ID 前缀 BS 核对。安装版未找到此项专用参数页，未核实地址配置。"
+      "binding_state_event": "调用带摄像头型号的扫码输入。 在具备 Android 摄影机的支持机型选择条形码扫描仪，放置后用元件 ID 前缀 BS 核对。安装版未找到此项专用参数页，未核实地址配置。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "V107L 条形码子菜单中为灰色。未确认原生对象或专用配置记录及型号。 V315E 条形码子菜单也为灰色。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "日期/时间",
@@ -3060,7 +3684,18 @@
           "type_symbols": "U36TimeDataCell, U36TimeDataTool"
         }
       ],
-      "binding_state_event": "显示面板 RTC 的日期和时间。 开启时间，格式选 HH:MM:SS，选择字体与对齐方式。"
+      "binding_state_event": "显示面板 RTC 的日期和时间。 开启时间，格式选 HH:MM:SS，选择字体与对齐方式。",
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "保留原时钟模式；不改时钟来源。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "计时器",
@@ -3118,7 +3753,18 @@
           "type_symbols": "U52TimerAtrCell, U52TimerAtrTool"
         }
       ],
-      "binding_state_event": "在窗口背景根据输入位、时间条件和模式更新输出。 选延时开关(ON)、时间单位 1.0 秒，指定输入位、预设时间及导出位。"
+      "binding_state_event": "在窗口背景根据输入位、时间条件和模式更新输出。 选延时开关(ON)、时间单位 1.0 秒，指定输入位、预设时间及导出位。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "按画面与 EID 唯一定位。本轮未开放相应专用参数写入。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "排程",
@@ -3169,7 +3815,18 @@
           "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
         }
       ],
-      "binding_state_event": "在设定的日历时间修改位或字。 新增一个排程，选每天的目标时刻，设定时将本机测试位 LB31 设为 ON。"
+      "binding_state_event": "在设定的日历时间修改位或字。 新增一个排程，选每天的目标时刻，设定时将本机测试位 LB31 设为 ON。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "工程配置已按厂家名和独立表编号定位。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "动作触发(窗口)",
@@ -3231,7 +3888,18 @@
           "chapter": "元件 → 其他/动作触发，窗口10或背景设置（见逐项验证报告）"
         }
       ],
-      "binding_state_event": "按窗口或地址条件执行分组动作。 选择“窗口开启”作为条件，添加一组仅设置本机测试位的动作。"
+      "binding_state_event": "按窗口或地址条件执行分组动作。 选择“窗口开启”作为条件，添加一组仅设置本机测试位的动作。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "按画面与 EID 唯一定位。本轮未开放相应专用参数写入。厂家实建 AP_0，窗口开启、动作组1延时50ms。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "动作触发(背景)",
@@ -3290,7 +3958,18 @@
           "chapter": "元件 → 其他/动作触发，窗口10或背景设置（见逐项验证报告）"
         }
       ],
-      "binding_state_event": "在工程背景监听触发条件并执行动作组。 新增背景规则，以本机 LB32 从 OFF 到 ON 为条件，添加一项测试动作。"
+      "binding_state_event": "在工程背景监听触发条件并执行动作组。 新增背景规则，以本机 LB32 从 OFF 到 ON 为条件，添加一项测试动作。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "工程配置已按厂家名和独立表编号定位。GUI 单一新增规则使 actionWin_table 从0变1，全部9行画面元件保持原值。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "VNC Viewer",
@@ -3308,7 +3987,7 @@
       "minimum_example": "在支持型号放置窗口，填写授权测试主机的 IP 和服务端口，并选择颜色级别。",
       "ety": 37,
       "id_prefix": "RA",
-      "vendor_support": "已在 1.3.68 的 V107L 实际菜单看到“VNC Viewer”，此工程中为灰色。其他型号须查实际项目或厂家的型号说明。",
+      "vendor_support": "HC Touch VPro 1.3.68 有对应功能入口。V107L、V315E、V511P 的已测工程入口灰色，启用条件待实证。",
       "tool_read": [
         "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
         "已有 OBS.NOR[2:6] → x、y、width、height。",
@@ -3326,7 +4005,19 @@
         "native_created": false,
         "changed_and_read_back": false,
         "status": "本型号菜单灰色",
-        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。",
+        "availability": {
+          "tested_disabled_models": [
+            "V107L",
+            "V315E",
+            "V511P"
+          ],
+          "enablement_confirmed": false,
+          "configuration_evidence": "需支持检视器的机型及远端主机设置，VNC 通讯设置不能替代 ETY37。",
+          "native_evidence": [
+            "配置复核/V511P_媒体.jpeg"
+          ]
+        }
       },
       "sources": [
         {
@@ -3352,7 +4043,18 @@
           "type_symbols": "U37VNCViewerCell, U37VNCViewerDialog, U37VNCViewerTool"
         }
       ],
-      "binding_state_event": "嵌入远端设备画面的检视窗口。 在支持型号放置窗口，填写授权测试主机的 IP 和服务端口，并选择颜色级别。"
+      "binding_state_event": "嵌入远端设备画面的检视窗口。 在支持型号放置窗口，填写授权测试主机的 IP 和服务端口，并选择颜色级别。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "V107L 的媒体菜单中为灰色。工程中的 VNC 通讯配置与画面上的 ETY37 对象需分开核实。 V315E（1920×1080）的媒体菜单也为灰色。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "PLC网页浏览器",
@@ -3370,7 +4072,7 @@
       "minimum_example": "在“预设 URL”填写已有的测试页面并设置浏览区域，按需启用网址控制列。",
       "ety": 57,
       "id_prefix": null,
-      "vendor_support": "已在 1.3.68 的 V107L 实际菜单看到“PLC网页浏览器”，此工程中为灰色。其他型号须查实际项目或厂家的型号说明。",
+      "vendor_support": "HC Touch VPro 1.3.68 有对应功能入口。V107L、V315E、V511P 的已测工程入口灰色，启用条件待实证。",
       "tool_read": [
         "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
         "已有 OBS.NOR[2:6] → x、y、width、height。",
@@ -3388,7 +4090,19 @@
         "native_created": false,
         "changed_and_read_back": false,
         "status": "本型号菜单灰色",
-        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。",
+        "availability": {
+          "tested_disabled_models": [
+            "V107L",
+            "V315E",
+            "V511P"
+          ],
+          "enablement_confirmed": false,
+          "configuration_evidence": "需可用机型及可访问的 PLC 网页，待核 ETY57。",
+          "native_evidence": [
+            "配置复核/V511P_媒体.jpeg"
+          ]
+        }
       },
       "sources": [
         {
@@ -3409,7 +4123,18 @@
           "type_symbols": "U57PlcWebBrowser, U57PlcWebBrowserCell, U57PlcWebBrowserTool"
         }
       ],
-      "binding_state_event": "在支持的型号内展示指定网页。 在“预设 URL”填写已有的测试页面并设置浏览区域，按需启用网址控制列。"
+      "binding_state_event": "在支持的型号内展示指定网页。 在“预设 URL”填写已有的测试页面并设置浏览区域，按需启用网址控制列。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "V107L 的媒体菜单中为灰色。样本缺少 ETY57 对象；支持机型与以太网配置未核实。 V315E（1920×1080）的媒体菜单也为灰色。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "联系人编辑",
@@ -3427,8 +4152,8 @@
       ],
       "minimum_example": "先定义一个测试分组和联系人，再在支持型号放置编辑器，选取该条联系人核对显示。",
       "ety": null,
-      "id_prefix": null,
-      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。子项以随版帮助或工具栏证明，逐项创建未验证。",
+      "id_prefix": "CE",
+      "vendor_support": "HC Touch VPro 1.3.68 有对应功能入口。V307E、V511P、V517E 的已测工程入口灰色，启用条件待实证。",
       "tool_read": [
         "未建立工具字段与此项的对应。"
       ],
@@ -3444,7 +4169,20 @@
         "native_created": false,
         "changed_and_read_back": false,
         "status": "本型号菜单灰色",
-        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。",
+        "availability": {
+          "tested_disabled_models": [
+            "V307E",
+            "V511P",
+            "V517E"
+          ],
+          "enablement_confirmed": false,
+          "configuration_evidence": "需可用面板和联系人姓名、邮件分组样本，厂家 ID 表前缀 CE。",
+          "native_evidence": [
+            "配置复核/V511P_元件.txt",
+            "配置复核/V517E_元件.jpeg"
+          ]
+        }
       },
       "sources": [
         {
@@ -3459,9 +4197,25 @@
             "Element_Attribute"
           ],
           "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件ID对应表",
+          "file": "object_id.html"
         }
       ],
-      "binding_state_event": "在允许的面板工程上显示联系人名称、邮件及分组供编辑。 先定义一个测试分组和联系人，再在支持型号放置编辑器，选取该条联系人核对显示。"
+      "binding_state_event": "在允许的面板工程上显示联系人名称、邮件及分组供编辑。 先定义一个测试分组和联系人，再在支持型号放置编辑器，选取该条联系人核对显示。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "V307E 示例的元件工具栏为灰色。未取得有联系人工程配置、可编辑控件的型号样本。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "文件浏览器",
@@ -3523,7 +4277,18 @@
           "type_symbols": "U40FileBrowser, U40FileBrowserDialog, U40FileBrowserTool"
         }
       ],
-      "binding_state_event": "浏览目录并输出用户选择的文件名称。 选择 U盘1，过滤 PDF，选择返回完整路径并准备字符串目标区域。"
+      "binding_state_event": "浏览目录并输出用户选择的文件名称。 选择 U盘1，过滤 PDF，选择返回完整路径并准备字符串目标区域。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "触发条件",
@@ -3576,7 +4341,18 @@
           "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
         }
       ],
-      "binding_state_event": "比较地址或条件，并将布尔结果输出到位。 新增一个条件，比较一个本机字值与常数，将判定结果写到专用本机测试位。"
+      "binding_state_event": "比较地址或条件，并将布尔结果输出到位。 新增一个条件，比较一个本机字值与常数，将判定结果写到专用本机测试位。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "工程配置已按厂家名和独立表编号定位。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "文件管理",
@@ -3637,7 +4413,18 @@
           "chapter": "元件 → 文件操作，窗口10或背景设置（见逐项验证报告）"
         }
       ],
-      "binding_state_event": "用左右文件列表浏览两个存储位置。 将左边设为本地，右边设为 U盘1，打开后浏览测试文件夹。"
+      "binding_state_event": "用左右文件列表浏览两个存储位置。 将左边设为本地，右边设为 U盘1，打开后浏览测试文件夹。",
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅 LPO=RPO=0 默认布局，等尺寸。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "自定义(窗口)",
@@ -3657,7 +4444,7 @@
       "minimum_example": "在支持型号选择工程已有的插件库，按插件接口填写初始化参数和读写地址列表后放置。",
       "ety": 100,
       "id_prefix": null,
-      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "vendor_support": "HC Touch VPro 1.3.68 有对应功能入口。V307E、V511P、V517E 的已测工程入口灰色，启用条件待实证。",
       "tool_read": [
         "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
         "已有 OBS.NOR[2:6] → x、y、width、height。",
@@ -3675,7 +4462,20 @@
         "native_created": false,
         "changed_and_read_back": false,
         "status": "本型号菜单灰色",
-        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。",
+        "availability": {
+          "tested_disabled_models": [
+            "V307E",
+            "V511P",
+            "V517E"
+          ],
+          "enablement_confirmed": false,
+          "configuration_evidence": "自定义总入口禁用，需带插件的窗口实例核对 ETY100。",
+          "native_evidence": [
+            "配置复核/V511P_元件.txt",
+            "配置复核/V517E_元件.jpeg"
+          ]
+        }
       },
       "sources": [
         {
@@ -3695,7 +4495,18 @@
           "type_symbols": "U100CustomControlDialog, U100customControl, U100customControlTool"
         }
       ],
-      "binding_state_event": "放置依赖插件库的自定义画面元件。 在支持型号选择工程已有的插件库，按插件接口填写初始化参数和读写地址列表后放置。"
+      "binding_state_event": "放置依赖插件库的自定义画面元件。 在支持型号选择工程已有的插件库，按插件接口填写初始化参数和读写地址列表后放置。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "V307E 示例的自定义入口灰色。样本缺少 ETY100 和能对照插件参数的窗口实例。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "自定义(背景)",
@@ -3713,7 +4524,7 @@
       "minimum_example": "在支持型号打开背景配置，选择工程已有的插件库并按插件接口指定初始化数据和地址。",
       "ety": null,
       "id_prefix": null,
-      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "vendor_support": "HC Touch VPro 1.3.68 有对应功能入口。V307E、V511P、V517E 的已测工程入口灰色，启用条件待实证。",
       "tool_read": [
         "未建立工具字段与此项的对应。"
       ],
@@ -3729,7 +4540,20 @@
         "native_created": false,
         "changed_and_read_back": false,
         "status": "本型号菜单灰色",
-        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。",
+        "availability": {
+          "tested_disabled_models": [
+            "V307E",
+            "V511P",
+            "V517E"
+          ],
+          "enablement_confirmed": false,
+          "configuration_evidence": "自定义总入口禁用，需带插件和非空 customWin_table 的工程。",
+          "native_evidence": [
+            "配置复核/V511P_元件.txt",
+            "配置复核/V517E_元件.jpeg"
+          ]
+        }
       },
       "sources": [
         {
@@ -3745,7 +4569,18 @@
           "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
         }
       ],
-      "binding_state_event": "为具有背景接口的已安装插件配置初始化参数。 在支持型号打开背景配置，选择工程已有的插件库并按插件接口指定初始化数据和地址。"
+      "binding_state_event": "为具有背景接口的已安装插件配置初始化参数。 在支持型号打开背景配置，选择工程已有的插件库并按插件接口指定初始化数据和地址。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "V307E 示例的自定义入口灰色。样本 customWin_table 无记录，未取得带背景插件的工程。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "资料取样",
@@ -3796,7 +4631,18 @@
           "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
         }
       ],
-      "binding_state_event": "定义取样地址、周期或触发条件，为趋势和历史显示提供数据。 新增一组采样，选择本机测试字及资料格式，选择周期取样并设间隔。"
+      "binding_state_event": "定义取样地址、周期或触发条件，为趋势和历史显示提供数据。 新增一组采样，选择本机测试字及资料格式，选择周期取样并设间隔。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "工程配置已按厂家名和独立表编号定位。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "趋势图",
@@ -3860,7 +4706,18 @@
           "type_symbols": "U41TrendPictureCell, U41TrendPictureTool"
         }
       ],
-      "binding_state_event": "以折线显示取样数据随时间的变化。 先建一组资料取样，再选该索引、一个通道及 Y 轴范围。"
+      "binding_state_event": "以折线显示取样数据随时间的变化。 先建一组资料取样，再选该索引、一个通道及 Y 轴范围。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "圆盘曲线图",
@@ -3878,7 +4735,7 @@
       "minimum_example": "先建资料取样，选择其索引，开启一个通道并设时间范围及量程。",
       "ety": 42,
       "id_prefix": "IT",
-      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "vendor_support": "HC Touch VPro 1.3.68 有对应功能入口。V107L、V315E、V511P、V517E 的已测工程入口灰色，启用条件待实证。",
       "tool_read": [
         "EBN → 画面编号；EID → 对象标识；BEW → 画面内排列顺序；PCN.ESI → 类型内序号。",
         "已有 OBS.NOR[2:6] → x、y、width、height。",
@@ -3896,7 +4753,23 @@
         "native_created": false,
         "changed_and_read_back": false,
         "status": "本型号菜单灰色",
-        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。",
+        "availability": {
+          "tested_disabled_models": [
+            "V107L",
+            "V315E",
+            "V511P",
+            "V517E"
+          ],
+          "enablement_confirmed": false,
+          "configuration_evidence": "V107L 四组取样且趋势图可用仍未启用，待取得带圆盘曲线图的样本。",
+          "native_evidence": [
+            "配置复核/V107L_已启用记录且有检视.txt",
+            "配置复核/V107L_改为START打印机后.txt",
+            "配置复核/V511P_资料历史.jpeg",
+            "配置复核/V517E_资料历史.jpeg"
+          ]
+        }
       },
       "sources": [
         {
@@ -3922,7 +4795,18 @@
           "type_symbols": "U42DiskCurveCell, U42DiskCurveCellTool, U42DiskCurveDialog"
         }
       ],
-      "binding_state_event": "把取样值按时间和半径显示在圆盘上。 先建资料取样，选择其索引，开启一个通道并设时间范围及量程。"
+      "binding_state_event": "把取样值按时间和半径显示在圆盘上。 先建资料取样，选择其索引，开启一个通道并设时间范围及量程。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "V107L data.hmi 已有四组取样且趋势图按钮启用，圆盘曲线图仍为灰色。V315E 默认模板也为灰色。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "历史数据显示",
@@ -3985,7 +4869,18 @@
           "type_symbols": "U43HistoryDataCell, U43HistoryDataTool"
         }
       ],
-      "binding_state_event": "以表格列出已保存的取样数据。 选已建取样组的索引、一个通道和日期列，设时间顺序及列宽。"
+      "binding_state_event": "以表格列出已保存的取样数据。 选已建取样组的索引、一个通道和日期列，设时间顺序及列宽。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "事件登录",
@@ -4036,7 +4931,18 @@
           "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
         }
       ],
-      "binding_state_event": "定义报警条件、类别和消息以及是否保存历史。 新增一条事件，触发条件选本机 LB40 为 ON，类别选 0，文字填“测试报警”。"
+      "binding_state_event": "定义报警条件、类别和消息以及是否保存历史。 新增一条事件，触发条件选本机 LB40 为 ON，类别选 0，文字填“测试报警”。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "工程配置已按厂家名和独立表编号定位。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "报警条",
@@ -4099,7 +5005,18 @@
           "type_symbols": "U44AlarmSliderCell, U44AlarmSliderTool"
         }
       ],
-      "binding_state_event": "用单行轮播或跑马灯显示当前报警。 先建立类别 0 的事件，在报警条选显示类别 0，设置跑马灯速度及字体。"
+      "binding_state_event": "用单行轮播或跑马灯显示当前报警。 先建立类别 0 的事件，在报警条选显示类别 0，设置跑马灯速度及字体。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "报警显示",
@@ -4162,7 +5079,18 @@
           "type_symbols": "U45AlarmShowCell, U45AlarmShowTool"
         }
       ],
-      "binding_state_event": "用列表显示当前符合触发条件的事件。 选择事件类别 0，启用标题并设置网格，选择所需的确认方式。"
+      "binding_state_event": "用列表显示当前符合触发条件的事件。 选择事件类别 0，启用标题并设置网格，选择所需的确认方式。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "事件显示",
@@ -4225,7 +5153,18 @@
           "type_symbols": "U46EventShowCell, U46EventShowTool"
         }
       ],
-      "binding_state_event": "显示曾触发和恢复的事件及其历史。 先启用事件的历史保存，选择显示类别和时间栏，设置时间排序。"
+      "binding_state_event": "显示曾触发和恢复的事件及其历史。 先启用事件的历史保存，选择显示类别和时间栏，设置时间排序。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "事件甘特图",
@@ -4241,8 +5180,8 @@
       ],
       "minimum_example": "在支持型号建一组有记录的报警事件，选择该事件类别与显示时间范围。",
       "ety": null,
-      "id_prefix": null,
-      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。子项以随版帮助或工具栏证明，逐项创建未验证。",
+      "id_prefix": "GC",
+      "vendor_support": "HC Touch VPro 1.3.68 有对应功能入口。V107L、V307E、V315E、V511P、V517E 的已测工程入口灰色，启用条件待实证。",
       "tool_read": [
         "未建立工具字段与此项的对应。"
       ],
@@ -4258,7 +5197,24 @@
         "native_created": false,
         "changed_and_read_back": false,
         "status": "本型号菜单灰色",
-        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。",
+        "availability": {
+          "tested_disabled_models": [
+            "V107L",
+            "V307E",
+            "V315E",
+            "V511P",
+            "V517E"
+          ],
+          "enablement_confirmed": false,
+          "configuration_evidence": "需事件历史和可用机型的 GC 原生对象，对照普通事件显示。",
+          "native_evidence": [
+            "配置复核/V107L_已启用记录且有检视.txt",
+            "配置复核/V107L_改为START打印机后.txt",
+            "配置复核/V511P_资料历史.jpeg",
+            "配置复核/V517E_资料历史.jpeg"
+          ]
+        }
       },
       "sources": [
         {
@@ -4273,9 +5229,25 @@
             "DataHistory_Attribute"
           ],
           "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件ID对应表",
+          "file": "object_id.html"
         }
       ],
-      "binding_state_event": "按时间轴并排显示事件持续时间。 在支持型号建一组有记录的报警事件，选择该事件类别与显示时间范围。"
+      "binding_state_event": "按时间轴并排显示事件持续时间。 在支持型号建一组有记录的报警事件，选择该事件类别与显示时间范围。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "V307E 资料/历史工具栏的事件甘特图按钮禁用。现有事件与报警例程中未确认专用对象。 V315E 出厂模板资料/历史工具栏也为灰色。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "配方数据库",
@@ -4326,7 +5298,18 @@
           "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
         }
       ],
-      "binding_state_event": "定义配方字段、资料格式和记录，供检视与传输引用。 新建一张含一个 16 位整数字段的配方，增加一条测试记录。"
+      "binding_state_event": "定义配方字段、资料格式和记录，供检视与传输引用。 新建一张含一个 16 位整数字段的配方，增加一条测试记录。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "工程配置已按厂家名和独立表编号定位。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "配方检视",
@@ -4389,7 +5372,18 @@
           "type_symbols": "U38RecipeDataShowTool, U38recipeDataShow"
         }
       ],
-      "binding_state_event": "在表格中浏览或编辑工程定义的配方。 选择上一步建好的配方，选要显示的字段，关闭编辑后作为查询表。"
+      "binding_state_event": "在表格中浏览或编辑工程定义的配方。 选择上一步建好的配方，选要显示的字段，关闭编辑后作为查询表。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "配方传输",
@@ -4450,7 +5444,18 @@
           "type_symbols": "U53RecipeTransfer, U53RecipeTransferTool"
         }
       ],
-      "binding_state_event": "在配方记录与地址之间传送数据。 选已建配方、配方数据写入设备、手动传输，将设备地址选为独立的本机测试字。"
+      "binding_state_event": "在配方记录与地址之间传送数据。 选已建配方、配方数据写入设备、手动传输，将设备地址选为独立的本机测试字。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "行列式清单",
@@ -4507,7 +5512,18 @@
           "type_symbols": "U58RowColumnCell, U58RowColumnDialog, U58rowColumnItemTool"
         }
       ],
-      "binding_state_event": "建立有行、列、选中项及滚动控制的可编排清单。 设一个数值栏、数据读取地址、初始项目行数 1 和列宽；选择只读展示或开启编辑。"
+      "binding_state_event": "建立有行、列、选中项及滚动控制的可编排清单。 设一个数值栏、数据读取地址、初始项目行数 1 和列宽；选择只读展示或开启编辑。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "备份(窗口)",
@@ -4571,26 +5587,39 @@
           "type_symbols": "U48BackupsWidgetCell, U48BackupsWidgetTool"
         }
       ],
-      "binding_state_event": "触碰或事件触发时将记录复制到指定位置。 选择一个已有资料取样记录与 U盘1 的测试目录，设为手动触发。"
+      "binding_state_event": "触碰或事件触发时将记录复制到指定位置。 选择一个已有资料取样记录与 U盘1 的测试目录，设为手动触发。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "仅校准已存字段；专用依赖未核实。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "备份(背景)",
       "software": "HC Touch VPro 1.3.68",
-      "aliases": [],
+      "aliases": [
+        "背景备份"
+      ],
       "kind": "工程/背景设置",
       "entry": "资料/历史 → 备份",
-      "purpose": "依据背景触发条件导出选定记录。",
+      "purpose": "将配方、事件、取样、配方数据库或操作记录备份到外接存储设备或作为邮件附件发送。",
       "properties": [
         "数据来源",
-        "外部储存装置",
+        "外接存储或邮件",
         "触发条件"
       ],
       "minimum_example": "选择需备份的取样记录、目标测试目录及一个本机触发位。",
       "ety": null,
       "id_prefix": null,
-      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "vendor_support": "HC Touch VPro 1.3.68 有对应功能入口。V107L、V307E、V315E、V511P、V517E 的已测工程入口灰色，启用条件待实证。",
       "tool_read": [
-        "未建立工具字段与此项的对应。"
+        "前置取样可用 --find-setting 资料取样 核对。窗口备份 ETY48 与背景设置分开处理，未核实背景记录字段。"
       ],
       "tool_write": [
         "未开放此类型的写入。"
@@ -4604,7 +5633,25 @@
         "native_created": false,
         "changed_and_read_back": false,
         "status": "需要项目配置",
-        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。",
+        "availability": {
+          "tested_disabled_models": [
+            "V107L",
+            "V307E",
+            "V315E",
+            "V511P",
+            "V517E"
+          ],
+          "enablement_confirmed": false,
+          "configuration_evidence": "V107L 有四组取样且窗口备份启用，背景入口仍禁用。待核外部存储或邮件目标和触发记录。",
+          "native_evidence": [
+            "配置复核/V107L_已启用记录且有检视.txt",
+            "配置复核/V107L_改为START打印机后.txt",
+            "配置复核/V511P_资料历史.jpeg",
+            "配置复核/V517E_资料历史.jpeg",
+            "配置复核/厂家逐次保存对照.json"
+          ]
+        }
       },
       "sources": [
         {
@@ -4621,7 +5668,18 @@
           "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
         }
       ],
-      "binding_state_event": "依据背景触发条件导出选定记录。 选择需备份的取样记录、目标测试目录及一个本机触发位。"
+      "binding_state_event": "只在支持此功能的离线副本核对背景规则。仅窗口备份的帮助列出远端备份服务器，背景规则不可据此推定。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "V307E 示例备份入口禁用。已有 ETY48 是窗口备份，未校准背景备份记录、来源和触发字段。 V315E 出厂模板资料/历史工具栏也为灰色。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "导入/导出",
@@ -4673,7 +5731,18 @@
           "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
         }
       ],
-      "binding_state_event": "在外部存储与字符串表、文字标签或配方间交换资料。 先建立测试配方，选导出、配方名和 U盘1 测试目录，指定触发方式。"
+      "binding_state_event": "在外部存储与字符串表、文字标签或配方间交换资料。 先建立测试配方，选导出、配方名和 U盘1 测试目录，指定触发方式。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "工程配置已按厂家名和独立表编号定位。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "操作记录设置",
@@ -4728,7 +5797,18 @@
           "chapter": "资料/历史 → 操作记录，厂家单项配置差分"
         }
       ],
-      "binding_state_event": "为应记录的用户操作配置项目级记录。 启用操作记录，把一个测试按钮加入记录范围并填写记录描述。"
+      "binding_state_event": "为应记录的用户操作配置项目级记录。 启用操作记录，把一个测试按钮加入记录范围并填写记录描述。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "工程配置已按厂家名和独立表编号定位。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "操作记录检视",
@@ -4794,7 +5874,18 @@
           "chapter": "资料/历史 → 操作记录设置、操作记录检视，一般属性与厂家对象树"
         }
       ],
-      "binding_state_event": "按时间和内容查看已记录的操作。 先启用操作记录，选时间顺序、日期和描述列，设定每页显示方式。"
+      "binding_state_event": "按时间和内容查看已记录的操作。 先启用操作记录，选时间顺序、日期和描述列，设定每页显示方式。",
+      "creation": {
+        "add": "模板",
+        "copy": "同工程模板",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "须已启用 OPA，固定列布局，等尺寸。",
+        "file_readback": true,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "操作记录打印",
@@ -4802,7 +5893,7 @@
       "aliases": [],
       "kind": "工程/背景设置",
       "entry": "资料/历史 → 操作记录",
-      "purpose": "把操作记录列表输出为图或打印报表。",
+      "purpose": "将操作记录列表另存为外接存储中的 JPEG 文件，或经打印机输出报表。",
       "properties": [
         "输出方式",
         "目标存储位置",
@@ -4811,9 +5902,9 @@
       "minimum_example": "先启用操作记录，再在支持项目选择输出到外部存储的测试目录。",
       "ety": null,
       "id_prefix": null,
-      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "vendor_support": "HC Touch VPro 1.3.68 有对应功能入口。V107L、V511P、V517E 的已测工程入口灰色，启用条件待实证。",
       "tool_read": [
-        "未建立工具字段与此项的对应。"
+        "前置配置可用 --find-setting 打印机型号 及 --find-setting 操作记录设置 核对。未核实打印记录字段。"
       ],
       "tool_write": [
         "未开放此类型的写入。"
@@ -4827,7 +5918,24 @@
         "native_created": false,
         "changed_and_read_back": false,
         "status": "需要项目配置",
-        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。",
+        "availability": {
+          "tested_disabled_models": [
+            "V107L",
+            "V511P",
+            "V517E"
+          ],
+          "enablement_confirmed": false,
+          "configuration_evidence": "V107L 已有操作记录和 OV_0，打印机由无改为 START 仍未启用。待核实际打印或 JPEG 输出记录。",
+          "native_evidence": [
+            "配置复核/V107L_已启用记录且有检视.txt",
+            "配置复核/V107L_改为START打印机后.txt",
+            "配置复核/V511P_资料历史.jpeg",
+            "配置复核/V517E_资料历史.jpeg",
+            "配置复核/厂家逐次保存对照.json",
+            "配置复核/V107L_打印备份服务器.txt"
+          ]
+        }
       },
       "sources": [
         {
@@ -4844,7 +5952,18 @@
           "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
         }
       ],
-      "binding_state_event": "把操作记录列表输出为图或打印报表。 先启用操作记录，再在支持项目选择输出到外部存储的测试目录。"
+      "binding_state_event": "核对操作记录设置、记录检视、打印机或外接存储。V107L 有已启用的操作记录和 START 打印机时，打印入口仍为灰色。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "V107L 启用记录并选中 SB_0 后，操作记录检视启用、打印仍为灰色。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "数据库服务",
@@ -4863,7 +5982,7 @@
       "minimum_example": "在支持项目选择已配置的测试服务，选择要关联的测试记录。",
       "ety": null,
       "id_prefix": null,
-      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "vendor_support": "HC Touch VPro 1.3.68 有对应功能入口。V107L、V307E、V315E、V511P、V517E 的已测工程入口灰色，启用条件待实证。",
       "tool_read": [
         "未建立工具字段与此项的对应。"
       ],
@@ -4879,7 +5998,25 @@
         "native_created": false,
         "changed_and_read_back": false,
         "status": "本型号菜单灰色",
-        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。",
+        "availability": {
+          "tested_disabled_models": [
+            "V107L",
+            "V307E",
+            "V315E",
+            "V511P",
+            "V517E"
+          ],
+          "enablement_confirmed": false,
+          "configuration_evidence": "78 份中 68 份 dataserver 为空、10 份无此表，需非空服务配置样本。",
+          "native_evidence": [
+            "配置复核/V107L_已启用记录且有检视.txt",
+            "配置复核/V107L_改为START打印机后.txt",
+            "配置复核/V511P_资料历史.jpeg",
+            "配置复核/V517E_资料历史.jpeg",
+            "配置复核/78份定位回归与计时.json"
+          ]
+        }
       },
       "sources": [
         {
@@ -4895,15 +6032,28 @@
           "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
         }
       ],
-      "binding_state_event": "设置供取样记录或事件数据使用的数据服务连接。 在支持项目选择已配置的测试服务，选择要关联的测试记录。"
+      "binding_state_event": "设置供取样记录或事件数据使用的数据服务连接。 在支持项目选择已配置的测试服务，选择要关联的测试记录。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "V307E 资料/历史数据库服务按钮为灰色。样本 dataserver 表为空，适用型号和服务配置待核实。 V315E 出厂模板资料/历史工具栏也为灰色。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "SQL 查询",
       "software": "HC Touch VPro 1.3.68",
-      "aliases": [],
+      "aliases": [
+        "SQL查询"
+      ],
       "kind": "工程/背景设置",
       "entry": "资料/历史 → 数据库",
-      "purpose": "配置与数据库交换数据的查询定义。",
+      "purpose": "配置 HMI 与 MySQL 交换数据的 SQL 查询。",
       "properties": [
         "连接",
         "读取设置",
@@ -4912,7 +6062,7 @@
       "minimum_example": "使用已配置的测试库定义一个只读查询，选取一列并设置返回数据区。",
       "ety": null,
       "id_prefix": null,
-      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。",
+      "vendor_support": "HC Touch VPro 1.3.68 有对应功能入口。V107L、V315E、V511P、V517E 的已测工程入口灰色，启用条件待实证。",
       "tool_read": [
         "未建立工具字段与此项的对应。"
       ],
@@ -4920,7 +6070,7 @@
         "未开放此类型的写入。"
       ],
       "sample_verification": {
-        "conclusion": "数据库服务需先可用。本次已核工程无启用的服务、查询定义和配置前后对照。 V315E 出厂模板资料/历史工具栏也为灰色。",
+        "conclusion": "未取得已启用查询定义的原生工程，不依据数据库服务按钮或表名推断查询字段。",
         "workspace_projects": null,
         "workspace_objects": null,
         "vendor_example_projects": null,
@@ -4928,7 +6078,22 @@
         "native_created": false,
         "changed_and_read_back": false,
         "status": "需要项目配置",
-        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。",
+        "availability": {
+          "tested_disabled_models": [
+            "V107L",
+            "V315E",
+            "V511P",
+            "V517E"
+          ],
+          "enablement_confirmed": false,
+          "configuration_evidence": "厂家帮助说明可与 MySQL 交换数据。需含查询定义的原生工程，尚未核实入口启用条件、表与记录号。",
+          "native_evidence": [
+            "配置复核/V511P_资料历史.jpeg",
+            "配置复核/V517E_资料历史.jpeg",
+            "配置复核/78份定位回归与计时.json"
+          ]
+        }
       },
       "sources": [
         {
@@ -4945,15 +6110,28 @@
           "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
         }
       ],
-      "binding_state_event": "配置与数据库交换数据的查询定义。 使用已配置的测试库定义一个只读查询，选取一列并设置返回数据区。"
+      "binding_state_event": "核对 MySQL 服务配置、查询定义和 SQL 读取设置。资料/历史页的数据库服务用于传送记录，未证实它是查询入口的启用开关。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "未取得已启用查询定义的原生工程，不依据数据库服务按钮或表名推断查询字段。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     },
     {
       "name": "SQL 查询检视",
       "software": "HC Touch VPro 1.3.68",
-      "aliases": [],
+      "aliases": [
+        "SQL查询检视"
+      ],
       "kind": "画面元件",
       "entry": "资料/历史 → 数据库",
-      "purpose": "在画面内浏览已定义的 SQL 查询结果。",
+      "purpose": "在画面内显示 SQL 查询读取的数据。",
       "properties": [
         "查询定义",
         "结果字段",
@@ -4961,8 +6139,8 @@
       ],
       "minimum_example": "先建一个返回一列的测试查询，再选择该查询并配置显示列。",
       "ety": null,
-      "id_prefix": null,
-      "vendor_support": "本机版本存在入口或元件类。V307E 示例项目的工具栏显示为灰色，启用条件须按型号及对应工程配置确认。子项以随版帮助或工具栏证明，逐项创建未验证。",
+      "id_prefix": "SV",
+      "vendor_support": "HC Touch VPro 1.3.68 有对应功能入口。V107L、V315E、V511P、V517E 的已测工程入口灰色，启用条件待实证。",
       "tool_read": [
         "未建立工具字段与此项的对应。"
       ],
@@ -4970,7 +6148,7 @@
         "未开放此类型的写入。"
       ],
       "sample_verification": {
-        "conclusion": "依赖数据库服务及查询定义。本次样本没有可对应的结果显示对象，元件标识待核实。 V315E 出厂模板资料/历史工具栏也为灰色。",
+        "conclusion": "可按厂家 ID 表确认前缀 SV，未取得可对应的原生结果显示对象。",
         "workspace_projects": null,
         "workspace_objects": null,
         "vendor_example_projects": null,
@@ -4978,7 +6156,22 @@
         "native_created": false,
         "changed_and_read_back": false,
         "status": "需要项目配置",
-        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。"
+        "record": "见禾川 HMI 独立验证目录“控件逐项实测”内的逐项覆盖表。",
+        "availability": {
+          "tested_disabled_models": [
+            "V107L",
+            "V315E",
+            "V511P",
+            "V517E"
+          ],
+          "enablement_confirmed": false,
+          "configuration_evidence": "需先配置 SQL 查询的读取设置。厂家 ID 表前缀 SV，待按页号与 EID 实证。",
+          "native_evidence": [
+            "配置复核/V511P_资料历史.jpeg",
+            "配置复核/V517E_资料历史.jpeg",
+            "配置复核/78份定位回归与计时.json"
+          ]
+        }
       },
       "sources": [
         {
@@ -4993,9 +6186,25 @@
             "DataHistory_Attribute"
           ],
           "evidence": "窗口、共享属性或菜单的编译语言资源；不代表逐项实开"
+        },
+        {
+          "source": "HC Touch VPro 1.3.68 随附中文 Help.chm",
+          "chapter": "元件ID对应表",
+          "file": "object_id.html"
         }
       ],
-      "binding_state_event": "在画面内浏览已定义的 SQL 查询结果。 先建一个返回一列的测试查询，再选择该查询并配置显示列。"
+      "binding_state_event": "先配置 SQL 查询中的 SQL 读取设置，再核对检视元件的查询来源、结果列及页面 EID。",
+      "creation": {
+        "add": "否",
+        "copy": "否",
+        "binding": "未开放",
+        "action": "未开放",
+        "restriction": "可按厂家 ID 表确认前缀 SV，未取得可对应的原生结果显示对象。",
+        "file_readback": false,
+        "vendor_open_verified": false,
+        "compile_verified": false,
+        "device_run_verified": false
+      }
     }
   ],
   "manual_supplement": [

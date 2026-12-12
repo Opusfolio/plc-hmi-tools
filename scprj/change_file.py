@@ -3,18 +3,26 @@ import json
 from pathlib import Path
 
 
-def load_changes(path):
+def load_changes(path, *, require_hashes=False):
     path = Path(path)
     changes = json.loads(path.read_text(encoding="utf-8-sig"))
-    return resolve_sources(changes, path.parent)
+    return resolve_sources(changes, path.parent, require_hashes=require_hashes)
 
 
-def resolve_sources(changes, base_dir):
+def resolve_sources(changes, base_dir, *, require_hashes=False):
     if not isinstance(changes, dict):
         raise ValueError("变更清单必须是 JSON 对象。")
     st = changes.get("st", [])
     if not isinstance(st, list):
         raise ValueError("st 必须是 ST 修改项列表。")
+    # The CLI requires explicit snapshot identifiers, including on legacy plans.
+    # writer verifies their values against the source it will actually edit.
+    if require_hashes:
+        if "source_sha256" not in changes:
+            raise ValueError("--apply 需要顶层 source_sha256。请用 --blocks 核对原工程并更新旧清单。")
+        for index, edit in enumerate(st):
+            if not isinstance(edit, dict) or "expected_block_sha256" not in edit:
+                raise ValueError(f"--apply 需要 st[{index}].expected_block_sha256。请核对 --blocks 中目标块的 block_sha256。")
     for edit in st:
         if isinstance(edit, dict) and "source_file" in edit:
             if "source" in edit:

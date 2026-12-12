@@ -15,6 +15,8 @@ import re
 import struct
 import zipfile
 import zlib
+from collections import defaultdict
+from functools import lru_cache
 from xjp_envelope import MAGIC, MAX_SOURCE, inspect_header, unwrap_xjp, wrap_xjp
 from text_style import ALIGNMENTS
 
@@ -136,13 +138,14 @@ class JsonDocument:
             if path not in self.spans: raise WriterError('白名单字段不在原画面 JSON 中')
             start, end = self.spans[path]
             replacements.append((start, end, json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(',', ':'))))
-        replacements.sort(reverse=True)
-        previous = len(self.text)
-        result = self.text
-        for start, end, value in replacements:
-            if end > previous: raise WriterError('编辑字段存在重叠')
-            result = result[:start] + value + result[end:]; previous = start
-        return (b'\xef\xbb\xbf' if self.bom else b'') + result.encode('utf-8')
+        chunks = []
+        previous = 0
+        for start, end, value in sorted(replacements):
+            if start < previous: raise WriterError('编辑字段存在重叠')
+            chunks.extend((self.text[previous:start], value))
+            previous = end
+        chunks.append(self.text[previous:])
+        return (b'\xef\xbb\xbf' if self.bom else b'') + ''.join(chunks).encode('utf-8')
 
 
 def _archive(source):
@@ -168,24 +171,107 @@ def _read_source(source):
     return path, path.read_bytes()
 
 
+def _unique_keys(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise WriterError('画面 JSON 对象键重复')
+    return result
+
+
+def _finite_float(value):
+    number = float(value)
+    if not math.isfinite(number):
+        raise WriterError('画面 JSON 数字无效')
+    return number
+
+
+def _check_depth(page):
+    pending = [(page, 0)]
+    while pending:
+        node, depth = pending.pop()
+        if type(node) not in (dict, list):
+            continue
+        if depth >= 120 and node:
+            raise WriterError('画面 JSON 嵌套过深')
+        children = node.values() if isinstance(node, dict) else node
+        pending.extend((child, depth + 1) for child in children if type(child) in (dict, list))
+
+
+def _page_index(payloads, page_filter):
+    """Validate identities across all members, without building a span for every token."""
+    numbers, canonical, screens, selected = set(), set(), {}, {}
+    for member, raw in payloads.items():
+        if not member.startswith('PageScreens/') or member.endswith('/'):
+            continue
+        try:
+            page = json.loads(raw.decode('utf-8-sig'), object_pairs_hook=_unique_keys,
+                              parse_float=_finite_float, parse_constant=_finite_float)
+        except (UnicodeError, json.JSONDecodeError, RecursionError) as error:
+            raise WriterError(f'{member} 不是有效的 UTF-8 画面 JSON') from error
+        _check_depth(page)
+        if not isinstance(page, dict) or type(page.get('WinId')) is not int:
+            continue
+        number = page['WinId']
+        if number in numbers:
+            raise WriterError('画面编号重复，不能唯一定位编辑目标')
+        numbers.add(number)
+        if member == f'PageScreens/{number}':
+            canonical.add(number)
+            if 0 < number < 20000 and not page.get('UsedAsKeypad'):
+                screens[number] = page.get('WinName', '')
+        if (page_filter is None or number == page_filter or
+                isinstance(page_filter, set) and number in page_filter):
+            selected[member] = page
+    return canonical, screens, selected
+
+
+def _direct_read(prop, number):
+    """A display-only direct word binding. Reuse only exactly compatible on-page addresses."""
+    if (prop.get('$type') != 'Hmi.Units.Component.Digital.DigitalUnit, Hmi.Units.Component'
+            or type(prop.get('WinNo')) is not int or prop['WinNo'] != number
+            or not isinstance(prop.get('CtrlName'), str) or not prop['CtrlName']
+            or prop.get('AllowInput') is not False
+            or prop.get('IsRwDiff') is not False):
+        return None
+    read, write = prop.get('ReadVar'), prop.get('WriteVar')
+    if not isinstance(read, dict) or not isinstance(write, dict) or write.get('VarInfo') is not None:
+        return None
+    info, var_id, write_id = read.get('VarInfo'), read.get('VarID'), write.get('VarID')
+    if (not isinstance(info, dict) or not isinstance(var_id, dict) or var_id.get('IsNull') is not False
+            or type(var_id.get('VID')) is not int or var_id['VID'] < 0
+            or not isinstance(write_id, dict) or write_id.get('IsNull') is not True):
+        return None
+    offset = info.get('OffsetVarID')
+    if (not isinstance(offset, dict) or offset.get('IsNull') is not True
+            or info.get('OffsetDataVar') is not None or info.get('OffSetLevel') != -1
+            or info.get('OffsetLevel', -1) != -1 or info.get('Addr2') != -1
+            or info.get('UsedLabelName') or info.get('UsedLabelType') != 0
+            or info.get('HasLabelReplaced') or info.get('LabelType') != 0
+            or info.get('RawAddr') != 0 or info.get('IsBool') is not False
+            or info.get('CtrlName') != prop.get('CtrlName') or read.get('UsedCtrlName')
+            or read.get('UsedWindowNumber') != -1):
+        return None
+    keys = ('DevId', 'DBId', 'StaNo', 'RegType', 'Addr', 'Count', 'DataType', 'DataFmt')
+    if not all(type(info.get(k)) is int and info[k] >= 0 for k in keys) or info['Count'] == 0:
+        return None
+    # Keep VID, index, device, data layout, offsets and unknown metadata identical.
+    compatibility = {k: v for k, v in info.items() if k not in ('CtrlName', 'Addr')}
+    return json.dumps(dict(read, VarInfo=compatibility), sort_keys=True), info['Addr']
+
+
 def _collect(payloads, controls=None, page_filter=None):
     from xjp_reader import color as color_ref
-    documents, fields, specs = {}, [], {}
+    specs = {}
     if controls is not None:
         from control_text import caption_records, library_index
         from xjp_reader import bindings
         library = library_index(payloads)
-    page_numbers = set()
-    for member, raw in payloads.items():
-        if not member.startswith('PageScreens/') or member.endswith('/'): continue
-        document = JsonDocument(raw); page = document.value
-        if not isinstance(page, dict) or type(page.get('WinId')) is not int: continue
+    page_numbers, screens, pages = _page_index(payloads, page_filter)
+    screen_choices = [dict(value=n, label=name) for n, name in sorted(screens.items())]
+    for member, page in pages.items():
         number = page['WinId']
-        if number in page_numbers: raise WriterError('画面编号重复，不能唯一定位编辑目标')
-        page_numbers.add(number)
-        if page_filter is not None and number != page_filter:
-            continue
-        documents[member] = document
+        addresses = defaultdict(set)
+        direct_fields = []
         origin = _pair(((page.get('pageConfig') or {}).get('cfg') or {}).get('CtxLocation')) or [0, 0]
         def visit(shapes, path=('shapes',), group=''):
             if not isinstance(shapes, list): return
@@ -198,25 +284,49 @@ def _collect(payloads, controls=None, page_filter=None):
                 prop = shape.get('Property')
                 if not isinstance(prop, dict): continue
                 prefix = shape_path + ('Property',)
-                typ = str(shape.get('$type', '')).split(',', 1)[0].rsplit('.', 1)[-1]
+                native_type = str(shape.get('$type', '')).split(',', 1)[0]
+                typ = native_type.rsplit('.', 1)[-1]
                 def add(field, value, label, kind, targets, **extra):
                     key = (number, obj_id, field)
                     record = dict(page=number, page_name=page.get('WinName', ''), object_id=obj_id,
                                   name=prop.get('CtrlName', ''), type=typ, field=field, value=value,
                                   label=label, kind=kind, member=member,
                                   json_paths=[_pointer(p) for p in targets], **extra)
-                    fields.append(record); specs[key] = dict(record=record, targets=targets, prop=prop, prefix=prefix, origin=origin)
+                    specs[key] = dict(record=record, targets=targets, prop=prop, prefix=prefix, origin=origin)
+                if number in screens and native_type == 'Hmi.Units.Component.Digital.DigitalControl':
+                    binding = _direct_read(prop, number)
+                    if binding is not None:
+                        signature, address = binding
+                        addresses[signature].add(address)
+                        add('read_address', address, '同画面同类型数值显示读取地址', 'enum',
+                            [prefix+('ReadVar','VarInfo','Addr')], requires_expected=True)
+                        direct_fields.append((signature, (number, obj_id, 'read_address')))
                 if typ == 'FunctionKeyControl' and 0 < number < 20000:
+                    native_key = (native_type == 'Hmi.Units.Component.FunctionKey.FunctionKeyControl'
+                                  and prop.get('$type') == 'Hmi.Units.Component.FunctionKey.FunctionKeyUnit, Hmi.Units.Component'
+                                  and type(prop.get('WinNo')) is int and prop['WinNo'] == number
+                                  and number in screens)
                     for event in ('PressStates', 'ReleaseStates'):
                         for i, action in enumerate(prop.get(event) or []):
-                            if not isinstance(action, dict) or action.get('$type') != 'Hmi.Units.Component.FunctionKey.SwitchScreenKeyFunc':
+                            if not isinstance(action, dict):
+                                continue
+                            if (native_key and action.get('$type') == 'Hmi.Units.Component.FunctionKey.SetCoilKeyFunc'
+                                    and action.get('Name') == 'SetCoil' and type(action.get('Func')) is int
+                                    and action['Func'] == 0 and type(action.get('PromptNoPerm')) is bool):
+                                add(f'permission_prompt:{event}:{i}', action['PromptNoPerm'],
+                                    '设置线圈动作的无权限提示', 'boolean',
+                                    [prefix+(event,i,'PromptNoPerm')], requires_expected=True)
+                            if action.get('$type') != 'Hmi.Units.Component.FunctionKey.SwitchScreenKeyFunc':
                                 continue
                             target = action.get('WinNo')
-                            if (action.get('Name') == 'SwitchScreen' and action.get('Func') == 4
+                            if (action.get('Name') == 'SwitchScreen' and type(action.get('Func')) is int and action['Func'] == 4
                                     and type(action.get('Action')) is int and action['Action'] in (0, 2)
-                                    and type(target) is int and 0 < target < 20000 and f'PageScreens/{target}' in payloads):
+                                    and type(target) is int and target in screens):
                                 add(f'numbered_screen:{event}:{i}', action['Action'], f'按画面编号切至 {target}', 'enum',
                                     [prefix+(event,i,'Action')], choices=[{'value':2,'label':'画面编号'}], target_page=target)
+                                if native_key and action['Action'] == 2 and action.get('PswUsed') is False:
+                                    add(f'target_page:{event}:{i}', target, '按画面编号切换的目标页', 'enum',
+                                        [prefix+(event,i,'WinNo')], choices=screen_choices, requires_expected=True)
                 position, size = _pair(prop.get('Position')), _pair(prop.get('Size'))
                 if controls is not None:
                     captions = caption_records(prop, library)
@@ -230,11 +340,12 @@ def _collect(payloads, controls=None, page_filter=None):
                         for action_index, action in enumerate(prop.get(event) or []):
                             if isinstance(action, dict):
                                 entry = dict(event=event, index=action_index,
-                                             **{k: action[k] for k in ('Name', 'WinNo', 'Action', 'Func') if k in action})
+                                             **{k: action[k] for k in ('Name', 'WinNo', 'Action', 'Func',
+                                                                       'Opt', 'PromptNoPerm') if k in action})
                                 target = action.get('WinNo')
                                 if (typ == 'FunctionKeyControl'
                                         and str(action.get('$type', '')).split(',')[0] == 'Hmi.Units.Component.FunctionKey.SwitchScreenKeyFunc'
-                                        and action.get('Name') == 'SwitchScreen' and action.get('Func') == 4
+                                        and action.get('Name') == 'SwitchScreen' and type(action.get('Func')) is int and action['Func'] == 4
                                         and type(action.get('Action')) is int and action['Action'] == 2
                                         and type(target) is int and target > 0 and f'PageScreens/{target}' in payloads):
                                     entry['numbered_target_page'] = target
@@ -272,12 +383,15 @@ def _collect(payloads, controls=None, page_filter=None):
                     texts = text.get('DefaultText')
                     if isinstance(texts, list):
                         manual = text.get('ManualTxts')
+                        text_constraints = {'max_length': 4096}
+                        if len(texts) > 1:
+                            text_constraints['requires_expected'] = True
                         for i, value in enumerate(texts):
                             if not isinstance(value, str): continue
                             targets = [prefix+('Txt','DefaultText',i)]
                             if isinstance(manual, list) and i < len(manual) and isinstance(manual[i], str):
                                 targets.append(prefix+('Txt','ManualTxts',i))
-                            add(f'text:{i}', value, f'状态 {i} 文字', 'text', targets, max_length=4096)
+                            add(f'text:{i}', value, f'状态 {i} 文字', 'text', targets, **text_constraints)
                 styles = []
                 if isinstance(prop.get('Csses'), list):
                     styles = [(prefix+('Csses',i), value) for i,value in enumerate(prop['Csses'])]
@@ -299,18 +413,26 @@ def _collect(payloads, controls=None, page_filter=None):
                 if typ in ('DigitalInputControl','DigitalDisplayControl','DigitalControl') and isinstance(prop.get('FmtStr'), str) and FMT.fullmatch(prop['FmtStr']):
                     add('number_format', prop['FmtStr'], '数值格式', 'format', [prefix+('FmtStr',)], pattern='0{1,16}(\\.0{1,8})?')
         visit(page.get('shapes'))
+        address_choices = {signature: [dict(value=n, label=str(n)) for n in sorted(values)]
+                           for signature, values in addresses.items() if len(values) > 1}
+        for signature, key in direct_fields:
+            if signature in address_choices:
+                specs[key]['record']['choices'] = address_choices[signature]
+            else:
+                del specs[key]
+    fields = [spec['record'] for spec in specs.values()]
     if controls is not None:
         for control in controls:
             for action in control['actions']:
                 if 'numbered_target_page' in action and action['numbered_target_page'] not in page_numbers:
                     del action['numbered_target_page']
-    return documents, fields, specs
+    return fields, specs
 
 
 def load_snapshot(source):
     path, raw = _read_source(source)
     _, payloads, _ = _archive(raw)
-    _, fields, _ = _collect(payloads)
+    fields, _ = _collect(payloads)
     wrapped = raw.startswith(MAGIC)
     return dict(source_path=str(path), source_sha256=_sha(raw),
                 storage_format='AESENC' if wrapped else 'ZIP',
@@ -318,12 +440,25 @@ def load_snapshot(source):
                 fields=fields)
 
 
-def read_controls(source, page=None):
-    _, raw = _read_source(source)
+def _read_controls(raw, page):
     _, payloads, _ = _archive(raw)
     controls = []
-    _, fields, _ = _collect(payloads, controls, page)
+    fields, _ = _collect(payloads, controls, page)
     return _sha(raw), controls, fields
+
+
+@lru_cache(maxsize=1)
+def _last_page(raw, page):
+    # The whole file is the cache key, so even a same-size resave invalidates this snapshot.
+    return _read_controls(raw, page)
+
+
+def read_controls(source, page=None):
+    _, raw = _read_source(source)
+    if page is None or len(raw) > 8 * 1024 * 1024:
+        return _read_controls(raw, page)
+    # Callers may annotate candidates. Keep cached fields private to the reader.
+    return copy.deepcopy(_last_page(raw, page))
 
 
 def _validate(record, value):
@@ -340,6 +475,9 @@ def _validate(record, value):
     elif kind == 'file_suffix':
         if not isinstance(value, str) or not FILE_SUFFIX.fullmatch(value):
             raise WriterError('文件后缀支持 1～32 位英文字母或数字，不含点号')
+    elif kind == 'boolean':
+        if type(value) is not bool:
+            raise WriterError('提示开关必须为布尔值')
     elif kind == 'enum':
         if type(value) is not int or value not in [option['value'] for option in record['choices']]:
             raise WriterError('必须使用字段清单中列出的枚举值')
@@ -371,8 +509,12 @@ def _geometry(prop, prefix, origin, edits):
     return result
 
 
-def save_copy(source, out, edits, expected_sha256):
-    """Apply manifest edits to a new .xjp only, preserving the source format."""
+def save_copy(source, out, edits, expected_sha256, *, require_expected=False):
+    """Save an exclusive copy. The CLI requires typed original values for every field.
+
+    Existing Python integrations may omit expected for legacy single-value edits.
+    Event, address and multi-state text guards apply to every caller.
+    """
     if not isinstance(expected_sha256, str) or not re.fullmatch(r'[0-9a-fA-F]{64}', expected_sha256):
         raise WriterError('保存副本需要读取时的源文件 SHA256')
     source_path, source_bytes = _read_source(source)
@@ -383,14 +525,16 @@ def save_copy(source, out, edits, expected_sha256):
     if target.exists() or target.is_symlink(): raise WriterError('目标已存在；不能覆盖文件或硬链接')
     if not isinstance(edits, list) or not 1 <= len(edits) <= 10000: raise WriterError('编辑清单必须为 1～10000 项列表')
     entries, payloads, comment = _archive(source_bytes)
-    documents, _, specs = _collect(payloads)
+    # Keep whole-archive identity validation but materialize fields only on edited pages.
+    selected = {e['page'] for e in edits if isinstance(e, dict) and type(e.get('page')) is int}
+    _, specs = _collect(payloads, page_filter=selected)
     replacements, geometry, changed = {}, {}, []
     suffix_lists = {}
     seen = set()
     for edit in edits:
         required = {'page','object_id','field','value'}
         if not isinstance(edit, dict) or set(edit) not in (required, required | {'expected'}):
-            raise WriterError('编辑项需要 page/object_id/field/value，可选 expected 旧值')
+            raise WriterError('编辑项需要 page/object_id/field/expected/value')
         if type(edit['page']) is not int or not isinstance(edit['object_id'], str) or not isinstance(edit['field'], str):
             raise WriterError('编辑项引用类型无效')
         key = (edit['page'],edit['object_id'],edit['field'])
@@ -398,7 +542,11 @@ def save_copy(source, out, edits, expected_sha256):
         seen.add(key)
         if key not in specs: raise WriterError('目标不是本快照中允许编辑的字段')
         spec = specs[key]; record = spec['record']; value = edit['value']; _validate(record,value)
-        if 'expected' in edit and (isinstance(edit['expected'], bool) or edit['expected'] != record['value']):
+        if (require_expected or record.get('requires_expected')) and 'expected' not in edit:
+            raise WriterError('编辑项缺少 expected 原值')
+        if 'expected' in edit and type(edit['expected']) is not type(record['value']):
+            raise WriterError('expected 原值的类型与字段快照不匹配')
+        if 'expected' in edit and edit['expected'] != record['value']:
             raise WriterError('字段旧值不匹配')
         member = record['member']; patches = replacements.setdefault(member,{})
         if record['kind'] == 'file_suffix':
@@ -423,8 +571,18 @@ def save_copy(source, out, edits, expected_sha256):
             raise WriterError('同一文件浏览控件的显示后缀重复')
     for (member,_,_), item in geometry.items():
         spec=item['spec']; replacements[member].update(_geometry(spec['prop'],spec['prefix'],spec['origin'],item['edits']))
-    for member, patches in replacements.items(): payloads[member] = documents[member].replace(patches)
+    for member, patches in replacements.items():
+        payloads[member] = JsonDocument(payloads[member]).replace(patches)
     return _save_payload_copy(source_path, source_bytes, entries, payloads, comment, target, expected_sha256, changed)
+
+
+def compose_copy(source, out, manifest, expected_sha256):
+    """Append validated controls/pages; unlike edits this never changes existing objects."""
+    from xjp_compose import compose
+    try:
+        return compose(source, out, manifest, expected_sha256)
+    except (KeyError, IndexError, TypeError, AttributeError, OverflowError, RecursionError) as exc:
+        raise WriterError('模板、画面依赖或清单结构不完整: '+str(exc)) from exc
 
 
 def _save_payload_copy(source_path, source_bytes, entries, payloads, comment, target, expected_sha256, changed):

@@ -1,0 +1,186 @@
+{
+  "GRectangleControl": {
+    "prefix": "R",
+    "shape": "Hmi.Units.Component.GraphicRect.GRectangleControl",
+    "property": "Hmi.Units.Component.GraphicRect.GRectangle, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList CirDiameter CtrlDescription CtrlName CtrlTxtDesc Fill Height IsEnable IsFix IsOnlySquare IsRecord Line MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position RotateAngle RotateCenter Size SupportOPMethod UseLine Width WinNo X Y"
+  },
+  "GTableControl": {
+    "prefix": "T",
+    "shape": "Hmi.Units.Component.GraphicTable.GTableControl",
+    "property": "Hmi.Units.Component.GraphicTable.GTable, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList Col CtrlDescription CtrlName CtrlTxtDesc EqualHeight EqualWidth Fill HaveColBorder HaveRowBorder Height InnerBorderCol InnerBorderRow IsEnable IsFix IsOnlySquare IsRecord MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY OuterBorder Perm Position RotateAngle RotateCenter Row Size SupportOPMethod TableCols TableRows Width WinNo X Y"
+  },
+  "ScaleControl": {
+    "prefix": "S",
+    "shape": "Hmi.Units.Component.GraphicScale.ScaleControl",
+    "property": "Hmi.Units.Component.GraphicScale.ScaleUnit, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList CircularEndAngle CircularStartAngle CtrlDescription CtrlName CtrlTxtDesc Height IsDisplayAxis IsDisplayMark IsEnable IsFix IsMarkMaxValueUseRegister IsMarkMinValueUseRegister IsOnlySquare IsRecord IsReserveMark LineColor LineStyle LineWidth MajorScaleCutCount MajorScaleLineLength MarkDecimalNumber MarkFontSytle MarkIntegerNumber MarkMaxValue MarkMaxValueVarIdRef MarkMinValue MarkMinValueVarIdRef MarkPlace MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position RotateAngle RotateCenter ScaleType SecondaryScaleCutCount SecondaryScaleLength Size SupportOPMethod UseSecondaryScale Width WinNo X Y"
+  },
+  "BarCodeControl": {
+    "prefix": "Q",
+    "shape": "Hmi.Units.Component.BarCode.BarCodeControl",
+    "property": "Hmi.Units.Component.BarCode.BarCodeUnit, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList ConstString CorrectErrorLevel CtrlDescription CtrlName CtrlTxtDesc Dimension EncodingRule Height IsEnable IsFix IsOnlySquare IsRecord MaxSize MinSize MirrorState OffX OffY OneDimensionType OutRectH OutRectW OutRectX OutRectY Perm Position ReadVar RotateAngle RotateCenter Size SupportOPMethod TwoDimensionType UseConstValue UsedType Width WinNo X Y",
+    "layout_sha256": "75838859d1bea396cad99f0ca970972d8cde324dee9063da2e184e2af4bbf2f3"
+  },
+  "StaticStringControl": {
+    "prefix": "ST",
+    "shape": "Hmi.Units.Component.StaticString.StaticStringControl",
+    "property": "Hmi.Units.Component.StaticString.StaticStringUnit, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList Border Css CtrlDescription CtrlName CtrlTxtDesc FillColor Height IsEnable IsFillColor IsFix IsOnlySquare IsRecord MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position RotateAngle RotateCenter Size SupportOPMethod Txt Width WinNo X Y"
+  },
+  "DigitalControl": {
+    "prefix": "DDI",
+    "shape": "Hmi.Units.Component.Digital.DigitalControl",
+    "property": "Hmi.Units.Component.Digital.DigitalUnit, Hmi.Units.Component",
+    "keys": "$type Accuracy AllowInput ApCalculatorList AttachPointList CtrlDescription CtrlName CtrlTxtDesc FmtStr Height IsConvertUsed IsEnable IsFillZero IsFix IsInputConvertUsed IsOnlySquare IsRecord IsRwDiff IsWarnLowerUsed IsWarnStyleUsed IsWarnUpperUsed Key KeyMethod LineParam MaxSize MinSize MirrorState Notifies NovLowerRes NovLowerResInput NovLowerSrc NovLowerSrcInput NovUpperRes NovUpperResInput NovUpperSrc NovUpperSrcInput OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position PswMode ReadVar RotateAngle RotateCenter Sequence SequenceGroups Size SupportOPMethod TextStyle WarnLower WarnStyleLower WarnStyleUpper WarnUpper Width WinNo WriteVar X Y"
+  },
+  "ChineseControl": {
+    "prefix": "CNC",
+    "shape": "Hmi.Units.Component.Chinese.ChineseControl",
+    "property": "Hmi.Units.Component.Chinese.ChineseUnit, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList ByteConversion ByteCount CtrlDescription CtrlName CtrlTxtDesc Height IsAllowInput IsEnable IsFix IsOnlySquare IsRecord Key KeyMethod MaxSize MinSize MirrorState Notifies OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position PswMode ReadVar RotateAngle RotateCenter Rule Sequence SequenceGroups Size SupportOPMethod Text TextStyle Width WinNo WriteVar X Y"
+  },
+  "PilotLampCommonControl": {
+    "prefix": "LCC",
+    "shape": "Hmi.Units.Component.PilotLampCommon.PilotLampCommonControl",
+    "property": "Hmi.Units.Component.PilotLampCommon.PilotLampCommonUnit, Hmi.Units.Component",
+    "keys": "$type Action ApCalculatorList AttachPointList Csses CtrlDescription CtrlName CtrlTxtDesc Flash Height IsAllowOperate IsEnable IsFix IsFuncExist IsOnlySquare IsRWDiff IsRecord Logic MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position PressFuncs ReleaseFuncs RotateAngle RotateCenter Size SoundPath SoundRes Speed StatusCnt StatusKeys StatusVar SupportOPMethod Txt Width WinNo WriteVar X Y"
+  },
+  "MultiPilotLampControl": {
+    "prefix": "ML",
+    "shape": "Hmi.Units.Component.MultiPilotLamp.MultiPilotLampControl",
+    "property": "Hmi.Units.Component.MultiPilotLamp.MultiPilotLampUnit, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList BitNum CtrlDescription CtrlName CtrlTxtDesc DataVarType Decimals ErrNoticeVarRef ErrState Height InputErr IsEnable IsFix IsImageUsed IsOnlySquare IsRecord MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position ReadVarRefs RotateAngle RotateCenter Size StateConds StatusCnt SupportOPMethod Txt Width WinNo WordType X Y"
+  },
+  "KeypadControl": {
+    "prefix": "BT",
+    "shape": "Hmi.Units.Component.Keypad.KeypadControl",
+    "property": "Hmi.Units.Component.Keypad.KeypadUnit, Hmi.Units.Component",
+    "keys": "$type Action ApCalculatorList AttachPointList Css CtrlDescription CtrlName CtrlTxtDesc Height IsEnable IsFix IsFuncExist IsOnlySquare IsRecord Keys MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position PressFuncs ReleaseFuncs RotateAngle RotateCenter Size SoundPath SoundRes SupportOPMethod Txt Width WinNo WriteVar X Y"
+  },
+  "FunctionKeyControl": {
+    "prefix": "FB",
+    "shape": "Hmi.Units.Component.FunctionKey.FunctionKeyControl",
+    "property": "Hmi.Units.Component.FunctionKey.FunctionKeyUnit, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList Csses CtrlDescription CtrlName CtrlTxtDesc Height IsEnable IsFix IsMultiShow IsOnlySquare IsRecord IsShow KeyRes Keys MaxSize MinSize MirrorState MultiShowInfo OffX OffY OperationMode OutRectH OutRectW OutRectX OutRectY Perm Position PressStates ReleaseStates RotateAngle RotateCenter ShowInfo Size SoundPath SoundRes SupportOPMethod Txt Width WinNo X Y"
+  },
+  "FileBrowsingControl": {
+    "prefix": "FBC",
+    "shape": "Hmi.Units.Component.FileBrowsing.FileBrowsingControl",
+    "property": "Hmi.Units.Component.FileBrowsing.FileBrowsingtUnit, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList BackColor CtrlDescription CtrlName CtrlTxtDesc FileSourceVar Height IsEnable IsFix IsOnlySquare IsRecord MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position RotateAngle RotateCenter SelectColor Size StoragePosition SuffixNames SupportOPMethod TextStyle Width WinNo X Y"
+  },
+  "FileDisplayControl": {
+    "prefix": "FDC",
+    "shape": "Hmi.Units.Component.FileDisplay.FileDisplayControl",
+    "property": "Hmi.Units.Component.FileDisplay.FileDisplayUnit, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList BackColor ControlVar CtrlDescription CtrlName CtrlTxtDesc FileName FileType Height IsAppointFileName IsEnable IsFix IsOnlySquare IsPageTurning IsRecord IsResize MaxSize MinSize MirrorState OffX OffY OriginPos OutRectH OutRectW OutRectX OutRectY Perm PicKey Position RotateAngle RotateCenter ShowPosition Size StoragePosition SupportOPMethod Width WinNo X Y",
+    "layout_sha256": "fbdb7e7003441d26b43fad80c1d939ff4dd4e219f374ae08378f6d8a9d9ef799"
+  },
+  "ClockBubbleControl": {
+    "prefix": "TE",
+    "shape": "Hmi.Units.Component.ClockBubble.ClockBubbleControl",
+    "property": "Hmi.Units.Component.ClockBubble.ClockBubbleData, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList BackUpImg ClockFontStyle CtrlDescription CtrlName CtrlTxtDesc FormatStr Height HourType IsEnable IsFix IsOnlySquare IsRecord MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position RotateAngle RotateCenter Size SupportOPMethod TimeFormat Width WinNo X Y"
+  },
+  "FluidControl": {
+    "prefix": "P",
+    "shape": "Hmi.Units.Component.Fluid.FluidControl",
+    "property": "Hmi.Units.Component.Fluid.FluidData, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList CatherBackColor CatheterFrameColor CatheterFrameWidgetPecent CatheterWidget Coordinate CtrlDescription CtrlName CtrlTxtDesc FlowCondition FlowDirection FlowMode FlowSpeed FlowSpeedData FlowSpeedSelect Height IsEnable IsFix IsOnlySquare IsRecord MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm PointCount Position ReadAddr RotateAngle RotateCenter ShowCatheterBack ShowCatheterFrame Size SliderColor SliderColorOff SliderIntervalWidget SliderLength SliderType SliderWidget SupportOPMethod UseAddrFlowSpeed UseDynamicalSliderColor WidgetPercent Width WinNo X Y",
+    "layout_sha256": "4b41306652e63aed7f82b2c90002bbe2043f40c3fd05188dbc0f655e27b161ee"
+  },
+  "MotorControl": {
+    "prefix": "M",
+    "shape": "Hmi.Units.Component.Motor.MotorControl",
+    "property": "Hmi.Units.Component.Motor.MotorData, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList BlinkFrequency BlinkState CtlLogic CtrlDescription CtrlName CtrlTxtDesc DataCtlSign Height IsEnable IsFix IsOnlySquare IsRecord KeyImgs MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position RotateAngle RotateCenter Size StatusCnt SupportOPMethod UseBlink Width WinNo X Y",
+    "layout_sha256": "419e9d4deb553c878a8457d685a243a8b64e6efe97322e4aebe30ab2dc092bee"
+  },
+  "BarControl": {
+    "prefix": "BC",
+    "shape": "Hmi.Units.Component.GraphicBar.BarControl",
+    "property": "Hmi.Units.Component.GraphicBar.GBar, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList ArcDirection ArcInnerCirclePercent ArcStartAngle ArcSweepAngle AttachPointList BarAreaRectanglePointX BarAreaRectanglePointY BarAreaRectangleSizeHeight BarAreaRectangleSizeWidth BarDirection BarRes BarVar ColorBack ColorFillinStyle ColorShadeStyle ColorShowFrame CtrlDescription CtrlName CtrlTxtDesc DecimalDigit DstColor DstRange DstRangeAddr DstValue DstValueAddr FIllinColor FadeoutPercent FadeoutValue FillinStyle Height IntegralDigit IsEnable IsFix IsOnlySquare IsRecord IsSpicialBar IsUserDefineBar LineColor LineStyle LineWidget LinearGradientRes LowerWarnAddr LowerWarnFillinColor LowerWarnFrontColor LowerWarnValue MainGraduateCount MainGraduateLen MaxData MaxSize MaxValue MinData MinSize MinValue MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position RelatedGraduateSeat RotateAngle RotateCenter SecondaryGraduateCount SecondaryGraduateLen ShadeStyle Shape ShowAxis ShowBackground ShowFrame ShowGraduate ShowGraduateSign ShowPercent Size SpicialBarFillMaxRatio SpicialBarFillMinRatio SupportOPMethod TypeFaceGraduate TypeFacePecent UpperWarnAddr UpperWarnFillinColor UpperWarnFrontColor UpperWarnValue UseDstField UseDstRangeByAddr UseDstValueByAddr UseFillinShade UseFillinStyle UseLowerWarnAddr UseMaxAddr UseMinAddr UseRangeWarn UseUpperWarnAddr Width WinNo X Y",
+    "layout_sha256": "40d35dff7f3c082ee5a98527f7ed06e6bef90c93bb661a64b08f02c5d7c8e2a1"
+  },
+  "BuzzerControl": {
+    "prefix": "BU",
+    "shape": "Hmi.Units.Component.Buzzer.BuzzerControl",
+    "property": "Hmi.Units.Component.Buzzer.BuzzerUnit, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList CtrlDescription CtrlName CtrlTxtDesc Height IsEnable IsFix IsOnlySquare IsRecord MaxSize MinSize MirrorState Mode OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position Reg RotateAngle RotateCenter Size SupportOPMethod TrigVar Width WinNo X Y",
+    "layout_sha256": "c766b104fb69b04a1259bb5a483a9040972091a729a4fbea8858d8910e28a8b3"
+  },
+  "BackLightControl": {
+    "prefix": "BL",
+    "shape": "Hmi.Units.Component.BackLight.BackLightControl",
+    "property": "Hmi.Units.Component.BackLight.BackLightUnit, Hmi.Units.Component",
+    "keys": "$type Act ApCalculatorList AttachPointList CtrlDescription CtrlName CtrlTxtDesc Height IsEnable IsFix IsOnlySquare IsRecord MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position Reg RotateAngle RotateCenter Size SupportOPMethod TrigVar Width WinNo X Y",
+    "layout_sha256": "bb12c07c846146965a9d891118fc0cec15a07bfba9061b49a96659aaceebb263"
+  },
+  "FanControl": {
+    "prefix": "FA",
+    "shape": "Hmi.Units.Component.Fan.FanControl",
+    "property": "Hmi.Units.Component.Fan.FanUnit, Hmi.Units.Component",
+    "keys": "$type Act ActTrigVar ApCalculatorList AttachPointList CtrlDescription CtrlName CtrlTxtDesc Dir Height IsEnable IsFix IsOnlySquare IsRecord Key MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position Reg RotateAngle RotateCenter Size SpDataVarId Speed SupportOPMethod Width WinNo X Y",
+    "layout_sha256": "e39fb843113438920dcc4a15ed69e53309337c2b5e541883f6b33dc871d510db"
+  },
+  "StirrerControl": {
+    "prefix": "RA",
+    "shape": "Hmi.Units.Component.Stirrer.StirrerControl",
+    "property": "Hmi.Units.Component.Stirrer.StirrerUnit, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList CtrlDescription CtrlName CtrlTxtDesc Dir Height IsEnable IsFix IsOnlySquare IsRecord Key Logic MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position ReadVar RotateAngle RotateCenter Size SpDataVarId Speed SupportOPMethod Width WinNo X Y",
+    "layout_sha256": "dc48963defa2f658771ead20a04be9da2bd52925589c76f7c2e670442f358a40"
+  },
+  "WaterPumpControl": {
+    "prefix": "WP",
+    "shape": "Hmi.Units.Component.WaterPump.WaterPumpControl",
+    "property": "Hmi.Units.Component.WaterPump.WaterPumpUnit, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList CtrlDescription CtrlName CtrlTxtDesc Dir Height InnerRect InnerRectH InnerRectW InnerRectX InnerRectY IsEnable IsFix IsOnlySquare IsRecord Key Logic MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position ReadVar RotateAngle RotateCenter Size SpDataVarId Speed SupportOPMethod Width WinNo X Y",
+    "layout_sha256": "bf411f2c7eacc333e21c71e0c14ab9148ee3e9b9bf2ded950168b099de2f156c"
+  },
+  "ValveControl": {
+    "prefix": "V",
+    "shape": "Hmi.Units.Component.Valve.ValveControl",
+    "property": "Hmi.Units.Component.Valve.ValveUnit, Hmi.Units.Component",
+    "keys": "$type Act ApCalculatorList AttachPointList CtrlDescription CtrlName CtrlTxtDesc Dir Height InnerRect InnerRectH InnerRectW InnerRectX InnerRectY IsEnable IsFix IsOnlySquare IsRecord Key Logic MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position RWDiffAddrUsed ReadVar RotateAngle RotateCenter Size SpDataVarId Speed SupportOPMethod Width WinNo WriteVar X Y",
+    "layout_sha256": "9f2410fca38a6e57262bbe134dfee31d1161ab5e049ed04f2b11fe07a1678ff7"
+  },
+  "XYLineChartControl": {
+    "prefix": "X",
+    "shape": "Hmi.Units.Component.XYLineChart.XYLineChartControl",
+    "property": "Hmi.Units.Component.XYLineChart.XYLineChartUnit, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList ChanelNum ClearControlCondition ClearControlVar CtrlDescription CtrlName CtrlTxtDesc DataChanels DrawPosition GridLineColor GridLineStyle Height IsEnable IsFix IsOnlySquare IsRecord LineChartBackColor MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY PageTurningControlStyle PauseControlCondition PauseControlVar Perm PointsPerScreen Position ReferenceLineNum ReferenceLines RotateAngle RotateCenter SamplingCycle SamplingCycleUnit SamplingPoints SamplingPointsVar ScaleAreaBackColor Size SupportOPMethod TriggerCondition TriggerTypeVar TurningControlStyleVar Type UseGrid UseXScale UseXSecondaryScaleNum UseYScale UseYSecondaryScaleNum Width WinNo X XGridEqualNum XLowerLimit XLowerLimitVar XPrimaryScaleLen XPrimaryScaleNum XScaleColor XScaleMarkAct XScaleMarkBct XScaleMarkColor XScaleMarkFont XScaleMarkShowNumber XScaleMarkSize XSecondaryScaleLen XSecondaryScaleNum XUpperLimit XUpperLimitVar Y YGridEqualNum YLowerLimit YLowerLimitVar YPrimaryScaleLen YPrimaryScaleNum YScaleColor YScaleMarkAct YScaleMarkBct YScaleMarkColor YScaleMarkFont YScaleMarkShowNumber YScaleMarkSize YSecondaryScaleLen YSecondaryScaleNum YUpperLimit YUpperLimitVar ZoomVar",
+    "layout_sha256": "c8be9783bc32ef7d87110c3d1fd200fbccacee95edfb9dc93581ce7912057544"
+  },
+  "XYTrendChartControl": {
+    "prefix": "XYT",
+    "shape": "Hmi.Units.Component.XYTrendChart.XYTrendChartControl",
+    "property": "Hmi.Units.Component.XYTrendChart.XYTrendChartUnit, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList ChannleNum ChartRegionColor ClearControlCondition ClearControlVar CtrlDescription CtrlName CtrlTxtDesc GridStyle Height IsClearControlUsed IsEnable IsFix IsGridUsed IsOnlySquare IsPauseControlUsed IsRecord MaxSize MinSize MirrorState NumericVisible OffX OffY OutRectH OutRectW OutRectX OutRectY PauseControlCondition PauseControlVar Perm Position ReferenceNum RotateAngle RotateCenter ScaleRegionColor Size SupportOPMethod TrendChannels TrendFreshUnit TrendPointsUnit TrendRangeUnit TrendReferences TrendZoomUnit Width WinNo X XAsixGridNum XAsixScale XYDrawPosition Y YAsixGridNum YAsixScale",
+    "layout_sha256": "d9814937f4158d3c6fd66d2c6e64ba1055a4fe470d830154db0b54ac8a1ccf63"
+  },
+  "PieChartControl": {
+    "prefix": "PC",
+    "shape": "Hmi.Units.Component.PieChart.PieChartControl",
+    "property": "Hmi.Units.Component.PieChart.PieChartUnit, Hmi.Units.Component",
+    "keys": "$type Alpha ApCalculatorList AttachPointList BorderColor CBorderColor Channels CtrlDescription CtrlName CtrlTxtDesc DataFormat Dir EndAngle Height InnerColor IsEnable IsFix IsOnlySquare IsRecord MaxSize MinSize MirrorState Num OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position Rad ReadVar RotateAngle RotateCenter Size StartAngle SupportOPMethod Width WinNo X Y",
+    "layout_sha256": "d8581da81df041122b68c0656296abfcd0019069fa14a8cfdc923edf815ce8c6"
+  },
+  "UserPermChartControl": {
+    "prefix": "UP",
+    "shape": "Hmi.Units.Component.SystemSetup.UserPermit.UserPermChartControl",
+    "property": "Hmi.Units.Component.SystemSetup.UserPermit.UserPermChartUnit, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList BorderStyle ColTitleStringStyle CtrlDescription CtrlName CtrlTxtDesc DisplayItems GridBackgroundColor GridStyle HScrollBarSize Height IsAutoColumnSpacing IsDisplayBorder IsDisplayGrid IsEnable IsEnableSearch IsExternalIdEncryption IsFix IsOnlySquare IsPwdEncryption IsRecord IsTitleRecordItemUseSameStyle MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm Position RecordItemStringStyle RotateAngle RotateCenter RowHeight ScrollWidth SearchCtrlVarId SearchUserNameDataVar Size SupportOPMethod TitleBackgroundColor TitleHeight TitleStringRes TitleStringStyle UsedTitle VScrollBarSize Width WinNo X Y",
+    "layout_sha256": "12c58d5dffcaefce745dd4d44e256793022a645b63a13a19a6d5979bd5ecb505"
+  },
+  "OperationRecordDisplayControl": {
+    "prefix": "OR",
+    "shape": "Hmi.Units.Component.OperationRecord.OperationRecordDisplayControl",
+    "property": "Hmi.Units.Component.OperationRecord.OperationRecordDisplayUnit, Hmi.Units.Component",
+    "keys": "$type ApCalculatorList AttachPointList BorderStyle ColTitleStringStyle CtrlDescription CtrlName CtrlTxtDesc DateFormate DisplayItems GridBackgroundColor GridStyle HScrollBarSize Height IsAutoColumnSpacing IsDisplayBorder IsDisplayGrid IsEnable IsEnableSearch IsFix IsOnlySquare IsRecord IsSearchDateUseVar IsSearchTimePeriodUseVar IsSearchUserNameUseVar IsTitleRecordItemUseSameStyle MaxSize MinSize MirrorState OffX OffY OutRectH OutRectW OutRectX OutRectY Perm PngExportUnit Position RecordItemStringStyle RecordVarId RotateAngle RotateCenter RowHeight SearchCtrlVarId SearchDate SearchDateVarId SearchFromTimePeriod SearchMode SearchModeVarId SearchTimePeriodVarId SearchToTimePeriod SearchUserName SearchUserNameDataVar Searchreg Size SortMode SupportOPMethod TimeFormate TitleBackgroundColor TitleHeight TitleStringRes TitleStringStyle UseMultiLanguage UsedTitle VScrollBarSize Width WinNo X Y",
+    "layout_sha256": "d01a0facaea647947e7edf759aa51d22da5d1a8a25df16edc111ff2be125c2d8"
+  }
+}

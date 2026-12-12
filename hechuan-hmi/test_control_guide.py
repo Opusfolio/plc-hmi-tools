@@ -6,6 +6,48 @@ from control_guide import BASELINE, catalog, guide, inspect_control, locate, loc
 
 
 class ControlGuideTests(unittest.TestCase):
+    def test_unverified_menu_entries_have_model_evidence_but_no_setting_mapping(self):
+        for name in ('背景备份', '操作记录打印', 'SQL查询', 'SQL查询检视'):
+            with self.subTest(name=name):
+                card, = guide(name)['entries']
+                availability = card['sample_verification']['availability']
+                self.assertIn('V511P', availability['tested_disabled_models'])
+                self.assertFalse(availability['enablement_confirmed'])
+                with self.assertRaisesRegex(ValueError, '尚无已验证'):
+                    locate_setting('x', name)
+
+    def test_printer_rejects_duplicate_keys_and_setting_ids_must_be_unique(self):
+        db = sqlite3.connect(':memory:')
+        db.execute('CREATE TABLE hmi_table(HTY TEXT, HMI TEXT)')
+        db.execute('INSERT INTO hmi_table VALUES(?,?)', ('Panel', '{"HPT":"A","HPT":"B"}'))
+        db.execute('CREATE TABLE history_table(EID INT)')
+        db.executemany('INSERT INTO history_table VALUES(?)', [(6,), (6,)])
+        db.commit()
+        member = {'name': 'Cell.db', 'data': db.serialize()}
+        db.close()
+        with patch('writer._read_source', return_value=(None, b'fixture')), \
+                patch('writer._package', return_value=(b'', [member], {})):
+            with self.assertRaisesRegex(ValueError, '键重复'):
+                locate_setting('x', '打印机型号')
+            with self.assertRaisesRegex(ValueError, '多个相同记录号'):
+                locate_setting('x', '资料取样', '6')
+
+    def test_project_model_and_printer_use_actual_rowid_and_only_verified_fields(self):
+        db = sqlite3.connect(':memory:')
+        db.execute('CREATE TABLE hmi_table(HTY TEXT, HMI TEXT)')
+        db.execute('INSERT INTO hmi_table(rowid, HTY, HMI) VALUES(7, ?, ?)',
+                   ('Synthetic', '{"HPT":"Printer","HPR":{"HBR":19200,"extra":"omit"},"other":42}'))
+        db.commit()
+        member = {'name': 'Cell.db', 'data': db.serialize()}
+        db.close()
+        with patch('writer._read_source', return_value=(None, b'fixture')), \
+                patch('writer._package', return_value=(b'', [member], {})):
+            self.assertEqual(locate_setting('x', 'HMI型号', '7')['records'],
+                             [{'record_id': 7, 'properties': {'HTY': 'Synthetic'}}])
+            self.assertEqual(locate_setting('x', '打印机型号', '7')['records'][0]['properties'],
+                             {'HPT': 'Printer', 'HPR': {'HBR': 19200}})
+            self.assertEqual(locate_setting('x', '打印机型号', '007')['match_count'], 0)
+
     def test_project_settings_use_their_own_database_and_record_id(self):
         db = sqlite3.connect(':memory:')
         db.execute('CREATE TABLE recipeInfo_table(ItemIndex INT, RecipeName TEXT)')

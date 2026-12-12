@@ -100,7 +100,22 @@ def definitions():
     return {r["name"].casefold():r for r in reference()["instructions"] if r["kind"]=="FB"}
 
 
-def interface(graph, node, pin, direction, declarations):
+def default_supported(node, pin, fb, meta, metadata, incoming):
+    """Only the M511S CamIn layout with an independent EN wire has native controls."""
+    if (metadata.get("archive_version") != "2.5.0.1859" or metadata.get("cpu_model") != "M511S"
+            or node["name"] != "MC_CamIn" or pin["name"] != "MasterAbsolute"
+            or meta.get("default") != "FALSE" or meta["types"] != ["BOOL"]
+            or incoming != 1 or node["inputs"][0]["operand"] != "???"
+            or node["flags"] != [0, 1, 1] or node["signature"] != [0, 0]):
+        return False
+    for direction, enable, role, flag in (("inputs", "EN", "输入", 0), ("outputs", "ENO", "输出", 1)):
+        expected = [enable] + [p["name"] for p in fb["pins"] if p["role"] == role]
+        if [(p["name"], p["flag"]) for p in node[direction]] != [(name, flag) for name in expected]:
+            return False
+    return True
+
+
+def interface(graph, node, pin, direction, declarations, metadata=None):
     output = direction=="outputs"
     check(pin["operand"]!="???", "连线占位符不能作为可写的引脚操作数。")
     check(pin["flag"]==int(output), "引脚存储标志与方向不符。")
@@ -108,7 +123,6 @@ def interface(graph, node, pin, direction, declarations):
     if output:
         check(terminal_output(graph,node), "输出有相连的后续节点，无法区分连线使用哪个输出。")
     else:
-        check(pin["operand"], "输入端未保存显式操作数，保留其缺省或连线状态。")
         incoming = sum(e["to"]==node["id"] for e in graph["edges"])
         placeholders = sum(p["operand"]=="???" for p in node["inputs"])
         check(not incoming or incoming==placeholders==1, "存在进入该调用的连线，输入占位关系不能唯一核实。")
@@ -118,13 +132,42 @@ def interface(graph, node, pin, direction, declarations):
     check(instance["type"].casefold()==node["name"].casefold(), "实例类型与调用名不一致。")
     meta = one((p for p in fb["pins"] if p["name"].casefold()==pin["name"].casefold()
                 and p["role"]==("输出" if output else "输入")), "厂家引脚与方向")
+    if not output and not pin["operand"]:
+        check(default_supported(node, pin, fb, meta, metadata or {}, incoming),
+              "输入端未保存显式操作数，保留其缺省或连线状态。")
     check(not re.search(r"%[IQM]",meta.get("range",""),re.I), "厂家规定该引脚绑定指定的硬件或存储地址，保留只读。")
     types = {t.upper() for t in meta["types"]} & SCALARS
     check(types, "该方向的引脚类型尚未开放标量绑定。")
     return types, meta
 
 
-def fields(project, block, network):
+def binding_details(graph, node, pin, direction):
+    """An edge names nodes. Only a separate operand can name the output used."""
+    operand = pin["operand"]
+    if operand == "???":
+        return dict(binding="wire_placeholder")
+    if direction == "inputs":
+        if operand:
+            return dict(binding="explicit")
+        fb = definitions().get(node["name"].casefold(), {})
+        meta = next((p for p in fb.get("pins", []) if p["role"] == "输入" and p["name"] == pin["name"]), {})
+        return dict(binding="empty_input", manual_default=meta.get("default"))
+    result = dict(binding="explicit" if operand else "empty_output")
+    if terminal_output(graph, node):
+        result["output_path"] = "terminal"
+        return result
+    result["output_path"] = "continued"
+    result["next_nodes"] = [e["to"] for e in graph["edges"] if e["from"] == node["id"]]
+    if node["instance"]:
+        member = (node["instance"] + "." + pin["name"]).casefold()
+        result["network_references"] = [
+            dict(node=n["id"], instruction=n["name"], pin=p["name"], operand=p["operand"])
+            for n in graph["nodes"] if n["type"] == "call" and n["id"] != node["id"]
+            for p in n["inputs"] if p["operand"].casefold() == member]
+    return result
+
+
+def fields(project, block, network, *, instance=None, pin_name=None):
     from writer import VAR_LAYOUT
     result=[]
     graph = network["layout"]
@@ -134,16 +177,23 @@ def fields(project, block, network):
     for node in graph["nodes"]:
         if node["type"]!="call":
             continue
+        if instance is not None and node["instance"] != instance:
+            continue
         for direction in ("inputs","outputs"):
             for pin in node[direction]:
+                if pin_name is not None and pin["name"] != pin_name:
+                    continue
                 selector=dict(block=block["name"], expected_block_sha256=digest, network=network["number"],
                               node=node["id"], instruction=node["name"], instance=node["instance"], direction=direction,
                               pin=pin["name"], expected=pin["operand"])
-                entry = dict(selector=selector, operand_offset=pin["operand_offset"], operand_end=pin["operand_end"])
+                entry = dict(selector=selector, operand_offset=pin["operand_offset"], operand_end=pin["operand_end"],
+                             **binding_details(graph, node, pin, direction))
                 try:
                     check(project.configuration["metadata"].get("archive_version") in VAR_LAYOUT, "此归档版本尚未验证写回。")
-                    types, meta = interface(graph,node,pin,direction,declarations)
+                    types, meta = interface(graph,node,pin,direction,declarations,project.configuration["metadata"])
                     entry.update(types=sorted(types), manual_range=meta.get("range",""), writable=True)
+                    if entry["binding"] == "empty_input":
+                        entry["choices"] = ["FALSE", "TRUE"]
                 except ValueError as exc:
                     entry.update(writable=False, reason=str(exc))
                 result.append(entry)
@@ -165,8 +215,10 @@ def pin_edits(project, items, additions, encode, layouts):
         check(q["value"]!="???", "连线占位符不能作为可写的引脚操作数。")
         output = q["direction"]=="outputs"
         declarations = [*block["variables"], *globals_]
-        types, meta = interface(graph,node,pin,q["direction"],declarations)
+        types, meta = interface(graph,node,pin,q["direction"],declarations,project.configuration["metadata"])
         new = q["value"]
+        if not output and not pin["operand"]:
+            check(new in ("FALSE", "TRUE"), "缺省 MasterAbsolute 只接受 FALSE 或 TRUE。")
         matches = [v for v in [*declarations, *extra] if v["name"].casefold()==new.casefold()]
         if matches:
             v = one(matches, "操作数声明")

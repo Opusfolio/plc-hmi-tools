@@ -92,3 +92,31 @@ py -3 hechuan-hmi "工程.hmi" --serve --open
 ```powershell
 py -3 -m unittest discover -s hechuan-hmi -p "test_*.py"
 ```
+
+
+## 制作新对象和画面
+
+使用 `--templates` 读取本工程的模板、完整原值、直接引用及不可派生原因。它不执行界面、不返回网页重建数据。`--guide 名称` 中的 `creation` 是类型级边界，不能代替本工程的模板校验。`--fields` 仍只列既有字段。
+
+```powershell
+py -3 -B hechuan-hmi "原工程.hmi" --templates --page 10 --object-id 655361 --out "工作文件/模板.json"
+py -3 -B hechuan-hmi "原工程.hmi" --edits "工作文件/制作.json" --expected-sha256 "本次快照64位摘要" --save-copy "任务/工程/新工程.hmi"
+```
+
+制作清单为数组，沿用 `writer.save_copy`；与旧版字段清单分开调用。以下为合成示例，实际使用前替换源页、EID、原值和几何，确认模板计数与 SHA。`blank_page` 从无底层的已核实基本画面沿用 WDA，`copy_page` 再复制该页当时的全部合格对象，任一不合格则整单拒绝；指向原画面的动作不会自动改向。`expected.count` 包括这之前同一清单新增的同页对象。
+
+```json
+[
+  {"op":"blank_page","page":10,"target_page":33,"name":"试验页","expected":{"name":"示例","size":[800,480],"count":2}},
+  {"op":"add_text","target_page":33,"expected":{"name":"试验页","size":[800,480]},"x":12,"y":12,"width":120,"height":32,"text":"状态"},
+  {"op":"copy","page":10,"object_id":"655361","expected":{"type":11,"name":"FK_0","bounds":[100,100,80,40]},"target_page":33,"x":20,"y":60,"width":90,"height":40,"changes":[{"field":"switch_to","expected":11,"value":10}]},
+  {"op":"add","page":10,"object_id":"655362","expected":{"type":1,"name":"TX_0","bounds":[10,10,60,30]},"target_page":33,"x":140,"y":60,"grid":{"rows":2,"columns":3,"dx":72,"dy":40},"changes":[{"field":"text:0:0","expected":"合成","value":"复核"},{"field":"color:0:0","expected":"#000000","value":"#0055AA"}]},
+  {"op":"copy_page","page":33,"expected":{"name":"试验页","size":[800,480],"count":8},"target_page":34,"name":"对照页"}
+]
+```
+
+- `add_text` 独立生成单状态、单语言文字，不需要指定原对象。仅限 HTD_1004K98、工程已有 HarmonyOS Sans SC Medium、20 号黑字原生布局。`add` 和 `copy` 都从同工程原始对象派生独立行；仅复制允许的结构和样式，不是任意类型的从零构造器。`expected` 直接取 `templates[]`，类型、名称、框须完全一致，控件名按厂家前缀和 ESI 生成，不接受自定义名称或手填 ID。
+- 目标窗口限定 10–49，新增页可省略 `target_page` 自动选无直接引用的空号；同一清单需引用新页时建议显式指定。目标必须先存在；目标被其他画面用作底层时拒绝增写。EID 高 16 位为 EBN，低位按目标页最大值递增；BEW 从 4001 起追加，ESI 按本页同 ETY 最大值递增，单控件脱离组，EGI 置 0；整页不复制分组。画面名不得重名。几何须完整落在 WDA 尺寸内，不自动裁剪。最多 2000 个新对象。默认拒绝同页、公共页 4、所列下层及本批次的外框叠放；仅明确传 `allow_overlap:true` 放行，在 `created[].overlaps` 列页号及 EID。
+- `changes` 限已存在叶值，每项 `field/expected/value`。`text:状态:语言`、`font:状态:语言`（已有字体）、`size:状态:语言`（8–72）、`color:状态:语言`（#RRGGBB）、`offset_x:状态:语言` 和 `offset_y:状态:语言` 仅改保存文字或 DIS 偏移；数值、字符 SIN 样式用 `:0:0`。不推测居中枚举，不重算排版。已启用 IPX 的系统边框可用 `frame_width:状态`、`frame_color:状态`、`fill_color:状态`；几何用 `outline_color/outline_width`，固定码用 `qr_string`。不新增状态，不执行脚本，不重建词库、工程图片或缓存。系统图片只复用已对照本版 RCC 的 ID。
+- 仅功能键直接切页 `FFF=0` 可改 `switch_to`，其他支持的模板沿用原动作。`binding` 例：`{"expected":{"RED":101,"WRI":101},"value":102}`。URI 必须已存在，且工程内另有同类型、完整 CTP（除地址）、FOM、IPP 相同的原生行作为目标地址见证。禁止合并分离的读写 URI、跨站或更改格式。位灯仅 RED、多状态设置仅 WRI、位切换和数值按已有成对 RED/WRI 处理；显示型的 WRI 存储不等于已启用输入。只复用了核实的 LB、LW、4x 布局，不编造新 PLC 变量。`references` 列新对象直接使用的 URI、位置行及 RED/WRI 或 FBN 使用者，范围不含宏、间接地址或其他专有参数。原有共享地址行不变。
+- 新增结果见 `created`、`created_pages` 和 `references`，文件回读不代表厂家打开、离线编译或设备运行通过。

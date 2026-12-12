@@ -9,16 +9,19 @@ import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
 
-def apply_manifest(project, manifest_path, output):
+def apply_manifest(project, manifest_path, output, *, require_hashes=False):
+    """The CLI requires pinned snapshots. Older GUI manifests remain readable."""
     path = Path(manifest_path)
     data = json.loads(path.read_text(encoding="utf-8-sig"))
-    return apply_changes(project, data, path.parent, output)
+    return apply_changes(project, data, path.parent, output, require_hashes=require_hashes)
 
 
-def apply_changes(project, data, base_dir, output):
+def apply_changes(project, data, base_dir, output, *, require_hashes=False):
     allowed = {"st", "config", "globals", "lad", "imports", "locals", "native", "source_sha256"}
     if not isinstance(data, dict) or set(data) - allowed:
-        raise ValueError("清单字段为 st、config、globals、lad、imports、locals、native 和可选的 source_sha256。")
+        raise ValueError("清单字段为 st、config、globals、lad、imports、locals、native 和 source_sha256。")
+    if require_hashes and "source_sha256" not in data:
+        raise ValueError("--apply 清单须包含 source_sha256，请用当前工程的 --blocks 核对。")
     if "source_sha256" in data:
         expected = data["source_sha256"]
         if not isinstance(expected, str) or expected.lower() != project.sha256:
@@ -36,6 +39,8 @@ def apply_changes(project, data, base_dir, output):
             raise ValueError(f"第 {number} 项 ST 修改应包含块名 block 和 source_file 或 source。")
         block = project.get_block(item["block"])
         key = block.key
+        if require_hashes and "expected_block_sha256" not in item:
+            raise ValueError(f"第 {number} 项 ST 修改 {key} 缺少 expected_block_sha256，请核对 --blocks 中的 block_sha256。")
         if "expected_block_sha256" in item and item["expected_block_sha256"].lower() != block.source_sha256:
             raise ValueError(f"程序块 {key} 原正文摘要不匹配，请重新读取。")
         if key in sources:

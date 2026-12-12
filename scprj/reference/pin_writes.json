@@ -9,6 +9,12 @@
     },
     "TON": {"file_readback":"已在实样的 PT 输入将 T#0.5S 改写为 T#500ms。","vendor_open":"未执行","offline_compile":"未执行","device_run":"未执行"},
     "MC_Home": {"file_readback":"已在实样的 Position 输入将 0 改写为 LREAL#0.0。","vendor_open":"未执行","offline_compile":"未执行","device_run":"未执行"},
-    "MC_CamIn": {"file_readback":"已在实样的 Periodic 输入将 true 改写为 BOOL#TRUE。","vendor_open":"未执行","offline_compile":"未执行","device_run":"未执行"}
+    "MC_CamIn": {
+      "file_readback": "已实测 Periodic 从 true 到 BOOL#TRUE。M511S、归档 2.5.0.1859 上的 MasterAbsolute 已从空绑定分别写入 FALSE 和 TRUE，新值与同工程的原生显式记录相同。",
+      "default_input": "运动控制指令手册 5.4，第 180 页。MasterAbsolute 是 BOOL，缺省 FALSE。仅对已核实的 EN 单入线、完整引脚序列和节点标志开放空输入到 FALSE 或 TRUE。",
+      "vendor_open": "Sysctrl Studio 2.5.0.2150 已打开显式 FALSE 副本和原工程配套库。",
+      "offline_compile": "显式 FALSE 副本 F7 编译完成，0 个错误、18 个警告。显式 TRUE 和 Periodic 仅做文件回读。",
+      "device_run": "未执行"
+    }
   }
 }

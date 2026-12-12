@@ -59,6 +59,14 @@ HMI 清单示例。将摘要和编辑项替换成自己工程的 `inspect` 结�
 }
 ```
 
+## 按格式制作和查询
+
+- [信捷 HMI](xjp/AUTHORING.md)：用 `py -3 xjp 示例.xjp --compose 制作.json --expected-sha256 SHA --save-copy 新.xjp` 追加对象或画面，含模板、网格、标签选择和受限独立构造。空配置布局不是功能组态。
+- [禾川 HMI](hechuan-hmi/README.md)：先 `py -3 hechuan-hmi 示例.hmi --templates`，再用 `--edits`、`--expected-sha256` 和 `--save-copy` 创建副本。
+- [共用查询](control-query/README.md)：批量定位、矩形叠放、地址引用和配套 PLC 全局变量只读核对。XJP 可用 `--find-control --references` 核对共享引用。
+- 信捷 PLC 可重复指定 `--find-instruction` 并用 `--calls-only` 限制为 ST 调用；禾川 PLC 的 `--pin-fields` 支持多个 `--network` 及 `--instance`、`--pin` 筛选。
+- 各格式原生命令行写入前请重新获取快照。PLC `--apply` 要求 `source_sha256`，ST 项另需 `expected_block_sha256`。HMI 修改既有字段需 `expected` 原值。制作新对象请使用对应格式的原生命令。
+
 ## 运行测试
 
 在仓库根目录的 PowerShell 执行。测试使用合成数据和随仓库分发的索引。XJP 的画布文字排版测试还会在 Node.js 可用时运行。
@@ -71,6 +79,7 @@ Pop-Location
 py -3 -X utf8 -m unittest discover -s xjp
 py -3 -X utf8 -m unittest discover -s hechuan-hmi
 py -3 -X utf8 -m unittest discover -s tests
+py -3 -X utf8 -m unittest discover -s control-query
 ```
 
-GitHub Actions 在推送和拉取请求时执行以上五组测试。统一入口测试使用四种合成工程，覆盖预览差异、源文件保持、源版本变化时拒写、已有目标保护及保存后回读。
+GitHub Actions 在推送和拉取请求时执行原有五组测试。统一入口测试使用四种合成工程，覆盖预览差异、源文件保持、源版本变化时拒写、已有目标保护及保存后回读。

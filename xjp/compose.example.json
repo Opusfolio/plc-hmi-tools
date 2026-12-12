@@ -1,0 +1,12 @@
+{
+  "pages": [
+    {"from_page":1,"expected":"[00001]示例","mode":"blank","name":"操作示例"},
+    {"from_page":1,"expected":"[00001]示例","mode":"blank","name":"返回示例","page":110}
+  ],
+  "controls": [
+    {"new_page":"操作示例","bounds":[10,10,200,40],"create":{"type":"GRectangleControl"},"set":{"fill_color":{"expected":16777215,"value":"#DCEEFF"}}},
+    {"new_page":"操作示例","bounds":[15,14,190,32],"allow_overlap":true,"create":{"type":"StaticStringControl","text":"操作示例"}},
+    {"new_page":"操作示例","bounds":[10,60,120,40],"create":{"type":"FunctionKeyControl","text":"返回","target_page":110}},
+    {"new_page":"操作示例","bounds":[10,120,80,30],"grid":{"rows":2,"columns":3,"dx":90,"dy":40},"create":{"type":"GRectangleControl"}}
+  ]
+}

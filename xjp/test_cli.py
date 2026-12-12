@@ -28,7 +28,10 @@ class DirectEditingCliTests(unittest.TestCase):
         self.assertEqual(fields.returncode, 0, fields.stderr)
         snapshot = json.loads(fields.stdout)
         plan = self.folder / 'edits.json'
-        plan.write_text(json.dumps([dict(page=1,object_id='0',field='text:0',value='Local label')]), encoding='utf-8')
+        field = next(f for f in snapshot['fields'] if f['object_id']=='0' and f['field']=='text:0')
+        edit = dict(page=field['page'], object_id=field['object_id'], field=field['field'],
+                    expected=field['value'], value='Local label')
+        plan.write_text(json.dumps([edit]), encoding='utf-8')
         target = self.folder / 'copy.xjp'
         saved = self.run_cli('--edits',plan,'--save-copy',target,'--expected-sha256',snapshot['source_sha256'])
         self.assertEqual(saved.returncode, 0, saved.stderr)
@@ -46,6 +49,26 @@ class DirectEditingCliTests(unittest.TestCase):
         self.assertNotEqual(incomplete.returncode,0)
         self.assertFalse(target.exists())
         self.assertEqual(hashlib.sha256(self.source.read_bytes()).hexdigest(),before)
+
+    def test_cli_rejects_missing_or_wrong_type_in_mixed_manifest(self):
+        snapshot = json.loads(self.run_cli('--fields').stdout)
+        fields = {f['field']:f for f in snapshot['fields'] if f['object_id']=='0'}
+        valid = dict(page=1, object_id='0', field='text:0', expected=fields['text:0']['value'], value='Label')
+        width = dict(page=1, object_id='0', field='width', value=99)
+        original = fields['width']['value']
+        self.assertIs(type(original), int)
+        plan = self.folder/'guard.json'
+        target = self.folder/'rejected.xjp'
+        args = ('--edits',plan,'--save-copy',target,'--expected-sha256',snapshot['source_sha256'])
+        for invalid in [width, dict(width,expected=float(original)), dict(width,expected=str(original))]:
+            plan.write_text(json.dumps([valid,invalid]),encoding='utf8')
+            for path in [Path(__file__).parent]:
+                rejected = subprocess.run([sys.executable, '-X','utf8',str(path),str(self.source),*map(str,args)],
+                                          capture_output=True)
+                self.assertNotEqual(rejected.returncode,0)
+                self.assertIn(b'expected',rejected.stderr)
+                self.assertFalse(target.exists())
+        self.assertEqual(hashlib.sha256(self.source.read_bytes()).hexdigest(),snapshot['source_sha256'])
 
     def test_locate_overlapping_controls_then_guard_old_value(self):
         cli = Path(__file__).resolve().parents[1] / 'control-query'

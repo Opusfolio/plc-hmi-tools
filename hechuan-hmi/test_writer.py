@@ -44,6 +44,20 @@ def fixture(trigger=False, extra_rows=()):
 
 
 class WriterTests(unittest.TestCase):
+    def test_lookup_decoder_matches_scalar_span_validation(self):
+        for raw in ('{"a":1,"a":2}', '{"a":1e999}', '{"a":NaN}', '['*81 + '1' + ']'*81):
+            with self.subTest(raw=raw), self.assertRaises(WriterError):
+                writer._read_value(raw)
+        raw = '{"a": [0, null, -3.5, "中文", true]}'
+        self.assertEqual(writer._read_value(raw), writer.JsonDocument(raw).value)
+
+    def test_exact_lookup_equals_filtered_project_view(self):
+        from control_guide import locate
+        all_controls = locate(self.source)['candidates']
+        self.assertEqual(locate(self.source, object_id='2', page=10)['candidates'], [all_controls[1]])
+        self.assertEqual(locate(self.source, object_id='02')['match_count'], 0)
+        self.assertEqual(locate(self.source, object_id='2', page=9)['match_count'], 0)
+
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.folder=Path(self.temp.name)
         self.source=self.folder/'source.hmi';self.original=fixture();self.source.write_bytes(self.original)
@@ -52,7 +66,18 @@ class WriterTests(unittest.TestCase):
     def tearDown(self):self.temp.cleanup()
 
     def edit(self,field,value,identity='1'):
-        return dict(page=10,object_id=identity,field=field,value=value)
+        old = next((item['value'] for item in self.snapshot['fields']
+                    if item['page']==10 and item['object_id']==identity and item['field']==field), None)
+        return dict(page=10,object_id=identity,field=field,expected=old,value=value)
+
+    def test_rejects_missing_or_inexact_expected_value(self):
+        edits = [dict(page=10,object_id='1',field='x',value=20),
+                 dict(self.edit('x',20),expected=10.0), dict(self.edit('x',20),expected=True)]
+        for edit in edits:
+            out=self.folder/'refused.hmi'
+            with self.subTest(edit=edit), self.assertRaisesRegex(WriterError, 'expected|旧值'):
+                save_copy(self.source,out,[edit],self.snapshot['source_sha256'])
+            self.assertFalse(out.exists())
 
     def test_new_copy_preserves_unknown_database_and_member_bytes(self):
         out=self.folder/'copy.hmi';long_text='合成编辑'*700
@@ -92,6 +117,7 @@ class WriterTests(unittest.TestCase):
             (7,54,{'MOD':9,'WXI':[255,1,1,0]}),
             (8,34,{'MOD':1,'NRE':0,'STR':'Dynamic','STL':[]})]))
         snapshot = load_snapshot(self.source)
+        self.snapshot = snapshot
         fields = {(r['object_id'],r['field']) for r in snapshot['fields']}
         self.assertNotIn(('7','outline_width'),fields)
         self.assertNotIn(('8','qr_string'),fields)
@@ -182,9 +208,17 @@ class WriterTests(unittest.TestCase):
         result=subprocess.run([sys.executable,str(cli),str(self.source),'--fields'],capture_output=True,check=True)
         manifest=json.loads(result.stdout.decode('utf-8'))
         self.assertEqual(manifest['source_sha256'],self.snapshot['source_sha256'])
-        edits=self.folder/'edits.json';edits.write_text(json.dumps([self.edit('text:0:1','Synthetic edit')]),encoding='utf-8')
+        edits=self.folder/'edits.json'
         out=self.folder/'cli-copy.hmi'
-        completed=subprocess.run([sys.executable,str(cli),str(self.source),'--edits',str(edits),'--save-copy',str(out),'--expected-sha256',manifest['source_sha256']],capture_output=True,check=True)
+        cmd=[sys.executable,str(cli),str(self.source),'--edits',str(edits),'--save-copy',str(out),
+             '--expected-sha256',manifest['source_sha256']]
+        for invalid in ('[{"page":10,"object_id":"1","field":"x","value":20}]',
+                        '[{"page":10,"object_id":"1","field":"x","expected":20,"expected":10,"value":20}]'):
+            edits.write_text(invalid, encoding='utf-8')
+            self.assertNotEqual(subprocess.run(cmd,capture_output=True).returncode, 0)
+            self.assertFalse(out.exists())
+        edits.write_text(json.dumps([self.edit('text:0:1','Synthetic edit')]),encoding='utf-8')
+        completed=subprocess.run(cmd,capture_output=True,check=True)
         report=json.loads(completed.stdout.decode('utf-8'))
         self.assertFalse(report['vendor_open_verified']);self.assertTrue(out.is_file())
         self.assertEqual(self.source.read_bytes(),self.original)

@@ -3,6 +3,8 @@
 The original package and SQLite database are retained. Viewer reports are never
 used as serialization input. No vendor DLL, network or GUI write API is used.
 """
+from collections import Counter
+from itertools import chain
 import hashlib
 import json
 import math
@@ -137,30 +139,71 @@ def _database(payload):
         connection.close();raise
 
 
-def _collect(connection, controls=None, page_filter=None):
+def _unique_keys(pairs):
+    mapping = dict(pairs)
+    if len(mapping) != len(pairs):
+        raise WriterError('JSON 对象键重复')
+    return mapping
+
+
+def _finite_number(token):
+    value = float(token)
+    if not math.isfinite(value):
+        raise WriterError('JSON 值无效')
+    return value
+
+
+_VALUE_DECODER = json.JSONDecoder(object_pairs_hook=_unique_keys, parse_float=_finite_number,
+                                  parse_constant=_finite_number)
+
+
+def _read_value(raw):
+    # No character offsets are needed for lookups. Fall back to the span parser
+    # whenever the cheap upper bounds cannot prove its depth and size limits.
+    if not isinstance(raw, str) or len(raw) > 100000 or raw.count('[') + raw.count('{') > 80:
+        return JsonDocument(raw).value
+    try:
+        return _VALUE_DECODER.decode(raw)
+    except (ValueError, RecursionError) as error:
+        raise WriterError('元件 JSON 无效：' + str(error)) from None
+
+
+def _collect(connection, controls=None, page_filter=None, *, object_id=None, control_type=None,
+             capture_spans=True, edit_ids=None):
     fields=[];specs={};documents={};excluded=[]
     names={row[0]:row[1] for row in connection.execute('SELECT WNB,WTY FROM window_table')}
     sql = 'SELECT EID,EBN,ETY,EDA,PCN,BEW FROM element_table'
     locations = {}
+    location_rows = {}
     if controls is not None:
         from reader import decode
         from control_guide import inspect_control
         if connection.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='location_table'").fetchone():
             cursor = connection.execute('SELECT * FROM location_table')
             columns = [c[0] for c in cursor.description]
-            for row in cursor:
-                location = {key: decode(v) for key, v in zip(columns, row)}
-                locations[location.get('URI')] = location
-    params = () if page_filter is None else (page_filter,)
-    if params:
-        sql += ' WHERE EBN = ?'
+            if 'URI' in columns:
+                uri = columns.index('URI')
+                location_rows = {row[uri]: row for row in cursor}
+    filters = {'EBN': page_filter, 'EID': object_id, 'ETY': control_type}
+    values = {key: value for key, value in filters.items() if value is not None}
+    if values:
+        sql += ' WHERE ' + ' AND '.join(key + ' = ?' for key in values)
+    params = tuple(values.values())
+    if edit_ids and len(edit_ids) <= 900:
+        sql += (' AND ' if values else ' WHERE ') + 'EID IN (' + ','.join('?' for _ in edit_ids) + ')'
+        params += tuple(edit_ids)
     for identity,page,typ,raw,pcn,order in connection.execute(sql + ' ORDER BY EID', params):
         if type(identity) is not int or type(page) is not int:continue
-        try:document=JsonDocument(raw)
+        try:
+            if capture_spans:
+                document = JsonDocument(raw)
+                value = document.value
+            else:
+                value = _read_value(raw)
         except WriterError:excluded.append(dict(page=page,object_id=str(identity),reason='EDA JSON 未通过严格解析'));continue
-        value=document.value
         if not isinstance(value,dict):continue
-        documents[identity]=document
+        if capture_spans:
+            documents[identity]=document
         def add(field,path,kind,**constraints):
             current=value
             for part in path:current=current[part]
@@ -171,6 +214,11 @@ def _collect(connection, controls=None, page_filter=None):
         obs=value.get('OBS');geo=obs.get('NOR') if isinstance(obs,dict) else None
         if controls is not None:
             properties = decode(pcn)
+            ctp = value.get('CTP')
+            if isinstance(ctp, dict):
+                for ref in (ctp.get('RED'), ctp.get('WRI')):
+                    if isinstance(ref, int) and ref in location_rows and ref not in locations:
+                        locations[ref] = {k: decode(v) for k, v in zip(columns, location_rows[ref])}
             details = inspect_control(typ, properties if isinstance(properties, dict) else {}, value, locations)
             text = value.get('TEX') or {}
             states = text.get('TCB') if isinstance(text, dict) else None
@@ -210,20 +258,21 @@ def _collect(connection, controls=None, page_filter=None):
 
 def load_snapshot(source):
     path,raw=_read_source(source);_,_,cell=_package(raw);connection=_database(cell['data'])
-    try:_,fields,_,excluded=_collect(connection)
+    try:_,fields,_,excluded=_collect(connection, capture_spans=False)
     finally:connection.close()
     return dict(software_baseline=BASELINE,source_path=str(path),source_sha256=_sha(raw),storage_format='HMI02/SQLite',fields=fields,
                 excluded=excluded,warnings=['可写项以本次工程字段为准，包括独立文字、普通元件位置、部分尺寸、几何图元实线宽度和固定二维码字符串。共享词库、矢量顶点、动作、地址和图片内容未开放。',
                                             '文字尺寸和 DIS 布局不自动重排；副本回读不代表厂家打开、编译或设备运行验证。'])
 
 
-def read_controls(source, page=None):
+def read_controls(source, page=None, *, object_id=None, control_type=None):
     _, raw = _read_source(source)
     _, _, cell = _package(raw)
     connection = _database(cell['data'])
     controls = []
     try:
-        _, fields, _, excluded = _collect(connection, controls, page)
+        _, fields, _, excluded = _collect(connection, controls, page, object_id=object_id,
+                                           control_type=control_type, capture_spans=False)
     finally:
         connection.close()
     reasons = {(r['page'], r['object_id']): r['reason'] for r in excluded}
@@ -234,23 +283,21 @@ def read_controls(source, page=None):
     return _sha(raw), controls, fields
 
 
-def _logical_snapshot(connection,replacements=None):
+def _logical_snapshot(connection,replacements=None, additions=None):
     schema=list(connection.execute('SELECT type,name,tbl_name,sql FROM sqlite_master ORDER BY type,name'))
     result={}
     for name, in connection.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"):
         cursor=connection.execute('SELECT * FROM "'+name.replace('"','""')+'"')
-        columns=[c[0] for c in cursor.description];records=[]
-        for row in cursor:
+        columns=[c[0] for c in cursor.description];records=Counter()
+        for row in chain(cursor, (additions or {}).get(name, ())):
             values=list(row)
             if replacements and name=='element_table':
                 identity=values[columns.index('EID')]
                 if identity in replacements:values[columns.index('EDA')]=replacements[identity]
-            def scalar(v):
-                if isinstance(v,bytes):return ['blob',v.hex()]
-                if isinstance(v,float):return ['float',v.hex()]
-                return [type(v).__name__,v]
-            records.append(_sha(json.dumps([scalar(v) for v in values],ensure_ascii=True,allow_nan=False).encode()))
-        result[name]=(columns,sorted(records))
+            # Keep original SQLite scalars, including blobs. Only floats require a
+            # tag to distinguish 1.0 from 1 and negative zero from positive zero.
+            records[tuple((float,v.hex()) if type(v) is float else v for v in values)] += 1
+        result[name]=(columns,records)
     return schema,result
 
 
@@ -286,24 +333,39 @@ def save_copy(source,out,edits,expected_sha256):
     if not isinstance(edits,list) or not 1<=len(edits)<=10000:raise WriterError('编辑清单必须为 1～10000 项列表')
     header,entries,cell=_package(raw);connection=_database(cell['data'])
     try:
-        documents,_,specs,_=_collect(connection);patches={};changed=[];seen=set()
+        additions = {}; new_controls = []; pages = []; references = []
+        if any(isinstance(item, dict) and 'op' in item for item in edits):
+            from creation import plan
+            if any(isinstance(e,dict) and e.get('op')=='add_text' for e in edits):
+                if not any(e['name']=='proInfo.txt' and e['data']==b'HTD_1004K98' for e in entries):
+                    raise WriterError('独立文字只支持已核实的 HTD_1004K98 结构')
+            additions, new_controls, pages, references = plan(connection, edits)
+            edits = []
+            documents = specs = {}
+        else:
+            ids = {e['object_id'] for e in edits if isinstance(e,dict) and isinstance(e.get('object_id'),str)}
+            documents,_,specs,_=_collect(connection, edit_ids=ids)
+        patches={};changed=[];seen=set()
         for edit in edits:
-            required = {'page','object_id','field','value'}
-            if not isinstance(edit, dict) or set(edit) not in (required, required | {'expected'}):
-                raise WriterError('编辑项需要 page/object_id/field/value，可选 expected 旧值')
+            required = {'page','object_id','field','expected','value'}
+            if not isinstance(edit, dict) or set(edit) != required:
+                raise WriterError('编辑项需要 page/object_id/field/expected/value，请从本次字段快照填写 expected 原值')
             if type(edit['page'])is not int or not isinstance(edit['object_id'],str) or not isinstance(edit['field'],str):raise WriterError('编辑引用类型错误')
             key=(edit['page'],edit['object_id'],edit['field'])
             if key in seen:raise WriterError('清单重复修改同一字段')
             seen.add(key)
             if key not in specs:raise WriterError('字段不在当前快照白名单中')
             identity,json_path,record=specs[key];_validate(record,edit['value'])
-            if 'expected' in edit and (isinstance(edit['expected'], bool) or edit['expected'] != record['value']):
+            if type(edit['expected']) is not type(record['value']) or edit['expected'] != record['value']:
                 raise WriterError('字段旧值不匹配')
             patches.setdefault(identity,{})[json_path]=edit['value']
             changed.append(dict(page=edit['page'],object_id=edit['object_id'],field=edit['field'],before=record['value'],after=edit['value']))
         replacements={identity:documents[identity].replace(values) for identity,values in patches.items()}
-        expected=_logical_snapshot(connection,replacements)
+        expected=_logical_snapshot(connection,replacements, additions)
         connection.execute('BEGIN')
+        if additions:
+            connection.executemany('INSERT INTO window_table(WNB,WTY,WDA) VALUES(?,?,?)', additions['window_table'])
+            connection.executemany('INSERT INTO element_table(EID,EBN,ETY,BEW,EDA,PCN) VALUES(?,?,?,?,?,?)', additions['element_table'])
         for identity,value in replacements.items():
             if connection.execute('UPDATE element_table SET EDA=? WHERE EID=?',(value,identity)).rowcount!=1:raise WriterError('目标元件未唯一更新')
         connection.commit()
@@ -340,5 +402,5 @@ def save_copy(source,out,edits,expected_sha256):
             except OSError:pass
         raise
     return dict(software_baseline=BASELINE,source_path=str(path),source_sha256=expected_sha256,output_path=str(target.resolve()),output_sha256=_sha(output),
-                changed=changed,source_unchanged=True,verified_database=True,verified_other_members=True,
+                changed=changed,created=new_controls,created_pages=pages,references=references,source_unchanged=True,verified_database=True,verified_other_members=True,
                 vendor_open_verified=False,compile_verified=False,device_run_verified=False)

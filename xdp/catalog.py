@@ -78,12 +78,15 @@ def caption(element, *fields, default=None):
     return default or element.tag
 
 
+_SECRET_TAG = re.compile("password|psw|passwd|pwd")
+
+
 def scrub(root):
     """Remove protection payloads and credential values from all presentation views."""
     redacted = False
     for node in root.iter():
         tag = node.tag.lower()
-        protection = node.findtext("EncryptInfo/IsEncrypt")
+        protection = node.findtext("EncryptInfo/IsEncrypt") if node.find("EncryptInfo") is not None else None
         if node.tag == "POUInfo" and node.findtext("Language") == "ST" and protection is None:
             protection = "unknown"
         if protection is not None and protection.lower() not in ("false", "0"):
@@ -98,7 +101,7 @@ def scrub(root):
             redacted = True
             node.clear()
             node.text = "受保护"
-        elif tag != "pswlevel" and any(key in tag for key in ("password", "psw", "passwd", "pwd")):
+        elif tag != "pswlevel" and _SECRET_TAG.search(tag):
             redacted = redacted or bool((node.text or "").strip() or len(node))
             node.clear()
             node.text = "（隐藏）"
@@ -171,8 +174,9 @@ def slave_text(element):
 
 
 class Catalog:
-    def __init__(self, project):
+    def __init__(self, project, *, programs_only=False):
         self.project = project
+        self._programs_only = programs_only
         self.nodes = []
         self.by_id = {}
         self._elements = {}
@@ -187,6 +191,12 @@ class Catalog:
             self._add(key, "", name)
         with ZipFile(BytesIO(project._snapshot)) as archive:
             for item in archive.infolist():
+                # Keep protection markers even in the small program/search view.
+                if programs_only and PurePosixPath(item.filename).name.lower() not in {
+                    "poulist.xmd", "globalvartablelist.xmd", "ladmodules.xmd",
+                    "ladnodes_instlist.xmd", "libencryptinfo.xmd",
+                }:
+                    continue
                 self._sizes[item.filename] = (item.file_size, item.compress_size, item.CRC)
                 self._data[item.filename] = archive.read(item)
         self._read_xml()
@@ -521,6 +531,26 @@ class Catalog:
             return ET.tostring(element, encoding="unicode")
         return None
 
+    def variable_declarations(self):
+        """Return saved declaration rows once, independent of equivalent editor text."""
+        for node in self.nodes:
+            if node.block:
+                group = "ParamVars"
+                table = None
+            elif node.parent == "globals":
+                group = "GlobalVars"
+                table = self._elements[node.id].findtext("GVTName")
+            else:
+                continue
+            for var, path in objects(self._elements[node.id], node.path, group):
+                base = var.find("BaseInfo")
+                if base is None or not base.findtext("VarName"):
+                    continue
+                yield dict(plc=node.member.split("/")[0], block=node.block or None, table=table,
+                           member=node.member, path=path + "/BaseInfo[1]",
+                           scope=base.findtext("VarClassify"), name=base.findtext("VarName"),
+                           type=base.findtext("VarType", ""))
+
     def ladder(self, node_id):
         node = self.by_id[node_id]
         elem = self._elements.get(node_id)
@@ -530,7 +560,7 @@ class Catalog:
 
     def hex_bytes(self, node_id):
         if node_id == "archive":
-            return None if self._locked or self._redacted else self.project._snapshot
+            return None if self._programs_only or self._locked or self._redacted else self.project._snapshot
         node = self.by_id[node_id]
         if node.id.startswith("file:") and node.member not in self._xml and node.member not in self._locked:
             return self._data[node.member]

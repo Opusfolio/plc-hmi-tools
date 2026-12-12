@@ -19,12 +19,17 @@ def main():
     view.add_argument("--json", action="store_true", help="向标准输出写入 UTF-8 工程数据")
     view.add_argument("--block", metavar="NAME", help="向标准输出写入一个同名唯一的程序块")
     view.add_argument("--blocks", action="store_true", help="读取程序块目录和按存储顺序排列的任务调用")
-    parser.add_argument("--network", type=int, help="配合 --block 只读取指定编号的 LAD 网络")
+    parser.add_argument("--network", type=int, action="append", help="指定 LAD 网络。配合 --pin-fields 可重复给出多个网络")
     parser.add_argument("--pin-fields", action="store_true", help="配合 --block、--network 列出功能块引脚写入选择器、类型和连线限制")
+    parser.add_argument("--instance", help="精确筛选 --pin-fields 的实例名")
+    parser.add_argument("--pin", help="精确筛选 --pin-fields 的引脚名")
     parser.add_argument("--block-out", metavar="文件.st", help="将 --block 的 ST 正文按原始换行写到新 UTF-8 文件")
-    view.add_argument("--apply", metavar="变更.json", help="按清单修改 ST、功能块引脚，或追加内部 BOOL、简单 LAD 网络")
+    view.add_argument("--apply", metavar="变更.json", help="按清单修改 ST、功能块引脚或追加内部 BOOL、简单 LAD 网络。必填 source_sha256，各 ST 项另填 expected_block_sha256")
     parser.add_argument("--out", metavar="副本.scprj", help="--apply 生成的新工程路径")
     args = parser.parse_args()
+    if args.instance is not None or args.pin is not None:
+        if not args.pin_fields or args.instance == "" or args.pin == "":
+            parser.error("--instance 和 --pin 需要 --pin-fields 及非空名称。")
     if args.instructions or args.instruction is not None:
         if args.project or args.export or args.network is not None or args.out or args.block_out or args.pin_fields:
             parser.error("指令资料独立于工程，请单独使用 --instruction 或 --instructions。")
@@ -44,8 +49,12 @@ def main():
         parser.error("--apply 与 --out 配合使用，写回与 --export 分开执行。")
     if args.block_out and not args.block:
         parser.error("--block-out 需要指定 --block。")
-    if args.network is not None and (not args.block or args.network < 1 or args.block_out):
+    if args.network is not None and (not args.block or min(args.network) < 1 or args.block_out):
         parser.error("--network 需要 --block 和从 1 开始的网络号，与 --block-out 分开使用。")
+    if args.network and len(args.network) > 1 and not args.pin_fields:
+        parser.error("一次读取多个网络需要 --pin-fields。")
+    if args.network and len(args.network) != len(set(args.network)):
+        parser.error("网络编号重复。")
     if args.pin_fields and args.network is None:
         parser.error("--pin-fields 需要 --block 与 --network。")
     if args.export or args.summary or args.json or args.block or args.blocks or args.apply or args.find_instruction is not None:
@@ -56,7 +65,8 @@ def main():
             if args.apply:
                 from change_file import load_changes
                 from writer import write_copy
-                print(write_copy(args.project, args.out, load_changes(args.apply)))
+                changes = load_changes(args.apply, require_hashes=True)
+                print(write_copy(args.project, args.out, changes))
                 return
             project = Project.open(args.project)
             if args.export:
@@ -76,16 +86,24 @@ def main():
                         parser.error(f"找到 {len(candidates)} 个同名程序块。可用 --json 查看全部程序块。")
                     block = candidates[0]
                     if args.network is not None:
-                        networks = [n for n in block.get("networks", []) if n["number"] == args.network]
-                        if len(networks) != 1:
+                        networks = {}
+                        for n in block.get("networks", []):
+                            if n["number"] in networks:
+                                parser.error("当前块的 LAD 网络编号不唯一。")
+                            networks[n["number"]] = n
+                        if any(number not in networks for number in args.network):
                             parser.error("当前块没有唯一匹配的 LAD 网络。")
                         view = dict(block=block["name"], block_sha256=project.lad_sha256(block),
                                     source_sha256=project.container["file_sha256"])
                         if args.pin_fields:
                             from lad_pins import fields
-                            view["pin_fields"] = fields(project,block,networks[0])
+                            view["pin_fields"] = [
+                                field for number in args.network
+                                for field in fields(project, block, networks[number],
+                                                    instance=args.instance, pin_name=args.pin)]
+                            view["match_count"] = len(view["pin_fields"])
                         else:
-                            view["network"] = networks[0]
+                            view["network"] = networks[args.network[0]]
                         text = pretty(view)
                     elif args.block_out:
                         if "source" not in block:

@@ -34,7 +34,30 @@ def reference(term):
     raise ValueError(f'目录没有名为 {term} 的工具箱控件，用 --guide 列出全部名称。')
 
 
-def find_controls(project, term, page, at, switch_to, event, offset, limit):
+def _collect_references(controls, candidates):
+    """Index direct switch actions and stored string-table links, including nested objects."""
+    by_page = defaultdict(list)
+    by_text = defaultdict(list)
+    for control in controls:
+        identity = {k: control[k] for k in ('page', 'object_id', 'name')}
+        for action in control['actions']:
+            if 'numbered_target_page' in action:
+                by_page[action['numbered_target_page']].append(
+                    dict(identity, event=action['event'], index=action['index']))
+        for caption in control['captions']:
+            if 'library_ref' in caption:
+                by_text[tuple(caption['library_ref'])].append(dict(identity, path=caption['path']))
+    for candidate in candidates:
+        candidate['page_references'] = [
+            dict(target_page=target, references=by_page[target])
+            for target in sorted({a['numbered_target_page'] for a in candidate['actions']
+                                  if 'numbered_target_page' in a})]
+        candidate['text_references'] = [
+            dict(library_ref=key, references=by_text[key])
+            for key in sorted({tuple(c['library_ref']) for c in candidate['captions'] if 'library_ref' in c})]
+
+
+def find_controls(project, term, page, at, switch_to, event, offset, limit, *, object_id=None, references=False):
     from xjp_writer import read_controls
 
     types = None
@@ -46,13 +69,17 @@ def find_controls(project, term, page, at, switch_to, event, offset, limit):
             types = exact
         elif term in item.get('旧名称绑定', {}):
             types = {item['旧名称绑定'][term]}
-    sha, controls, fields = read_controls(project, page)
+    sha, controls, fields = read_controls(project, None if references else page)
     by_object = defaultdict(list)
     for field in fields:
         by_object[field['page'], field['object_id']].append(field)
 
     matches = []
     for control in controls:
+        if page is not None and control['page'] != page:
+            continue
+        if object_id is not None and control['object_id'] != object_id:
+            continue
         if types is not None and control['type'] not in types:
             continue
         if at is not None and not any(x <= at[0] < x + w and y <= at[1] < y + h
@@ -64,5 +91,7 @@ def find_controls(project, term, page, at, switch_to, event, offset, limit):
                 continue
         matches.append(control)
     candidates = [dict(c, fields=by_object[c['page'], c['object_id']]) for c in matches[offset:offset+limit]]
+    if references:
+        _collect_references(controls, candidates)
     return dict(vendor_software=vendor_version(), source_sha256=sha, match_count=len(matches),
                 offset=offset, candidates=candidates)

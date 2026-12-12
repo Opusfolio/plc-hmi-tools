@@ -17,3 +17,16 @@ py -3 control-query "示例.hmi" --page 3 --at 610 380
 - 禾川 HMI 的独立文字字段按状态、语言编号定位。共享词库控件会列出文字写入限制。
 
 选定字段后，用本次结果的 `source_sha256` 调用原有 `--edits ... --save-copy ... --expected-sha256 ...`。例如编辑项可写成 `{"page":3,"object_id":"0","field":"text:0","expected":"启动","value":"点动"}`。字段、编号、原值及格式约束均以本次查询为准。工程重新保存后重新查询。
+
+
+## 批量定位及只读变量核对
+
+```powershell
+py -3 control-query . --projects 示例 --unique
+py -3 control-query 示例.xjp --page 3 --intersects 100 60 120 40
+py -3 control-query 示例.xjp --page 3 --binding PLC1/GVL/Stop --role PressStates/0/WriteVarIdRef --binding-scope --plc 示例.xdp --tags 标签.xml --variable Stop
+py -3 control-query 示例.hmi --page 10 --object-id 655361 --plc 示例.scprj --variable GVL/Running
+py -3 control-query 示例.xjp --batch 查询.json --unique
+```
+
+`--batch` 的 UTF-8 JSON 内容例如 `[["--page","3","--name","FB1"],["--page","3","--name","PL1"]]`。共用一次快照，按输入顺序返回。`--unique` 按分页前总数判断，任意查询未唯一匹配返回 3。`--intersects` 检查矩形正面积交集，目标页和公共层分别核实。`--binding-scope` 列显示候选在全工程的直接引用，基址相同不代表类型相同。变量表只读；`--tags` 仅支持 XDPPro HMI_Label，嵌套成员仅作为导出证据。唯一命中不证明工程配对、通讯地址或写权限。

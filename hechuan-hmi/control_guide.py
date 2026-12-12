@@ -9,6 +9,8 @@ BASELINE = 'HC Touch VPro 1.3.68'
 
 # These configuration records have their own table IDs, independent of window element IDs.
 SETTING_TABLES = {
+    'HMI型号': ('Cell.db', 'hmi_table', 'HTY'),
+    '打印机型号': ('Cell.db', 'hmi_table', 'HPT'),
     'PLC控制': ('Cell.db', 'plccontrol_table', 'EID'),
     '动作触发(背景)': ('Cell.db', 'actionWin_table', 'EID'),
     '资料传输(背景)': ('Cell.db', 'wholepara_table', 'RBA'),
@@ -22,10 +24,25 @@ SETTING_TABLES = {
 }
 
 
-def locate_setting(source, name):
+def locate_setting(source, name, record_id=None):
+    result = _setting_records(source, name)
+    if record_id is None:
+        return result
+    records = [r for r in result['records'] if str(r['record_id']) == str(record_id)]
+    if len(records) > 1:
+        raise ValueError('同一设置表有多个相同记录号，无法唯一定位。')
+    return dict(result, records=records, match_count=len(records))
+
+
+def _setting_records(source, name):
     from reader import decode
-    from writer import _package, _read_source, _sha
-    key = guide(name)['entries'][0]['name'] if name.strip() else ''
+    from writer import _package, _read_source, _read_value, _sha
+    key = name.strip()
+    if key and key not in SETTING_TABLES:
+        matches = guide(key)['entries']
+        if len(matches) != 1:
+            raise ValueError('设置名称匹配多项，请指定完整名称。')
+        key = matches[0]['name']
     if key not in SETTING_TABLES:
         raise ValueError(f'{name} 尚无已验证的工程设置表。')
     member, table, identifier = SETTING_TABLES[key]
@@ -43,12 +60,37 @@ def locate_setting(source, name):
         if not any(r[1] == table and r[2] == 'table' for r in db.execute('PRAGMA main.table_list')):
             return result
         result['table_present'] = True
+        if table == 'hmi_table':
+            rows = db.execute('SELECT rowid, HTY, HMI FROM hmi_table').fetchall()
+            if len(rows) != 1:
+                raise ValueError('HMI 属性记录数不符合已核实布局')
+            rowid, model, raw_settings = rows[0]
+            if identifier == 'HTY':
+                if not isinstance(model, str) or not model.strip():
+                    raise ValueError('HMI 型号字段不符合已核实布局')
+                properties = {'HTY': model}
+                result['column'] = 'HTY'
+            else:
+                settings = _read_value(raw_settings)
+                if not isinstance(settings, dict) or not isinstance(settings.get('HPT'), str):
+                    raise ValueError('缺少已核实的打印机型号字段')
+                properties = {'HPT': settings['HPT']}
+                config = settings.get('HPR')
+                if isinstance(config, dict):
+                    properties['HPR'] = {k: config[k] for k in ('HCN', 'HBR')
+                                         if type(config.get(k)) in (int, str)}
+                result['column'] = 'HMI'
+            result['identifier'] = 'rowid'
+            result['records'] = [{'record_id': rowid, 'properties': properties}]
+            result['match_count'] = 1
+            return result
         if table == 'wholepara_table':
             # Only consult the individually calibrated setting column. Other project parameters are unrelated.
-            rows = db.execute(f'SELECT "{identifier}" FROM "{table}"').fetchall()
+            rows = db.execute(f'SELECT rowid, "{identifier}" FROM "{table}"').fetchall()
             if len(rows) != 1:
                 raise ValueError('工程全局参数行数不符合已核实布局')
-            items = decode(rows[0][0])
+            result['storage_rowid'] = rows[0][0]
+            items = decode(rows[0][1])
             if not isinstance(items, list):
                 raise ValueError('工程设置字段不是已核实的数组布局')
             result['column'] = identifier
@@ -85,12 +127,14 @@ def guide(query):
     data = catalog()
     cards = data['entries']
     supplement = data['manual_supplement']
+    properties = data.get('project_properties', [])
     term = query.strip().casefold()
     if not term:
-        return {'software': BASELINE, 'count': len(cards), 'manual_supplement': [
+        return {'software': BASELINE, 'count': len(cards),
+                'project_properties': [card['name'] for card in properties], 'manual_supplement': [
             {k: c[k] for k in ('name', 'entry', 'kind')} for c in supplement], 'entries': [
             {k: card[k] for k in ('name', 'entry', 'kind')} for card in cards]}
-    hits = [card for card in [*cards, *supplement] if term in {
+    hits = [card for card in [*cards, *supplement, *properties] if term in {
         v.casefold() for v in [card['name'], *card['aliases']]}]
     if not hits:
         raise ValueError(f'控件目录无此名称：{query}。用 --guide 列出软件中的名称。')
@@ -146,6 +190,7 @@ def inspect_control(typ, properties, data, locations):
 def locate(source, query='', *, page=None, point=None, switch=None, object_id=None):
     from writer import read_controls
     label = query.strip().casefold()
+    control_type = 11 if switch is not None else None
     if label:
         data = catalog()
         found = next((card for card in [*data['entries'], *data['manual_supplement']]
@@ -153,8 +198,10 @@ def locate(source, query='', *, page=None, point=None, switch=None, object_id=No
         if found:
             if found['ety'] is None:
                 raise ValueError(f"{found['name']} 未建立唯一对象类型对应。请用 --guide 查看字段依据，以 --page、--at 或 --object-id 筛选。")
+            control_type = found['ety']
             label = found.get('shared_type_name', found['name']).casefold()
-    digest, candidates, fields = read_controls(source, page)
+    digest, candidates, fields = read_controls(source, page, object_id=object_id,
+                                               control_type=control_type)
     result = []
     by_target = {}
     for field in fields:

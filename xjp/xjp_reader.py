@@ -279,7 +279,7 @@ def read_project(path):
             elif typ == 'GLineControl': kind = 'line'
             elif typ == 'StaticStringControl': kind = 'text'
             elif typ in ('FunctionDomainControl', 'TimerControl'): kind = 'logic'
-            points = [dict(x=q.get('X', 0)-origin[0], y=q.get('Y', 0)-origin[1]) for q in values(prop.get('PtSE'))]
+            points = [dict(x=q.get('X', 0)-origin[0], y=q.get('Y', 0)-origin[1]) for q in values(prop.get('PtSE')) if isinstance(q, dict)]
             fill, line = prop.get('Fill') or {}, prop.get('Line') or {}
             result.append(dict(id=group + str(index), type=typ, name=prop.get('CtrlName', ''),
                                kind=kind, x=x-origin[0], y=y-origin[1], width=w, height=h,

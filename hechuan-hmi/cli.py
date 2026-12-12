@@ -13,9 +13,11 @@ def main():
     parser.add_argument('--version', action='version', version=BASELINE)
     parser.add_argument('project', type=Path, nargs='?')
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--templates', action='store_true', help='列出可派生模板、原值、页面及直接引用，可按 --page/--object-id 筛选')
     modes.add_argument('--guide', nargs='?', const='', metavar='控件名', help='列出目录或读取一个控件的用法，无需工程')
     modes.add_argument('--find-control', nargs='?', const='', metavar='控件名或对象名', help='按软件名或对象树编号准确查询')
     modes.add_argument('--find-setting', metavar='工程设置名', help='按厂家名称在工程中定位已核实的设置表和记录')
+    parser.add_argument('--record-id', help='限定 --find-setting 返回的精确记录号，例如 1 或 OPA')
     parser.add_argument('--page', type=int, help='画面编号')
     parser.add_argument('--at', nargs=2, type=int, metavar=('X','Y'), help='列出包含此点的所有对象')
     parser.add_argument('--object-id', help='工程 element_table.EID')
@@ -33,7 +35,9 @@ def main():
     parser.add_argument('--save-copy',type=Path,help='只新建 .hmi 副本，不覆盖')
     parser.add_argument('--expected-sha256',help='读取字段快照时的源文件 SHA256')
     args=parser.parse_args()
-    if any(value is not None for value in (args.guide, args.find_control, args.find_setting)):
+    if args.record_id is not None and args.find_setting is None:
+        parser.error('--record-id 仅适用于 --find-setting')
+    if args.templates or any(value is not None for value in (args.guide, args.find_control, args.find_setting)):
         if any((args.edits,args.save_copy,args.expected_sha256,args.fields,args.summary,args.json,args.diff,args.section,args.serve,args.open)):
             parser.error('控件查询与其他模式须分别调用')
         if args.guide is not None and (args.project or any(x is not None for x in (args.page,args.at,args.switch_to,args.object_id))):
@@ -43,10 +47,15 @@ def main():
         if args.find_setting is not None and any(x is not None for x in (args.page,args.at,args.switch_to,args.object_id)):
             parser.error('画面对象定位条件仅适用于 --find-control')
         try:
-            if args.guide is not None:
+            if args.templates:
+                if args.at is not None or args.switch_to is not None:
+                    parser.error('--templates 只接受 --page 和 --object-id 筛选')
+                from creation import templates
+                result = templates(args.project, args.page, args.object_id)
+            elif args.guide is not None:
                 result = guide(args.guide)
             elif args.find_setting is not None:
-                result = locate_setting(args.project, args.find_setting)
+                result = locate_setting(args.project, args.find_setting, args.record_id)
             else:
                 result = locate(args.project, args.find_control, page=args.page, point=args.at,
                                 switch=args.switch_to, object_id=args.object_id)
@@ -68,8 +77,10 @@ def main():
     if writing:
         if not all((args.edits,args.save_copy,args.expected_sha256)) or any((args.fields,args.summary,args.json,args.out,args.diff,args.section,args.serve,args.open)):
             parser.error('副本写入需同时提供 --edits、--save-copy、--expected-sha256，不能混合查看或导出选项')
-        from writer import save_copy
-        try:report=save_copy(args.project,args.save_copy,json.loads(args.edits.read_text(encoding='utf-8-sig')),args.expected_sha256)
+        from writer import save_copy, _unique_keys
+        try:
+            edits = json.loads(args.edits.read_text(encoding='utf-8-sig'), object_pairs_hook=_unique_keys)
+            report = save_copy(args.project, args.save_copy, edits, args.expected_sha256)
         except (ValueError,OSError,sqlite3.DatabaseError) as error:parser.error(str(error))
         print(json.dumps(report,ensure_ascii=False,indent=2));return
     if args.fields:
